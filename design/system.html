@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valencia Toastmasters · Design system</title>
+<style>
+  /* Tokens: mirror of design/tokens.css. Keep both in sync. */
+  :root {
+    --brand-maroon-900:#49141c; --brand-maroon-800:#52141d; --brand-maroon-700:#69212d;
+    --brand-maroon-600:#722431; --brand-maroon-500:#772432; --brand-maroon-400:#892c3b;
+    --brand-navy-900:#022a3a; --brand-navy-800:#012a42; --brand-navy-700:#004165; --brand-navy-600:#006094;
+    --brand-yellow-400:#f2df74; --brand-gold-400:#dcb33b;
+    --brand-blue-700:#0248c2;
+    --brand-ink-900:#1d252c; --brand-ink-800:#333; --brand-ink-700:#414346;
+    --brand-ink-600:#5f6a72; --brand-ink-500:#6c6d6a;
+    --brand-neutral-divider:#a9b2b1; --brand-neutral-border:#d1d2d4;
+    --brand-surface-0:#fff; --brand-surface-50:#fbfbfb; --brand-surface-100:#f7f7f7;
+    --brand-surface-200:#f5f5f5; --brand-surface-300:#eeeeed; --brand-surface-400:#e8e8e8; --brand-surface-500:#e0e0e0;
+
+    --background:var(--brand-surface-0); --foreground:var(--brand-ink-900);
+    --card:var(--brand-surface-0); --card-foreground:var(--brand-ink-900);
+    --primary:var(--brand-maroon-500); --primary-foreground:#fff; --primary-hover:var(--brand-maroon-800);
+    --secondary:var(--brand-surface-200); --secondary-foreground:var(--brand-ink-900);
+    --tertiary:var(--brand-surface-0); --tertiary-foreground:var(--brand-maroon-500); --tertiary-border:var(--brand-maroon-500);
+    --muted:var(--brand-surface-200); --muted-foreground:var(--brand-ink-600);
+    --accent:var(--brand-surface-200); --accent-foreground:var(--brand-maroon-500);
+    --destructive:#a94442; --destructive-foreground:#fff;
+    --success:#428442; --success-surface:#dff0d8; --success-surface-foreground:#2d5c30;
+    --warning:#fffaba; --warning-foreground:#5e6b74;
+    --info:var(--brand-navy-700); --info-foreground:#fff; --info-surface:#d9edf7; --info-surface-foreground:#31708f;
+    --highlight:var(--brand-yellow-400); --highlight-foreground:var(--brand-ink-900);
+    --highlight-strong:var(--brand-gold-400);
+    --border:var(--brand-neutral-border); --input:#7f8b89; --ring:var(--brand-blue-700);
+    --link:var(--brand-blue-700); --link-hover:#742330; --link-visited:var(--brand-blue-500);
+
+    --radius:0.25rem;
+    --radius-sm:calc(var(--radius) * 0.6); --radius-md:calc(var(--radius) * 0.8);
+    --radius-lg:calc(var(--radius) * 1.4); --radius-xl:calc(var(--radius) * 2.2);
+
+    --font-sans:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-editorial:"Source Serif 4", Georgia, "Times New Roman", serif;
+
+    --text-caption:0.75rem; --text-sm:0.875rem; --text-base:1rem; --text-lg:1.125rem;
+    --text-xl:1.25rem; --text-2xl:1.5rem; --text-3xl:1.75rem; --text-4xl:2.125rem;
+    --text-5xl:2.625rem; --text-6xl:3rem; --text-7xl:3.75rem;
+    --leading-tight:1.1; --leading-normal:1.4; --leading-loose:2;
+    --tracking-caps:0.08em; --tracking-tight:-0.02em;
+
+    --space-section-y:3.75rem; --space-card-inset:1.875rem; --space-grid-gutter:1.875rem; --space-control-y:0.375rem; --space-control-x:0.75rem;
+    --container-brand:73.125rem;
+
+    --shadow-card:0 3px 6px rgb(0 0 0 / .16), 0 3px 6px rgb(0 0 0 / .23);
+    --shadow-list:2px 2px 5px rgb(0 0 0 / .1);
+    --shadow-tooltip:0 6px 9px rgb(0 0 0 / .16);
+
+    --ease-out:cubic-bezier(0,0,0.58,1); --ease-in-out:cubic-bezier(0.42,0,0.58,1);
+    --duration-fast:150ms; --duration-base:300ms;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--background); color:var(--foreground);
+    font-family:var(--font-sans); font-size:var(--text-base); line-height:var(--leading-normal);
+  }
+  :focus-visible{outline:2px solid var(--ring); outline-offset:2px}
+
+  .wrap{max-width:var(--container-brand); margin:0 auto; padding:0 1.5rem}
+  header.masthead{border-top:12px solid var(--brand-maroon-600); background:linear-gradient(180deg,var(--brand-maroon-400),var(--brand-maroon-700)); color:#fff; padding:2.5rem 0}
+  header.masthead h1{margin:0; font-size:var(--text-4xl); line-height:var(--leading-tight); font-weight:700; letter-spacing:var(--tracking-tight)}
+  header.masthead p{margin:.5rem 0 0; font-size:var(--text-sm); opacity:.9; max-width:60ch}
+  .eyebrow{font-size:var(--text-caption); letter-spacing:var(--tracking-caps); text-transform:uppercase; font-weight:700}
+
+  section{padding:var(--space-section-y) 0; border-bottom:1px solid var(--border)}
+  section > .wrap > .eyebrow{color:var(--brand-maroon-500); display:block; margin-bottom:.5rem}
+  section h2{margin:0 0 1.5rem; font-size:var(--text-2xl); line-height:var(--leading-tight); color:var(--brand-ink-800)}
+  h3.group{margin:2rem 0 .75rem; font-size:var(--text-sm); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--muted-foreground)}
+
+  .grid{display:grid; gap:var(--space-grid-gutter)}
+  .cols-4{grid-template-columns:repeat(4,1fr)} .cols-3{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:repeat(2,1fr)} .cols-6{grid-template-columns:repeat(6,1fr)}
+
+  .swatch{border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; background:var(--card)}
+  .swatch .chip{height:64px; display:flex; align-items:flex-end; padding:.4rem .6rem; font-size:var(--text-caption); font-weight:700}
+  .swatch .meta{padding:.5rem .6rem; font-size:var(--text-caption); color:var(--muted-foreground); line-height:1.45}
+  .swatch .meta b{display:block; color:var(--foreground); font-size:var(--text-sm)}
+
+  .type-row{display:grid; grid-template-columns:9rem 1fr; gap:1.5rem; align-items:baseline; padding:.75rem 0; border-bottom:1px dashed var(--border)}
+  .type-row:last-child{border-bottom:0}
+  .type-row .spec{font-size:var(--text-caption); color:var(--muted-foreground); font-variant-numeric:tabular-nums}
+  .type-row .demo{margin:0}
+
+  .scale{display:flex; align-items:flex-end; gap:.75rem; flex-wrap:wrap}
+  .scale div{background:var(--brand-maroon-500); border-radius:var(--radius-sm)}
+  .radii{display:flex; gap:1rem; flex-wrap:wrap}
+  .radii .box{width:96px; height:72px; background:var(--secondary); border:1px solid var(--border); display:grid; place-items:center; font-size:var(--text-caption); color:var(--muted-foreground)}
+  .shadowbox{background:var(--card); border-radius:var(--radius-lg); padding:1.25rem; font-size:var(--text-caption); color:var(--muted-foreground); border:1px solid var(--border)}
+
+  /* components */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    height:2.5rem; padding:0 1rem; border-radius:var(--radius-md); border:1px solid transparent;
+    font:inherit; font-size:var(--text-sm); font-weight:600; line-height:1; cursor:pointer;
+    transition:background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+  }
+  .btn-lg{height:2.75rem; padding:0 1.25rem; font-size:var(--text-base)}
+  .btn-sm{height:2rem; padding:0 .75rem; font-size:var(--text-caption)}
+  .btn-default{background:var(--primary); color:var(--primary-foreground)}
+  .btn-default:hover{background:var(--primary-hover)}
+  .btn-secondary{background:var(--secondary); color:var(--secondary-foreground); border-color:var(--border)}
+  .btn-secondary:hover{background:var(--brand-surface-300)}
+  .btn-outline{background:transparent; color:var(--foreground); border-color:var(--input)}
+  .btn-outline:hover{background:var(--secondary)}
+  .btn-tertiary{background:var(--tertiary); color:var(--tertiary-foreground); border:1px solid var(--tertiary-border); min-width:200px}
+  .btn-tertiary:hover{background:var(--tertiary); color:var(--primary-hover); border-color:var(--primary-hover)}
+  .link-states{margin:0 0 .85rem; font-size:var(--text-sm); color:var(--muted-foreground)}
+  .link-states a{color:var(--link)}
+  .link-states a.is-visited{color:var(--link-visited)}
+  .link-states a.is-hover{color:var(--link-hover); text-decoration:underline}
+  .btn-info{background:var(--info); color:var(--info-foreground)}
+  .btn-info:hover{background:var(--brand-navy-800)}
+  .btn-highlight{background:var(--highlight-strong); color:var(--highlight-foreground)}
+  .btn-highlight:hover{background:var(--highlight)}
+  .btn-destructive{background:var(--destructive); color:var(--destructive-foreground)}
+  .btn-ghost{background:transparent; color:var(--link)}
+  .btn-ghost:hover{background:var(--secondary); color:var(--link-hover)}
+  .btn-pill{border-radius:9999px}
+  .btn:disabled{opacity:.5; cursor:not-allowed}
+
+  label.field{display:block; font-size:var(--text-sm); font-weight:600; margin-bottom:.375rem}
+  .input{
+    width:100%; height:2.5rem; padding:0 var(--space-control-x); font:inherit; font-size:var(--text-base);
+    color:var(--foreground); background:var(--card); border:1px solid var(--input); border-radius:var(--radius-md);
+    transition:border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
+  }
+  .input::placeholder{color:var(--muted-foreground)}
+  .input:focus{outline:none; border-color:var(--ring); box-shadow:0 0 0 3px rgb(2 72 194 / .2)}
+  .input[aria-invalid="true"]{border-color:var(--destructive); box-shadow:0 0 0 3px rgb(169 68 66 / .18)}
+  .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
+  .hint.error{color:var(--destructive); font-weight:600}
+
+  .alert{display:flex; gap:.75rem; padding:1rem 1.25rem; border-radius:var(--radius-md); font-size:var(--text-sm); border:1px solid transparent}
+  .alert strong{display:block; font-size:var(--text-sm); margin-bottom:.125rem}
+  .alert-info{background:var(--info-surface); color:var(--info-surface-foreground)}
+  .alert-success{background:var(--success-surface); color:var(--success-surface-foreground)}
+  .alert-warning{background:var(--warning); color:var(--warning-foreground)}
+  .alert-destructive{background:#f7e7e7; color:var(--destructive); border-color:#e8c9c9}
+
+  .card{background:var(--card); border:1px solid var(--border); border-radius:var(--radius-lg); padding:var(--space-card-inset); transition:box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out)}
+  .card:hover{box-shadow:var(--shadow-card); transform:translateY(-2px)}
+  .card h4{margin:0 0 .5rem; font-size:var(--text-xl); line-height:var(--leading-tight)}
+  .card p{margin:0 0 1rem; color:var(--muted-foreground); font-size:var(--text-sm)}
+  .badge{display:inline-flex; align-items:center; height:1.5rem; padding:0 .5rem; border-radius:var(--radius-sm); font-size:var(--text-caption); font-weight:700; letter-spacing:.02em}
+  .badge-default{background:var(--primary); color:#fff}
+  .badge-highlight{background:var(--highlight); color:var(--highlight-foreground)}
+  .badge-outline{border:1px solid var(--input); color:var(--brand-ink-700)}
+
+  .tabs{display:flex; gap:.25rem; border-bottom:1px solid var(--border)}
+  .tab{appearance:none; background:none; border:0; border-bottom:2px solid transparent; padding:.75rem 1rem; font:inherit; font-size:var(--text-sm); font-weight:600; color:var(--muted-foreground); cursor:pointer}
+  .tab[aria-selected="true"]{color:var(--brand-maroon-500); border-bottom-color:var(--brand-maroon-500)}
+  .tab:hover{color:var(--foreground)}
+  .panel{padding:1rem .25rem; font-size:var(--text-sm)}
+  .panel[hidden]{display:none}
+
+  .acc{border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden}
+  .acc-item + .acc-item{border-top:1px solid var(--border)}
+  .acc-btn{width:100%; display:flex; justify-content:space-between; align-items:center; gap:1rem; background:var(--card); border:0; padding:1rem 1.25rem; font:inherit; font-size:var(--text-sm); font-weight:600; text-align:left; cursor:pointer}
+  .acc-btn:hover{background:var(--secondary)}
+  .acc-btn .chev{transition:transform var(--duration-base) var(--ease-out); color:var(--muted-foreground)}
+  .acc-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .acc-body{padding:0 1.25rem 1rem; font-size:var(--text-sm); color:var(--brand-ink-700)}
+  .acc-body[hidden]{display:none}
+
+  .crumbs{display:flex; align-items:center; gap:.5rem; font-size:var(--text-sm); color:var(--muted-foreground); flex-wrap:wrap}
+  .crumbs a{color:var(--link); text-decoration:none}
+  .crumbs a:hover{color:var(--link-hover); text-decoration:underline}
+
+  table{width:100%; border-collapse:collapse; font-size:var(--text-sm)}
+  thead th{text-align:left; text-transform:uppercase; font-size:var(--text-caption); letter-spacing:var(--tracking-caps); color:var(--brand-ink-700); border-bottom:2px solid var(--border); padding:.75rem}
+  tbody td{padding:.75rem; border-bottom:1px solid var(--border)}
+  tbody tr:hover{background:var(--secondary)}
+
+  .pager{display:inline-flex; border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; font-size:var(--text-sm)}
+  .pager a{display:grid; place-items:center; min-width:2.25rem; height:2.25rem; padding:0 .5rem; color:var(--link); text-decoration:none}
+  .pager a + a{border-left:1px solid var(--border)}
+  .pager a[aria-current="page"]{background:var(--primary); color:#fff; font-weight:700}
+  .pager a:hover:not([aria-current]){background:var(--secondary); color:var(--link-hover)}
+
+  .editorial{font-family:var(--font-editorial); font-size:var(--text-lg); line-height:var(--leading-loose); color:#222; max-width:44rem}
+  .editorial p{margin:0 0 1rem}
+  .darkstrip{background:var(--brand-navy-900); color:#f2f4f3; border-radius:var(--radius-lg); padding:var(--space-card-inset)}
+  .darkstrip h4{margin:0 0 .5rem; font-size:var(--text-xl)}
+  .darkstrip p{color:#a9b2b1; font-size:var(--text-sm); margin:0 0 1rem}
+  .btn-yellow{background:var(--brand-yellow-400); color:var(--brand-ink-900)}
+  .btn-yellow:hover{background:#e8d05a}
+  footer{padding:2rem 0; font-size:var(--text-caption); color:var(--muted-foreground)}
+
+  @media (max-width:900px){.cols-4,.cols-3,.cols-6{grid-template-columns:repeat(2,1fr)} .cols-2{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <span class="eyebrow">Design system · propuesta de tokens</span>
+    <h1>Valencia Toastmasters</h1>
+    <p>Base shadcn/ui sobre Radix, identidad heredada de toastmasters.org. Marrón <code>#772432</code> como primario, navy <code>#004165</code> como informativo, amarillo <code>#f2df74</code> como atención.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <span class="eyebrow">01 · Marca</span>
+    <h2>Colores de marca</h2>
+    <div class="grid cols-6">
+      <div class="swatch"><div class="chip" style="background:#772432;color:#fff">#772432</div><div class="meta"><b>maroon-500</b>primario · 10.08:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#52141d;color:#fff">#52141d</div><div class="meta"><b>maroon-800</b>hover</div></div>
+      <div class="swatch"><div class="chip" style="background:#722431;color:#fff">#722431</div><div class="meta"><b>maroon-600</b>barras y reglas</div></div>
+      <div class="swatch"><div class="chip" style="background:#004165;color:#fff">#004165</div><div class="meta"><b>navy-700</b>informativo · 10.80:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#006094;color:#fff">#006094</div><div class="meta"><b>navy-600</b>navy claro · 6.77:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#022a3a;color:#fff">#022a3a</div><div class="meta"><b>navy-900</b>superficie oscura</div></div>
+      <div class="swatch"><div class="chip" style="background:#f2df74;color:#1d252c">#f2df74</div><div class="meta"><b>yellow-400</b>atención · 11.52:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#dcb33b;color:#1d252c">#dcb33b</div><div class="meta"><b>gold-400</b>sólo con tinta · 7.80:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#0248c2;color:#fff">#0248c2</div><div class="meta"><b>blue-700</b>link y foco · 7.75:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#1d252c;color:#fff">#1d252c</div><div class="meta"><b>ink-900</b>texto · 15.52:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#5f6a72;color:#fff">#5f6a72</div><div class="meta"><b>ink-600</b>texto apagado · 5.54:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#d1d2d4;color:#1d252c">#d1d2d4</div><div class="meta"><b>neutral-border</b>sólo decorativo</div></div>
+    </div>
+
+    <h3 class="group">Semánticos y feedback</h3>
+    <div class="grid cols-6">
+      <div class="swatch"><div class="chip" style="background:#428442;color:#fff">#428442</div><div class="meta"><b>success</b>derivado · 4.55:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#dff0d8;color:#2d5c30">#dff0d8</div><div class="meta"><b>success-surface</b>texto 6.55:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#fffaba;color:#5e6b74">#fffaba</div><div class="meta"><b>warning</b>texto 5.13:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#d9edf7;color:#31708f">#d9edf7</div><div class="meta"><b>info-surface</b>texto 4.53:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#a94442;color:#fff">#a94442</div><div class="meta"><b>destructive</b>5.85:1</div></div>
+      <div class="swatch"><div class="chip" style="background:#7f8b89;color:#fff">#7f8b89</div><div class="meta"><b>input</b>derivado 3.23:1</div></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">02 · Tipografía</span>
+    <h2>Escala tipográfica</h2>
+    <p class="hint" style="margin-bottom:1.5rem">Inter para UI, serif editorial sólo en artículos largos. La escala arranca en los valores medidos: 12, 14, 16, 18, 20, 24, 28, 34, 42, 48, 60 px.</p>
+
+    <div class="type-row"><div class="spec">60 / 1.1 · 700<br>hero</div><p class="demo" style="font-size:var(--text-7xl);line-height:1.1;letter-spacing:-0.02em">Encontrá tu voz</p></div>
+    <div class="type-row"><div class="spec">48 / 1.1 · 700<br>h1</div><p class="demo" style="font-size:var(--text-6xl);line-height:1.1;letter-spacing:-0.02em">Valencia Toastmasters</p></div>
+    <div class="type-row"><div class="spec">42 / 1.1 · 700<br>h1 móvil</div><p class="demo" style="font-size:var(--text-5xl);line-height:1.1">Reuniones cada martes</p></div>
+    <div class="type-row"><div class="spec">34 / 1.1 · 700<br>h2</div><p class="demo" style="font-size:var(--text-4xl);line-height:1.1">Cómo funciona un club</p></div>
+    <div class="type-row"><div class="spec">28 / 1.2 · 700<br>h3</div><p class="demo" style="font-size:var(--text-3xl);line-height:1.2">Discurso preparado</p></div>
+    <div class="type-row"><div class="spec">24 / 1.3 · 700<br>h4</div><p class="demo" style="font-size:var(--text-2xl);line-height:1.3">Evaluaciones constructivas</p></div>
+    <div class="type-row"><div class="spec">18 / 2 · editorial<br>artículo</div><p class="demo editorial" style="max-width:none">Los clubes Toastmasters se reúnen para practicar oratoria en un entorno seguro.</p></div>
+    <div class="type-row"><div class="spec">16 / 1.4 · 400<br>base</div><p class="demo" style="font-size:var(--text-base)">Cada reunión sigue un formato probado: discursos, evaluaciones y ejercicios improvisados.</p></div>
+    <div class="type-row"><div class="spec">14 / 1.4 · 400<br>small</div><p class="demo" style="font-size:var(--text-sm);color:var(--muted-foreground)">Plaza del Ayuntamiento 1, València · Entrada libre para invitados.</p></div>
+    <div class="type-row"><div class="spec">12 / 1.4 · 700 caps<br>eyebrow</div><p class="demo eyebrow" style="color:var(--brand-maroon-500)">Programa educativo Pathways</p></div>
+  </section>
+
+  <section>
+    <span class="eyebrow">03 · Espacio y forma</span>
+    <h2>Espaciado, radios y sombras</h2>
+
+    <h3 class="group">Ritmo de sección y grilla</h3>
+    <div class="scale" style="margin-bottom:2rem">
+      <div style="width:4px;height:24px"></div><div style="width:8px;height:24px"></div>
+      <div style="width:12px;height:24px"></div><div style="width:16px;height:24px"></div>
+      <div style="width:20px;height:24px"></div><div style="width:24px;height:24px"></div>
+      <div style="width:30px;height:24px"></div><div style="width:32px;height:24px"></div>
+      <div style="width:40px;height:24px"></div><div style="width:60px;height:24px"></div>
+    </div>
+    <p class="hint">4 · 8 · 12 · 16 · 20 · 24 · 30 · 32 · 40 · 60 px. Los saltos de layout (30 de gutter y gutter de tarjeta, 60 de sección) quedan exactos; el interior de componentes se ajusta a grilla de 4.</p>
+
+    <h3 class="group">Radios</h3>
+    <div class="radii" style="margin-bottom:2rem">
+      <div class="box" style="border-radius:0">0 · panels</div>
+      <div class="box" style="border-radius:var(--radius-sm)">sm · 2.4</div>
+      <div class="box" style="border-radius:var(--radius-md)">md · 3.2</div>
+      <div class="box" style="border-radius:var(--radius-lg)">lg · 4</div>
+      <div class="box" style="border-radius:9999px">pill</div>
+    </div>
+
+    <h3 class="group">Sombras</h3>
+    <div class="grid cols-3">
+      <div class="shadowbox" style="box-shadow:var(--shadow-card)">shadow-card · hover de tarjeta</div>
+      <div class="shadowbox" style="box-shadow:var(--shadow-list)">shadow-list · fila en reposo</div>
+      <div class="shadowbox" style="box-shadow:var(--shadow-tooltip)">shadow-tooltip · menús</div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">04 · Componentes</span>
+    <h2>Botones</h2>
+    <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+      <button class="btn btn-default">Sumarme al club</button>
+      <button class="btn btn-info">Ver Pathways</button>
+      <button class="btn btn-highlight">Reservar mi lugar</button>
+      <button class="btn btn-secondary">Descargar guía</button>
+      <button class="btn btn-tertiary">Contactar al club</button>
+      <button class="btn btn-outline">Cómo llegar</button>
+      <button class="btn btn-destructive">Cancelar inscripción</button>
+      <button class="btn btn-ghost">Ver más</button>
+      <button class="btn btn-default btn-pill">Estilo portada</button>
+      <button class="btn btn-default btn-lg">Grande 44px</button>
+      <button class="btn btn-default btn-sm">Chico</button>
+      <button class="btn btn-default" disabled>Deshabilitado</button>
+    </div>
+    <p class="hint" style="margin-top:1rem"><code>btn-highlight</code> es el gold de marca: siempre con etiqueta tinta. Blanco sobre gold da 1.99:1 y no es aceptable.</p>
+
+    <h2 style="margin-top:3rem">Formularios</h2>
+    <div class="grid cols-2">
+      <div>
+        <label class="field" for="f1">Nombre y apellido</label>
+        <input class="input" id="f1" placeholder="María Fernández">
+        <p class="hint">Como figura en tu DNI.</p>
+      </div>
+      <div>
+        <label class="field" for="f2">Correo electrónico</label>
+        <input class="input" id="f2" aria-invalid="true" value="maria.fernandez@" aria-describedby="f2e">
+        <p class="hint error" id="f2e">Escribí un correo válido, por ejemplo nombre@dominio.com.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:3rem">Feedback</h2>
+    <div class="grid cols-2">
+      <div class="alert alert-info"><span aria-hidden="true">i</span><div><strong>Reunión confirmada</strong>Martes 20:00 en el Centre Cultural La Beneficència.</div></div>
+      <div class="alert alert-success"><span aria-hidden="true">✓</span><div><strong>Inscripción recibida</strong>Te enviamos el temario del primer discurso.</div></div>
+      <div class="alert alert-warning"><span aria-hidden="true">!</span><div><strong>Cambio de sede</strong>Esta semana nos reunimos en el aula 3.</div></div>
+      <div class="alert alert-destructive"><span aria-hidden="true">×</span><div><strong>No pudimos guardar</strong>Revisá los campos marcados e intentá de nuevo.</div></div>
+    </div>
+
+    <h2 style="margin-top:3rem">Tarjeta, badges y migas</h2>
+    <div class="grid cols-3">
+      <article class="card">
+        <span class="badge badge-highlight" style="margin-bottom:.75rem">Reunión abierta</span>
+        <h4>Primera visita gratuita</h4>
+        <p>Vení a una reunión, escuchá tres discursos y llevate el programa del club.</p>
+        <button class="btn btn-default btn-sm">Reservar</button>
+      </article>
+      <article class="card">
+        <span class="badge badge-default" style="margin-bottom:.75rem">Pathways</span>
+        <h4>Once rutas de aprendizaje</h4>
+        <p>Cada ruta combina discursos, evaluaciones y proyectos de liderazgo.</p>
+        <button class="btn btn-outline btn-sm">Ver rutas</button>
+      </article>
+      <article class="card">
+        <span class="badge badge-outline" style="margin-bottom:.75rem">Sede</span>
+        <h4>Centre Cultural La Beneficència</h4>
+        <p>Carrer de la Corona 36, València. Metro L4 hasta Pont de Fusta.</p>
+        <button class="btn btn-ghost btn-sm">Ver mapa</button>
+      </article>
+    </div>
+
+    <nav class="crumbs" aria-label="Migas de pan" style="margin-top:1.5rem">
+      <a href="#">Inicio</a><span aria-hidden="true">/</span><a href="#">Clubes</a><span aria-hidden="true">/</span><span aria-current="page">Valencia Toastmasters</span>
+    </nav>
+
+    <h2 style="margin-top:3rem">Navegación y despliegues</h2>
+    <div class="grid cols-2">
+      <div>
+        <div class="tabs" role="tablist" aria-label="Programa">
+          <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Discursos</button>
+          <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false">Evaluaciones</button>
+          <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false">Improvisados</button>
+        </div>
+        <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">Cinco a siete minutos por discurso, con objetivos claros por proyecto.</div>
+        <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>Evaluación escrita y oral, con criterios visibles antes de empezar.</div>
+        <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>Preguntas sorpresa de uno a dos minutos para entrenar la espontaneidad.</div>
+      </div>
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="true" aria-controls="a1">¿Necesito experiencia previa?<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="acc-body" id="a1">No. La mayoría de los socios empieza sin haber hablado nunca en público.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="a2">¿Puedo venir como invitado?<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="acc-body" id="a2" hidden>Sí, la primera visita es libre y sin compromiso.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false" aria-controls="a3">¿En qué idioma se habla?<span class="chev" aria-hidden="true">⌄</span></button>
+          <div class="acc-body" id="a3" hidden>Castellano, con discursos puntuales en valenciano e inglés.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="margin-top:3rem">Tabla y paginación</h2>
+    <table>
+      <caption class="hint" style="text-align:left;margin-bottom:.5rem">Próximas reuniones</caption>
+      <thead><tr><th scope="col">Fecha</th><th scope="col">Tema</th><th scope="col">Sede</th><th scope="col">Estado</th></tr></thead>
+      <tbody>
+        <tr><td>12 mar</td><td>Oratoria y confianza</td><td>La Beneficència</td><td><span class="badge badge-highlight">Abierta</span></td></tr>
+        <tr><td>19 mar</td><td>Estructura del discurso</td><td>La Beneficència</td><td><span class="badge badge-outline">Cupos</span></td></tr>
+        <tr><td>26 mar</td><td>Concurso de club</td><td>Aula 3</td><td><span class="badge badge-outline">Interno</span></td></tr>
+      </tbody>
+    </table>
+    <div class="pager" style="margin-top:1.25rem" role="navigation" aria-label="Paginación">
+      <a href="#" aria-label="Anterior">‹</a><a href="#" aria-current="page">1</a><a href="#">2</a><a href="#">3</a><a href="#" aria-label="Siguiente">›</a>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">05 · Editorial</span>
+    <h2>Artículo largo</h2>
+    <div class="editorial">
+      <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
+      <p>El serif sólo aparece en cuerpo de artículo. La interfaz, la navegación y los títulos de sección usan Inter.</p>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow">06 · Tema oscuro</span>
+    <h2>Soportada, y todavía una decisión de diseño</h2>
+    <div class="darkstrip">
+      <h4>Valencia Toastmasters de noche</h4>
+      <p>El sitio de referencia no tiene tema oscuro. Esta capa es una decisión de diseño y forma parte del contrato de v0.1: navy de marca como superficie y el amarillo como color de acción, con los mismos umbrales de contraste que el tema claro.</p>
+      <button class="btn btn-yellow">Inscribirme</button>
+      <button class="btn btn-outline" style="color:#f2f4f3;border-color:#6f93a8">Ver programa</button>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Tokens en <code>design/tokens.css</code> · evidencia y decisões abiertas en <code>docs/design-system-brief.md</code></footer>
+
+<script>
+  // Tabs
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        tabs.forEach(function (t) {
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          if (panel) panel.hidden = !on;
+        });
+      });
+    });
+  });
+  // Accordion
+  document.querySelectorAll('.acc-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      var body = document.getElementById(btn.getAttribute('aria-controls'));
+      if (body) body.hidden = open;
+    });
+  });
+</script>
+</body>
+</html>

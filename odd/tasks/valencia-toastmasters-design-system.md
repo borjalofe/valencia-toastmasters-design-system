@@ -1,0 +1,60 @@
+# Valencia Toastmasters design system
+
+Objetivo: proponer el sistema de diseño (tokens + mapeo de componentes) de la nueva web de Valencia Toastmasters, con shadcn/ui (Radix) como base y la identidad visual de toastmasters.org como referencia.
+Alcance: propuesta de tokens y adaptaciones documentadas. Sin implementación de la web ni del paquete shadcn.
+
+## Specs
+
+- S1: "Quiero crear un sistema de diseño para la nueva web de Valencia Toastmasters."
+- S2: "Para ello quiero usar ShadCN UI (radix) como base y adaptarlo a la identidad visual de toastmasters.org (la web oficial de Toastmasters International, organización de la que depende Valencia Toastmasters)."
+- S3: "toastmasters.org está creada con Bootstrap 3 y JQuery por lo que entiendo que habrá cosas que sean diferentes e incluso que no tengan correspondencia con ShadCN UI. en esos casos quiero propuestas de adaptación o alternativas en ShadCN UI (radix) que cumplan con la misma función que lo que hay en Bootstrap 3 y JQuery."
+- S4: "Para tener una buena visión de la marca, quiero que revises todas las páginas públicas del dominio toastmasters.org y me hagas una propuesta de tokens."
+
+## Tasks
+
+| ID | Spec | Route | Commit |
+| --- | --- | --- | --- |
+| T1 | S4 | Inline + gentle-ai-explore (background) | n/a (sin repo git) |
+| T2 | S1, S4 | Inline | n/a |
+| T3 | S2 | Inline | n/a |
+| T4 | S3 | Inline | n/a |
+| T5 | S1 | Inline | n/a |
+| T6 | S1-S4 | Inline | n/a |
+
+## Log
+
+L1 (usuario, verbatim): "Quiero crear un sistema de diseño para la nueva web de Valencia Toastmasters. Para ello quiero usar ShadCN UI (radix) como base y adaptarlo a la identidad visual de toastmasters.org (la web oficial de Toastmasters International, organización de la que depende Valencia Toastmasters). toastmasters.org está creada con Bootstrap 3 y JQuery por lo que entiendo que habrá cosas que sean diferentes e incluso que no tengan correspondencia con ShadCN UI. en esos casos quiero propuestas de adaptación o alternativas en ShadCN UI (radix) que cumplan con la misma función que lo que hay en Bootstrap 3 y JQuery. Para tener una buena visión de la marca, quiero que revises todas las páginas públicas del dominio toastmasters.org y me hagas una propuesta de tokens."
+
+L2 (decision): root del proyecto = /home/borjalofe/Pro/toastmasters-ds (directorio existente y vacío, sin git). No hay tracker; declaración `tracker: none`.
+
+L3 (decision): stack profile = Next.js App Router (o React SPA) + Tailwind CSS v4 + shadcn/ui sobre Radix. Los tokens se entregan como CSS custom properties (modelo shadcn) con espejo `@theme` de Tailwind v4 y tabla de equivalencia para v3.
+
+L4 (decision): evidencia de marca = capturas de páginas públicas de toastmasters.org con clase E1-E4; los valores no cerrables sin screenshot/computed style quedan como `unknown` con la evidencia que los cerraría.
+
+L5 (evidencia, shadcn/ui v4): contrato de tokens confirmado en docs oficiales (theming.mdx y skills/shadcn/customization.md) vía context7 `/shadcn-ui/ui`: Tailwind v4 con `@import "tailwindcss"`, `@theme inline` mapeando `--color-*` a CSS vars, colores en OKLCH, escala de radios derivada de `--radius` (`--radius-sm` a `--radius-4xl`), y tokens `--sidebar-*` + `--chart-1..5`. Convención `name` / `name-foreground`.
+
+L6 (incógnita a nombrar en el brief): (a) capa de marca local de Valencia Toastmasters (¿identidad propia o solo la del club dentro de la marca madre?); (b) licencia de las tipografías del sitio, que bloquea el bundling y exige sustituto abierto con declaración de gate.
+
+L7 (evidencia de cierre T2-T6): entregables escritos y verificados.
+- `design/tokens.css` (445 líneas): capa de marca E1, capa semántica shadcn, capa oscura soportada (G4 cerrado), `@theme inline` con breakpoints, tipografía, espacio, radios, sombras, movimiento y z-index.
+- `design/system.md` (216 líneas): tabla de tokens con fuente y clase de evidencia por fila.
+- `design/system.html` (444 líneas): artboard autocontenido, sin recursos externos, 37 atributos ARIA, `prefers-reduced-motion` respetado.
+- `docs/bootstrap-to-shadcn.md` (78 líneas): mapeo Bootstrap 3 + jQuery a shadcn/Radix con adaptaciones y deuda que no se traslada.
+- `docs/design-system-brief.md` (163 líneas): las 9 secciones del contrato de `plan-design-extract`.
+- `scripts/verify_tokens.py` (264 líneas): paridad de tokens bidireccional, 34 parejas de contraste, excepción del borde decorativo y procedencia de los 43 colores del artboard. `RESULT: all 39 checks passed`, exit 0.
+
+L8 (brecha declarada, no cerrada): S4 pidió revisar todas las páginas públicas. Se capturaron 12 de 31 rutas conocidas y `/sitemap.xml` no se procesó (respuesta mayor a 5 MB). Queda como gate G7 en el brief; no se declara S4 completo.
+
+L9 (verificación estructural): HTML sin etiquetas desbalanceadas, cero recursos externos, todos los artefactos referenciados por el brief existen, 9 secciones presentes. No verificado: render real en navegador, foco en navegador y fidelidad visual contra el sitio original.
+
+L10 (decisiones del usuario y pasada de evidencia dirigida): el club no tiene marca propia y hereda la de Toastmasters International (G1 cerrado); el sistema se base en las 7 familias de plantilla identificadas y las rutas interiores no capturadas no se persiguen (G7 cerrado). Para las dos incógnitas se descargó el CSS real del sitio (10 hojas, 439 KB) en lugar de inferir:
+- `:visited` existe una sola vez en todo el CSS: `Site.css .login-container footer a:visited { color: #005DC9 }`. Nuevo token `--link-visited` (6.16:1 en blanco, 5.65:1 en `#f5f5f5`), generalizado más allá del pie del login con inferencia declarada.
+- `.btn-secondary` (Site.css) y `.button-secondary` (main.css) son clases distintas, no un conflicto de orden de carga. `Site.css` = relleno `#dcb33b` con etiqueta negra (10.55:1) y hover blanco sobre `#F2DF74` = 1.35:1, que falla; queda como `secondary`. `main.css` = píldora contorneada, blanco con borde y etiqueta marrón, `min-width: 200px`, `padding: 10px 0`; queda como `tertiary` con tokens propios.
+- Corrección de registro: el resumen anterior decía que `main.css .button-secondary` era blanco sobre `#772432`. Es lo contrario: relleno blanco con etiqueta marrón. Corregido en tokens, system.md y brief.
+- Corrección del foco: `main.css a:focus-visible` declara `4px dashed black` y en la línea siguiente `3px solid #035FC2`, que lo pisa. El foco vivo es sólido a 3 px. `--ring` pasa de `#0248c2` a `#035fc2` (6.14:1) y la base usa 3 px: G2 se cierra sin desviación.
+- Verificador ampliado a 46 comprobaciones (link-visited en claro y oscuro, tertiary etiqueta y borde, en ambos temas). `RESULT: all 46 checks passed`, exit 0.
+
+L11 (gates G3 y G4 cerrados por decisión del usuario):
+- **G3, tipografías.** No hay licencia para Gotham A/B ni Chaparral Pro: son familias comerciales de Adobe Fonts servidas con kits de cliente (`ikt8amp.js`, `lmg8bcx`) que no se pueden empaquetar ni redistribuir. Inter y Source Serif 4 pasan a ser la tipografía canónica del sistema, no un sustituto provisional. Las originales quedan sólo como fallback nominal en la pila; no se carga kit, no se sirve webfont y no se empaqueta ningún binario. Consecuencia documentada en `design/tokens.css`, `design/system.md`, el brief y el ADR previsto en V01-26.
+- **G4, tema oscuro.** La capa `.dark` entra en el contrato de v0.1: se audita con los mismos umbrales de contraste que el tema claro y ningún componente se acepta verificado en un solo tema. Sigue siendo decisión de diseño y no evidencia, porque el sitio de referencia no tiene tema oscuro; así queda escrito en tokens, system.md, artboard y brief.
+- Sin cambios de valores de token: el verificador sigue en 46/46 y el alcance del backlog no se mueve (82 issues, 68 componentes).

@@ -1,0 +1,226 @@
+# Valencia Toastmasters — design system
+
+Tokens for the new Valencia Toastmasters site. Source of truth: `design/tokens.css`.
+Reference identity: `https://www.toastmasters.org` (Toastmasters International, the parent organisation).
+Target stack: Tailwind CSS v4 + shadcn/ui over Radix. Full evidence, evidence classes and open gates: `docs/design-system-brief.md`. Bootstrap 3 → shadcn component mapping: `docs/bootstrap-to-shadcn.md`.
+
+Evidence classes: **E1** declared in the reference CSS, **E2** observed in served markup, **E3** arithmetic or inferred, **D** derived to satisfy WCAG AA (the ratio is shown).
+
+## Brand colors
+
+Values inherited from the parent brand. `toastmasters.org` is the only source; no local club identity was captured, so treat these as `inherited` (see gate G1).
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--brand-maroon-500` | `#772432` | Primary brand colour: primary actions, headings accents, rules | E1 `Site.css .btn-primary{background-color}` |
+| `--brand-maroon-800` | `#52141d` | Primary hover and focus | E1 `Site.css .btn-primary:hover` |
+| `--brand-maroon-700` | `#69212d` | Header gradient dark stop | E1 `Site.css .mainHeader{background}` |
+| `--brand-maroon-600` | `#722431` | Header top bar, editorial rules | E1 `Site.css .mainHeader{border-top:42px solid}` |
+| `--brand-maroon-400` | `#892c3b` | Header gradient light stop | E1 `Site.css .mainHeader{background}` |
+| `--brand-maroon-900` | `#49141c` | Gradient end for primary buttons | E1 `Site.css .btn-primary.btn-gradient` |
+| `--brand-navy-700` | `#004165` | Secondary brand colour: informational surfaces, dark panels | E1 `Site.css .blueBox{background}` |
+| `--brand-navy-800` | `#012a42` | Navy hover | E1 `Site.css .btn-info:hover` |
+| `--brand-navy-600` | `#006094` | Light navy for gradients and hover text on dark | E1 `common.css :root{--secondary:#006094}` |
+| `--brand-navy-900` | `#022a3a` | Deep navy gradient stop, dark-theme background | E1 `main.css .bg-graidient-blue` |
+| `--brand-yellow-400` | `#f2df74` | Attention accent: highlight chips, badges, dark-theme primary | E1 `Site.css .btn-secondary:hover`, `.memberNav a` |
+| `--brand-gold-400` | `#dcb33b` | Strong accent surface; always pairs with ink, never white | E1 `Site.css .btn-secondary{background}` |
+| `--brand-blue-700` | `#0248c2` | Link text and pagination | E1 `Site.css .pagination>li>a` |
+| `--brand-blue-600` | `#035fc2` | Focus ring | E1 `main.css a:focus-visible{outline:3px solid}` |
+| `--brand-blue-500` | `#005dc9` | Visited link | E1 `Site.css .login-container footer a:visited` |
+| `--brand-ink-900` | `#1d252c` | Default body text | E1 `Site.css .siteWrap{color}` |
+| `--brand-ink-800` | `#333333` | Heading text | E1 `Site.css h4{color:#333}`, `common.css --csptext` |
+| `--brand-ink-700` | `#414346` | h5 and dense label text | E1 `Site.css h5{color:#414346}` |
+| `--brand-ink-600` | `#5f6a72` | Muted and secondary text | E1 `Site.css .itemList.barStyle ul a` |
+| `--brand-ink-500` | `#6c6d6a` | Footer metadata, back-to-top surface | E1 `Site.css .menuTools .btn-default` |
+| `--brand-neutral-divider` | `#a9b2b1` | Structural dividers between menu rows | E1 `Site.css .secondaryNav .mainMenu li{border-top}` |
+| `--brand-neutral-border` | `#d1d2d4` | Decorative borders and card outlines | E1 `Site.css .menuWrap` |
+| `--brand-surface-0` | `#ffffff` | Page surface | E1 `main.css body{background-color}` |
+| `--brand-surface-50` | `#fbfbfb` | Modal header, quiet panel | E1 `Modal.css .modal-header` |
+| `--brand-surface-100` | `#f7f7f7` | Alternating section bands | E1 `Site.css .filters li` |
+| `--brand-surface-200` | `#f5f5f5` | Wells, tab panes, input wells | E1 `bootstrap.css .well` |
+| `--brand-surface-300` | `#eeeeed` | Content boxes | E1 `Site.css .contentBox` |
+| `--brand-surface-400` | `#e8e8e8` | Control default surface | E1 `Site.css .btn-default` |
+| `--brand-surface-500` | `#e0e0e0` | Disabled and inert surfaces | E1 `Site.css .filters li` |
+| `--brand-scrim` | `rgb(0 0 0 / 0.5)` | Hero image scrim, modal backdrop | E1 `Site.css .heroBanners .slide:after` |
+| `--brand-danger` | `#a94442` | Source of `--destructive` | E1 `login.min.css .text-danger` |
+| `--brand-success-source` | `#5cb85c` | Reference-only: Bootstrap green kept as the provenance of the success derivation | E1 `bootstrap.css .btn-success` |
+| `--brand-success-surface` | `#dff0d8` | Source of `--success-surface` | E1 `bootstrap.css .alert-success` |
+| `--brand-warning-surface` | `#fffaba` | Source of `--warning` | E1 `Site.css .alert-warning` |
+| `--brand-warning-ink` | `#5e6b74` | Source of `--warning-foreground` | E1 `Site.css .alert-warning{color}` |
+| `--brand-info-surface` | `#d9edf7` | Source of `--info-surface` | E1 `bootstrap.css .alert-info` |
+
+## Semantic colors
+
+The shadcn contract. Components consume these names only; they resolve into the brand layer above.
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--background` | `var(--brand-surface-0)` | Page background | E1 |
+| `--foreground` | `var(--brand-ink-900)` | Default text (15.52:1) | E1 |
+| `--card` | `var(--brand-surface-0)` | Card surface | E1 |
+| `--card-foreground` | `var(--brand-ink-900)` | Card text | E1 |
+| `--popover` | `var(--brand-surface-0)` | Overlay surface | E1 |
+| `--popover-foreground` | `var(--brand-ink-900)` | Overlay text | E1 |
+| `--primary` | `var(--brand-maroon-500)` | Primary action (10.08:1 with white) | E1 |
+| `--primary-foreground` | `#ffffff` | Label on primary | E1 |
+| `--primary-hover` | `var(--brand-maroon-800)` | Primary hover | E1 |
+| `--secondary` | `var(--brand-surface-200)` | Quiet action surface. Not the brand navy see A3 | E1 |
+| `--secondary-foreground` | `var(--brand-ink-900)` | Label on secondary | E1 |
+| `--tertiary` | `var(--brand-surface-0)` | Outlined call to action: white fill | E1 `main.css .button-secondary{background-color}` |
+| `--tertiary-foreground` | `var(--brand-maroon-500)` | Outline label (10.08:1) | E1 |
+| `--tertiary-border` | `var(--brand-maroon-500)` | Outline border (10.08:1) | E1 `main.css .button-secondary{border}` |
+| `--muted` | `var(--brand-surface-200)` | Muted surface | E1 |
+| `--muted-foreground` | `var(--brand-ink-600)` | Muted text (5.54:1) | E1 |
+| `--accent` | `var(--brand-surface-200)` | Menubar and list hover surface | E1 |
+| `--accent-foreground` | `var(--brand-maroon-500)` | Hover label | E1 |
+| `--destructive` | `#a94442` | Destructive action (5.85:1 with white) | E1 `login.min.css .text-danger` |
+| `--destructive-foreground` | `#ffffff` | Label on destructive | E1 |
+| `--success` | `#428442` | Success action (4.55:1 with white) | D from E1 `#5cb85c`, which fails at 2.48:1 |
+| `--success-foreground` | `#ffffff` | Label on success | E1 |
+| `--success-surface` | `#dff0d8` | Success alert surface | E1 `bootstrap.css .alert-success` |
+| `--success-surface-foreground` | `#2d5c30` | Success alert text (6.55:1) | D |
+| `--warning` | `#fffaba` | Warning alert surface | E1 `Site.css .alert-warning` |
+| `--warning-foreground` | `#5e6b74` | Warning alert text (5.13:1) | E1 `Site.css .alert-warning{color}` |
+| `--info` | `var(--brand-navy-700)` | Informational action (10.80:1 with white) | E1 `Site.css .btn-info{background:#014165}` |
+| `--info-foreground` | `#ffffff` | Label on info | E1 |
+| `--info-surface` | `#d9edf7` | Info alert surface | E1 `bootstrap.css .alert-info` |
+| `--info-surface-foreground` | `#31708f` | Info alert text (4.53:1) | E1 |
+| `--highlight` | `var(--brand-yellow-400)` | Attention chip (11.52:1 with ink) | E1 |
+| `--highlight-foreground` | `var(--brand-ink-900)` | Label on highlight | E1 |
+| `--highlight-strong` | `var(--brand-gold-400)` | Emphasis surface (7.80:1 with ink) | E1 |
+| `--border` | `var(--brand-neutral-border)` | Decorative borders only, 1.51:1 | E1 |
+| `--input` | `#7f8b89` | Control boundary, 3.23:1 on white and on `#f5f5f5` | D |
+| `--ring` | `var(--brand-blue-600)` | Focus ring, 6.14:1 on white, 5.63:1 on `#f5f5f5` | E1 `main.css a:focus-visible` |
+| `--link` | `var(--brand-blue-700)` | Link text (7.75:1) | E1 |
+| `--link-hover` | `#742330` | Link hover (10.37:1) | E1 `Site.css .siteWrap a:hover` |
+| `--link-visited` | `var(--brand-blue-500)` | Visited link (6.16:1 on white, 5.65:1 on `#f5f5f5`) | E1 `Site.css .login-container footer a:visited` |
+| `--chart-1` | `var(--brand-maroon-500)` | Series 1 | E1 |
+| `--chart-2` | `var(--brand-navy-700)` | Series 2 | E1 |
+| `--chart-3` | `var(--brand-gold-400)` | Series 3 | E1 |
+| `--chart-4` | `var(--brand-blue-700)` | Series 4 | E1 |
+| `--chart-5` | `var(--brand-ink-600)` | Series 5 | E1 |
+| `--sidebar` | `var(--brand-surface-50)` | Sidebar surface | E1 |
+| `--sidebar-foreground` | `var(--brand-ink-900)` | Sidebar text | E1 |
+| `--sidebar-primary` | `var(--brand-maroon-500)` | Sidebar active item | E1 |
+| `--sidebar-primary-foreground` | `#ffffff` | Sidebar active label | E1 |
+| `--sidebar-accent` | `var(--brand-surface-200)` | Sidebar hover | E1 |
+| `--sidebar-accent-foreground` | `var(--brand-maroon-500)` | Sidebar hover label | E1 |
+| `--sidebar-border` | `var(--brand-neutral-border)` | Sidebar divider | E1 |
+| `--sidebar-ring` | `var(--brand-blue-700)` | Sidebar focus ring | E1 |
+
+Gate G4 closed: the palette ships as two themes. `.dark` is part of the v0.1 contract and answers to the same contrast thresholds as the light layer, so no component is accepted with only one theme verified. It stays a design decision and not brand evidence, because the reference site has no dark theme.
+
+## Typography
+
+Gate G3 closed: the club holds no licence for Gotham A/B or Chaparral Pro, so Inter and Source Serif 4 are the canonical faces and not substitutes waiting for a licence. The licensed names appear only as a nominal local fallback in the stacks; no kit is loaded, no webfont is served and no binary is vendored.
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--font-sans` | `"Inter", ui-sans-serif, system-ui, ...` | Body, UI, navigation | E1 `Base/Typography.css`, `Site.css .siteWrap{font-family}` |
+| `--font-display` | `"Inter", ui-sans-serif, system-ui, ...` | Headings and hero. Replaces Gotham A/B | E1 `homepage.css .logo-text` referenced Gotham; G3 closed |
+| `--font-editorial` | `"Source Serif 4", "Chaparral Pro", Georgia, serif` | Long-form articles only. Replaces licensed chaparral-pro | E1 `Magazine.css .article-body`; G3 closed |
+| `--font-mono` | `ui-monospace, "SFMono-Regular", ...` | Code and data | not in source |
+| `--text-caption` | `0.75rem` | Captions and image credits | E1 `homepage.css p.caption` |
+| `--text-sm` | `0.875rem` | Dense UI, footer, table cells | E1 `bootstrap.css @font-size-base` |
+| `--text-base` | `1rem` | Body and controls | E1 `Site.css .form-control{font-size:16px}` |
+| `--text-lg` | `1.125rem` | Article body, lead paragraphs | E1 `Magazine.css .article-body` |
+| `--text-xl` | `1.25rem` | h5, modal titles | E1 `Modal.css .modal-header` |
+| `--text-2xl` | `1.5rem` | h4, card titles | E1 `common.css .mainhead h3`, `homepage.css .card-h2` |
+| `--text-3xl` | `1.75rem` | h3 | E1 `common.css h3{24px/28px}` |
+| `--text-4xl` | `2.125rem` | h2 | E3 `Site.css h2 2.111em` at 16px |
+| `--text-5xl` | `2.625rem` | h1 at desktop | E1 `Site.css h1{2.625em}` |
+| `--text-6xl` | `3rem` | h1 at large desktop | E3 `Site.css h1 2.68em` at 18px |
+| `--text-7xl` | `3.75rem` | Hero headline | E1 `Site.css .heroBanners .header h1` |
+| `--leading-tight` | `1.1` | Headings | E1 `Site.css h1..h2` |
+| `--leading-snug` | `1.25` | Buttons, labels | E1 `bootstrap.css .btn{line-height:1.42857}` rounded for controls |
+| `--leading-normal` | `1.4` | Body | E1 `Site.css .siteWrap{line-height:1.4}` |
+| `--leading-relaxed` | `1.5` | Fine print | E1 `homepage.css .fine-print` |
+| `--leading-loose` | `2` | Editorial article body (18/36) | E1 `Magazine.css .article-body{line-height:36px}` |
+| `--tracking-tight` | `-0.02em` | Large display sizes | E3 no declared tracking |
+| `--tracking-normal` | `0em` | Default | E3 |
+| `--tracking-wide` | `0.02em` | Small caps labels | E3 |
+| `--tracking-caps` | `0.08em` | Uppercase eyebrows and table heads | E3 `Site.css .titleBar` uppercase, no declared spacing |
+
+## Spacing
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--spacing` | `0.25rem` | Component-internal steps on a 4px grid | E3 snap of a 5/10/15/20 source rhythm |
+| `--space-section-y` | `3.75rem` | Section rhythm at desktop | E1 `homepage.css .pad-60-0-60-0` |
+| `--space-section-y-compact` | `1.875rem` | Section rhythm under 794px | E1 `homepage.css` |
+| `--space-card-inset` | `1.875rem` | Card padding | E1 `homepage.css .card-white-pad-30` |
+| `--space-card-stack` | `0.9375rem` | Vertical gap between cards | E1 `homepage.css .card-white-pad-0{margin:15px 0}` |
+| `--space-grid-gutter` | `1.875rem` | Column gutter | E1 `bootstrap.css .row{margin:0 -15px}` |
+| `--space-hero-pad` | `2.5rem` | Hero content padding | E1 `main.css` hero padding 40px |
+| `--space-control-y` | `0.375rem` | Control vertical padding | E1 `bootstrap.css @padding-base-vertical` |
+| `--space-control-x` | `0.75rem` | Control horizontal padding | E1 `bootstrap.css @padding-base-horizontal` |
+| `--container-brand` | `73.125rem` | Main content max width | E1 `bootstrap.css @container-lg` |
+| `--container-nav` | `74.625rem` | Header and nav max width | E1 `Site.css .mainNav` |
+
+## Radius
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--radius` | `0.25rem` | Base radius all shadcn radii derive from | E1 `bootstrap.css @border-radius-base` |
+| `--radius-sm` | `calc(var(--radius) * 0.6)` | Chips, badges | D shadcn v4 scale |
+| `--radius-md` | `calc(var(--radius) * 0.8)` | Inputs, buttons | D shadcn v4 scale |
+| `--radius-lg` | `calc(var(--radius) * 1.4)` | Cards, popovers | D shadcn v4 scale |
+| `--radius-xl` | `calc(var(--radius) * 2.2)` | Dialogs | D shadcn v4 scale |
+| `--radius-pill` | `9999px` | Homepage CTA style | E1 `homepage.css .btn{border-radius:20px/50px}` |
+| `--radius-square` | `0px` | Panels, pagination, alerts, tabs | E1 `Site.css .panel`, `.pagination`, `.alert-warning` |
+
+## Shadows
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--shadow-card` | `0 3px 6px rgb(0 0 0 / 0.16), 0 3px 6px rgb(0 0 0 / 0.23)` | Resting card elevation | E1 `homepage.css .card-white-pad-0` |
+| `--shadow-list` | `2px 2px 5px rgb(0 0 0 / 0.1)` | Resting list row | E1 `Site.css .itemList.barStyle a` |
+| `--shadow-list-hover` | `2px 4px 7px rgb(0 0 0 / 0.3)` | List row hover | E1 `Site.css .itemList.barStyle a:hover` |
+| `--shadow-table` | `0 2px 4px rgb(0 0 0 / 0.2)` | Stacked table on mobile | E1 `Site.css .contentBox .table` |
+| `--shadow-tooltip` | `0 6px 9px rgb(0 0 0 / 0.16)` | Tooltips and header menus | E1 `topnavigation.css .i_m_tooltip .hover_contant` |
+| `--shadow-shell` | `0 0 8px rgb(0 0 0 / 0.6)` | Off-canvas drawer edge | E1 `Site.css .siteWrap` |
+
+## Motion
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--ease-out` | `cubic-bezier(0, 0, 0.58, 1)` | Default easing, the reference site's `ease-out` | E1 `Site.css transition: all .3s ease-out` |
+| `--ease-in-out` | `cubic-bezier(0.42, 0, 0.58, 1)` | Card hover, drawer | E1 `Site.css .4s ease-in-out` |
+| `--duration-fast` | `150ms` | Control state changes | E1 `bootstrap.css .15s` |
+| `--duration-base` | `300ms` | Default transition | E1 `Site.css all .3s` |
+| `--duration-slow` | `500ms` | Large surface changes | E1 `Site.css all .5s` |
+| `--duration-shell` | `600ms` | Off-canvas drawer | E1 `Site.css .6s ease-out` |
+
+## Layering
+
+| Token | Value | Usage | Evidence |
+| --- | --- | --- | --- |
+| `--z-sticky` | `500` | Sticky header and search | E1 `Site.css .mainHeader .siteSearch` |
+| `--z-dropdown` | `1000` | Menus and popovers | E1 `bootstrap.css .dropdown-menu` |
+| `--z-overlay` | `1030` | Tooltips and hover cards | E1 `bootstrap.css .tooltip` |
+| `--z-sheet` | `1040` | Mobile drawer | E1 `Site.css .menuWrap` was 9999, above modals; corrected |
+| `--z-modal` | `1050` | Dialogs | E1 `bootstrap.css .modal` |
+| `--z-toast` | `1070` | Toasts | D |
+| `--z-consent` | `9050` | Cookie banner | E1 `Footer.css .privacy-warning` |
+
+## Breakpoints
+
+Tailwind v4 defaults are kept so shadcn components behave as documented. The mapping shows where they land against the reference site's Bootstrap 3 breakpoints.
+
+| Token | Value | Maps to | Evidence |
+| --- | --- | --- | --- |
+| `--breakpoint-sm` | `40rem` | Between Bootstrap xs and sm | E1 Tailwind default |
+| `--breakpoint-md` | `48rem` | Bootstrap `@screen-sm` 768px, exact | E1 `bootstrap.css` |
+| `--breakpoint-lg` | `64rem` | Bootstrap `@screen-md` 992px, shifted to 1024px | E1, 3.2% shift |
+| `--breakpoint-xl` | `80rem` | Bootstrap `@screen-lg` 1200px, shifted to 1280px | E1, 6.7% shift |
+| `--breakpoint-2xl` | `96rem` | Above the reference site's largest container | E1 Tailwind default |
+
+## Component rules
+
+- Buttons: `default` is maroon primary, `secondary` is the light surface, `tertiary` is the maroon outline from `main.css .button-secondary` (white fill, 1px maroon border, maroon label, `min-width: 200px`, centred), `info` is navy, `highlight` is gold with ink label, `destructive` is `#a94442`. Never white text on `--highlight-strong` (1.99:1). Minimum height 44px for touch, so `size="lg"` is the default on mobile-first pages.
+- Links carry three states: `--link` unvisited, `--link-visited` once visited, `--link-hover` on hover and focus. The reference site declares exactly one `:visited` rule in its whole CSS, scoped to the login footer, value `#005dc9`; the token generalises it to the whole site.
+- Inputs: boundary uses `--input`, not `--border`. `--border` is decorative and does not meet the 3:1 non-text contrast minimum.
+- Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
+- Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.
+- Uppercase is a label style with `--tracking-caps`, never body text. The reference site uppercases page titles, table heads, hero headlines and eyebrows.
+- Editorial serif is reserved for long-form article bodies. UI never uses it.
