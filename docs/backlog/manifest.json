@@ -576,5 +576,10 @@
       "labels": [],
       "milestone": 7
     }
-  ]
+  ],
+  "approval": {
+    "decision": "approved",
+    "repository": "borjalofe/valencia-toastmasters-design-system",
+    "draft_digest": "62f42552b0b1446b5811a3af93c5a2a13e2e7deb2173c43ffd876e537cd95f09"
+  }
 }
