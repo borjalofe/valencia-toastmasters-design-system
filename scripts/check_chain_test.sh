@@ -19,6 +19,7 @@ echo "1. green run"
 out=$(sh scripts/check.sh)
 printf '%s\n' "$out" | grep -q '^== tokens =='
 printf '%s\n' "$out" | grep -q '^== artboard =='
+printf '%s\n' "$out" | grep -q '^== button height =='
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
@@ -34,7 +35,7 @@ rc=$?
 set -e
 [ "$rc" -eq 1 ]
 printf '%s\n' "$out" | grep -q 'FAIL  1 token(s) declared but undocumented: --ring'
-printf '%s\n' "$out" | grep -q 'RESULT: 1 failure(s) out of 45 checks'
+printf '%s\n' "$out" | grep -q 'RESULT: 1 failure(s) out of'
 ! printf '%s\n' "$out" | grep -q '^== artboard =='
 ! printf '%s\n' "$out" | grep -q 'all available checks passed'
 cp "$work/system.md" design/system.md
@@ -44,5 +45,9 @@ echo "3. workflow statics"
 ! grep -q 'secrets\.' .github/workflows/verify-tokens.yml
 ! grep -q 'matrix:' .github/workflows/verify-tokens.yml
 grep -q 'contents: read' .github/workflows/verify-tokens.yml
+grep -q 'python3 scripts/check_button.py' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/check_button_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'npm ci' .github/workflows/verify-tokens.yml
+grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml
 
 echo "OK check chain"

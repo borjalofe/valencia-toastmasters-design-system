@@ -153,6 +153,9 @@ TEXT_PAIRS = [
     ("link-visited on background", "link-visited", "background", 4.5),
     ("link-visited on muted", "link-visited", "muted", 4.5),
     ("tertiary-foreground on tertiary", "tertiary-foreground", "tertiary", 4.5),
+    ("secondary-foreground on border", "secondary-foreground", "border", 4.5),
+    ("tertiary-foreground on secondary", "tertiary-foreground", "secondary", 4.5),
+    ("foreground on muted", "foreground", "muted", 4.5),
     ("sidebar-foreground on sidebar", "sidebar-foreground", "sidebar", 4.5),
     ("sidebar-primary-foreground on sidebar-primary", "sidebar-primary-foreground", "sidebar-primary", 4.5),
     ("sidebar-accent-foreground on sidebar-accent", "sidebar-accent-foreground", "sidebar-accent", 4.5),
@@ -179,7 +182,50 @@ DARK_PAIRS = [
     ("dark tertiary-border on tertiary", "tertiary-border", "tertiary", 3.0),
     ("dark border-adjacent input on card", "input", "card", 3.0),
     ("dark input on background", "input", "background", 3.0),
+    ("dark ring on background", "ring", "background", 3.0),
+    ("dark ring on muted", "ring", "muted", 3.0),
+    ("dark secondary-foreground on secondary", "secondary-foreground", "secondary", 4.5),
+    ("dark secondary-foreground on border", "secondary-foreground", "border", 4.5),
+    ("dark tertiary-foreground on secondary", "tertiary-foreground", "secondary", 4.5),
+    ("dark foreground on muted", "foreground", "muted", 4.5),
 ]
+
+# Pairs that must stay below the AA threshold. The sheet forbids them, so the
+# verifier proves the prohibition is measured and not folklore: if a palette
+# change ever made white usable on the strong gold, this check would fail and
+# force the documentation to be rewritten on purpose.
+FORBIDDEN_PAIRS = {
+    "light": [("white on highlight-strong", "brand-surface-0", "highlight-strong", 4.5)],
+    "dark": [("white on highlight-strong", "brand-surface-0", "highlight-strong", 4.5)],
+}
+
+# The button section of design/system.html renders these tokens in both themes,
+# so the artboard mirror must agree with the sheet on them. The rest of the
+# mirror still carries older drift; it is measured, not yet enforced.
+ARTBOARD_TOKENS = (
+    "background",
+    "foreground",
+    "primary",
+    "primary-foreground",
+    "primary-hover",
+    "secondary",
+    "secondary-foreground",
+    "tertiary",
+    "tertiary-foreground",
+    "tertiary-border",
+    "info",
+    "info-foreground",
+    "highlight",
+    "highlight-foreground",
+    "highlight-strong",
+    "destructive",
+    "destructive-foreground",
+    "muted",
+    "muted-foreground",
+    "border",
+    "input",
+    "ring",
+)
 
 
 def main() -> int:
@@ -236,6 +282,17 @@ def main() -> int:
             text = f"{label}: {name} = {value:.2f}:1 (needs {minimum})"
             ok(text) if value >= minimum else bad(text)
 
+    print("\n  forbidden pairs (must stay below the AA threshold)")
+    for label, table in (("light", root), ("dark", dark_resolved)):
+        for name, fg_tok, bg_tok, maximum in FORBIDDEN_PAIRS[label]:
+            fg, bg = resolve(fg_tok, table), resolve(bg_tok, table)
+            if not fg or not bg or not fg.startswith("#") or not bg.startswith("#"):
+                bad(f"{label}: cannot resolve {fg_tok} / {bg_tok}")
+                continue
+            value = ratio(fg, bg)
+            text = f"{label}: {name} = {value:.2f}:1, below {maximum} as the sheet requires"
+            ok(text) if value < maximum else bad(text)
+
     print("\n  documented exception (decorative border, must stay below 3:1)")
     border = resolve("border", root)
     if border and border.startswith("#"):
@@ -259,6 +316,36 @@ def main() -> int:
         bad(f"{len(orphans)} colour(s) in system.html with no token origin: {', '.join(orphans)}")
     else:
         ok(f"all {len(inline)} colours in system.html trace to preset/tokens.css or a documented value")
+
+    print("\n4. design/system.html mirrors the tokens the button section renders")
+    style = html.split("<style>", 1)[-1].split("</style>", 1)[0]
+    blocks: dict[str, dict[str, str]] = {}
+    for selector, body in re.findall(r"(:root|\.dark)\s*\{(.*?)\}", style, re.S):
+        blocks[selector] = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;{}]+);", body))
+    for selector, reference, label in (
+        (":root", {**theme, **root}, "light"),
+        (".dark", declared, "dark"),
+    ):
+        decls = blocks.get(selector, {})
+        table = {**reference, **decls}
+        matched: list[str] = []
+        problems: list[str] = []
+        for name in ARTBOARD_TOKENS:
+            token = f"--{name}"
+            if token not in decls:
+                problems.append(f"{token} is missing from the {selector} block")
+                continue
+            got, want = resolve(token, table), resolve(token, reference)
+            if not got or not want or not got.startswith("#") or not want.startswith("#"):
+                problems.append(f"{token} does not resolve to a colour")
+            elif expand_hex(got) != expand_hex(want):
+                problems.append(f"{token} = {got}, the sheet says {want}")
+            else:
+                matched.append(token)
+        for problem in problems:
+            bad(f"{label} artboard mirror: {problem}")
+        if not problems:
+            ok(f"{label} artboard mirror: {len(matched)} tokens match preset/tokens.css")
 
     print()
     if failures:

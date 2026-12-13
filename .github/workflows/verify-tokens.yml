@@ -1,7 +1,8 @@
 name: Verify design system
 
 # Every push and every pull request. No secrets, no matrix, no third-party
-# service: the job needs a checkout and a Python interpreter, nothing else.
+# service: the job needs a checkout, a Python interpreter and Node for the
+# typecheck, nothing else.
 on:
   push:
   pull_request:
@@ -42,6 +43,33 @@ jobs:
         run: python3 scripts/check_artboard.py
 
       - name: Test the artboard check
-        # Today no component is published, so the check above runs over an empty
-        # set. This fixture proves it fails on the four ways documentation rots.
+        # The fixtures prove the check fails on the four ways documentation rots,
+        # including with no component published at all.
         run: sh scripts/check_artboard_test.sh
+
+      - name: Check the button height
+        # Resolves the declared heights of every variant and size: 44 px or the
+        # step fails with the pixel value it read.
+        run: python3 scripts/check_button.py
+
+      - name: Test the button height check
+        # Proves the check above fails on a 34 px floor, a fixed 32 px size, a
+        # missing floor, a renamed variant, an undocumented size, a missing
+        # variant hover and a capped artboard rule.
+        run: sh scripts/check_button_test.sh
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        # npm ci refuses a lockfile that disagrees with package.json, which is
+        # the only way this registry stays installable.
+        run: npm ci
+
+      - name: Typecheck the registry
+        # The component is TypeScript with no build step: tsc --noEmit is the
+        # whole compilation story, and it runs on every push.
+        run: npx tsc --noEmit

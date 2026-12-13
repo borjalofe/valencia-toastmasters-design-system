@@ -23,10 +23,12 @@ else
   printf '\n== artboard == skipped: scripts/check_artboard.py arrives with V01-04 (issue #4)\n'
 fi
 
-if [ -d registry ] && [ -x node_modules/.bin/tsc ]; then
+step "button height" python3 scripts/check_button.py
+
+if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
 else
-  printf '\n== types == skipped: registry/ and a local tsc arrive with V01-05 (issue #5)\n'
+  printf '\n== types == skipped: no local tsc, run npm ci first\n'
 fi
 
 if [ -x node_modules/.bin/shadcn ]; then
