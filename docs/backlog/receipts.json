@@ -1,0 +1,417 @@
+{
+  "manifest_digest": "62f42552b0b1446b5811a3af93c5a2a13e2e7deb2173c43ffd876e537cd95f09",
+  "objects": {
+    "V01-01": {
+      "number": 1,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/1"
+    },
+    "V01-02": {
+      "number": 2,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/2"
+    },
+    "V01-03": {
+      "number": 3,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/3"
+    },
+    "V01-04": {
+      "number": 4,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/4"
+    },
+    "V01-05": {
+      "number": 5,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/5"
+    },
+    "V01-06": {
+      "number": 6,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/6"
+    },
+    "V01-07": {
+      "number": 7,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/7"
+    },
+    "V01-08": {
+      "number": 8,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/8"
+    },
+    "V01-09": {
+      "number": 9,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/9"
+    },
+    "V01-10": {
+      "number": 10,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/10"
+    },
+    "V01-11": {
+      "number": 11,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/11"
+    },
+    "V01-12": {
+      "number": 12,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/12"
+    },
+    "V01-13": {
+      "number": 13,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/13"
+    },
+    "V01-14": {
+      "number": 14,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/14"
+    },
+    "V01-15": {
+      "number": 15,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/15"
+    },
+    "V01-16": {
+      "number": 16,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/16"
+    },
+    "V01-17": {
+      "number": 17,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/17"
+    },
+    "V01-18": {
+      "number": 18,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/18"
+    },
+    "V01-19": {
+      "number": 19,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/19"
+    },
+    "V01-20": {
+      "number": 20,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/20"
+    },
+    "V01-21": {
+      "number": 21,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/21"
+    },
+    "V01-22": {
+      "number": 22,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/22"
+    },
+    "V01-23": {
+      "number": 23,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/23"
+    },
+    "V01-24": {
+      "number": 24,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/24"
+    },
+    "V01-25": {
+      "number": 25,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/25"
+    },
+    "V01-26": {
+      "number": 26,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/26"
+    },
+    "V01-27": {
+      "number": 27,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/27"
+    },
+    "V02-01": {
+      "number": 28,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/28"
+    },
+    "V02-02": {
+      "number": 29,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/29"
+    },
+    "V02-03": {
+      "number": 30,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/30"
+    },
+    "V02-04": {
+      "number": 31,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/31"
+    },
+    "V02-05": {
+      "number": 32,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/32"
+    },
+    "V02-06": {
+      "number": 33,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/33"
+    },
+    "V02-07": {
+      "number": 34,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/34"
+    },
+    "V02-08": {
+      "number": 35,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/35"
+    },
+    "V02-09": {
+      "number": 36,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/36"
+    },
+    "V02-10": {
+      "number": 37,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/37"
+    },
+    "V03-01": {
+      "number": 38,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/38"
+    },
+    "V03-02": {
+      "number": 39,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/39"
+    },
+    "V03-03": {
+      "number": 40,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/40"
+    },
+    "V03-04": {
+      "number": 41,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/41"
+    },
+    "V03-05": {
+      "number": 42,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/42"
+    },
+    "V03-06": {
+      "number": 43,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/43"
+    },
+    "V03-07": {
+      "number": 44,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/44"
+    },
+    "V03-08": {
+      "number": 45,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/45"
+    },
+    "V03-09": {
+      "number": 46,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/46"
+    },
+    "V03-10": {
+      "number": 47,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/47"
+    },
+    "V03-11": {
+      "number": 48,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/48"
+    },
+    "V03-12": {
+      "number": 49,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/49"
+    },
+    "V03-13": {
+      "number": 50,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/50"
+    },
+    "V04-01": {
+      "number": 51,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/51"
+    },
+    "V04-02": {
+      "number": 52,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/52"
+    },
+    "V04-03": {
+      "number": 53,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/53"
+    },
+    "V04-04": {
+      "number": 54,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/54"
+    },
+    "V04-05": {
+      "number": 55,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/55"
+    },
+    "V04-06": {
+      "number": 56,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/56"
+    },
+    "V04-07": {
+      "number": 57,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/57"
+    },
+    "V04-08": {
+      "number": 58,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/58"
+    },
+    "V05-01": {
+      "number": 59,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/59"
+    },
+    "V05-02": {
+      "number": 60,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/60"
+    },
+    "V05-03": {
+      "number": 61,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/61"
+    },
+    "V05-04": {
+      "number": 62,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/62"
+    },
+    "V05-05": {
+      "number": 63,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/63"
+    },
+    "V05-06": {
+      "number": 64,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/64"
+    },
+    "V05-07": {
+      "number": 65,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/65"
+    },
+    "V05-08": {
+      "number": 66,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/66"
+    },
+    "V05-09": {
+      "number": 67,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/67"
+    },
+    "V05-10": {
+      "number": 68,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/68"
+    },
+    "V06-01": {
+      "number": 69,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/69"
+    },
+    "V06-02": {
+      "number": 70,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/70"
+    },
+    "V06-03": {
+      "number": 71,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/71"
+    },
+    "V06-04": {
+      "number": 72,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/72"
+    },
+    "V06-05": {
+      "number": 73,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/73"
+    },
+    "V07-01": {
+      "number": 74,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/74"
+    },
+    "V07-02": {
+      "number": 75,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/75"
+    },
+    "V07-03": {
+      "number": 76,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/76"
+    },
+    "V07-04": {
+      "number": 77,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/77"
+    },
+    "V07-05": {
+      "number": 78,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/78"
+    },
+    "V07-06": {
+      "number": 79,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/79"
+    },
+    "V07-07": {
+      "number": 80,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/80"
+    },
+    "V07-08": {
+      "number": 81,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/81"
+    },
+    "V07-09": {
+      "number": 82,
+      "status": "created",
+      "url": "https://github.com/borjalofe/valencia-toastmasters-design-system/issues/82"
+    }
+  },
+  "repository": "borjalofe/valencia-toastmasters-design-system",
+  "schema_version": 1
+}
