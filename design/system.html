@@ -11,7 +11,7 @@
     --brand-maroon-600:#722431; --brand-maroon-500:#772432; --brand-maroon-400:#892c3b;
     --brand-navy-900:#022a3a; --brand-navy-800:#012a42; --brand-navy-700:#004165; --brand-navy-600:#006094;
     --brand-yellow-400:#f2df74; --brand-gold-400:#dcb33b;
-    --brand-blue-700:#0248c2;
+    --brand-blue-700:#0248c2; --brand-blue-600:#035fc2; --brand-blue-500:#005dc9;
     --brand-ink-900:#1d252c; --brand-ink-800:#333; --brand-ink-700:#414346;
     --brand-ink-600:#5f6a72; --brand-ink-500:#6c6d6a;
     --brand-neutral-divider:#a9b2b1; --brand-neutral-border:#d1d2d4;
@@ -31,7 +31,7 @@
     --info:var(--brand-navy-700); --info-foreground:#fff; --info-surface:#d9edf7; --info-surface-foreground:#31708f;
     --highlight:var(--brand-yellow-400); --highlight-foreground:var(--brand-ink-900);
     --highlight-strong:var(--brand-gold-400);
-    --border:var(--brand-neutral-border); --input:#7f8b89; --ring:var(--brand-blue-700);
+    --border:var(--brand-neutral-border); --input:#7f8b89; --ring:var(--brand-blue-600);
     --link:var(--brand-blue-700); --link-hover:#742330; --link-visited:var(--brand-blue-500);
 
     --radius:0.25rem;
@@ -99,34 +99,71 @@
 
   /* components */
   .btn{
-    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    height:2.5rem; padding:0 1rem; border-radius:var(--radius-md); border:1px solid transparent;
+    display:inline-flex; min-height:2.75rem; align-items:center; justify-content:center; gap:.5rem;
+    padding:.5rem 1rem; border-radius:var(--radius-md); border:1px solid transparent;
     font:inherit; font-size:var(--text-sm); font-weight:600; line-height:1; cursor:pointer;
     transition:background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
   }
-  .btn-lg{height:2.75rem; padding:0 1.25rem; font-size:var(--text-base)}
-  .btn-sm{height:2rem; padding:0 .75rem; font-size:var(--text-caption)}
+  /* The focus indicator is one 3 px ring with a 2 px offset. Because the offset
+     leaves a gap, the ring is drawn on the page behind the button and is never
+     contrasted against the button fill. */
+  .btn:focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+  /* Static twin of :focus-visible so the ring can be looked at without a keyboard. */
+  .btn.is-focused{outline:3px solid var(--ring); outline-offset:2px}
+  .focus-surface{display:inline-flex; padding:.5rem; border-radius:var(--radius-md); background:var(--muted)}
+  .btn[aria-busy="true"]{opacity:.7; cursor:progress}
+  /* min-height, never height: every size keeps the 44 px floor and may grow it. */
+  .btn-lg{min-height:3rem; padding:.75rem 1.5rem; font-size:var(--text-base)}
+  .btn-sm{min-height:2.75rem; padding:.375rem .75rem; font-size:var(--text-caption)}
   .btn-default{background:var(--primary); color:var(--primary-foreground)}
   .btn-default:hover{background:var(--primary-hover)}
   .btn-secondary{background:var(--secondary); color:var(--secondary-foreground); border-color:var(--border)}
-  .btn-secondary:hover{background:var(--brand-surface-300)}
+  .btn-secondary:hover{background:var(--border)}
   .btn-outline{background:transparent; color:var(--foreground); border-color:var(--input)}
-  .btn-outline:hover{background:var(--secondary)}
-  .btn-tertiary{background:var(--tertiary); color:var(--tertiary-foreground); border:1px solid var(--tertiary-border); min-width:200px}
-  .btn-tertiary:hover{background:var(--tertiary); color:var(--primary-hover); border-color:var(--primary-hover)}
+  .btn-outline:hover{background:var(--muted)}
+  .btn-tertiary{background:var(--tertiary); color:var(--tertiary-foreground); border:1px solid var(--tertiary-border); min-width:200px; text-align:center}
+  .btn-tertiary:hover{background:var(--secondary)}
   .link-states{margin:0 0 .85rem; font-size:var(--text-sm); color:var(--muted-foreground)}
   .link-states a{color:var(--link)}
   .link-states a.is-visited{color:var(--link-visited)}
   .link-states a.is-hover{color:var(--link-hover); text-decoration:underline}
   .btn-info{background:var(--info); color:var(--info-foreground)}
   .btn-info:hover{background:var(--brand-navy-800)}
-  .btn-highlight{background:var(--highlight-strong); color:var(--highlight-foreground)}
-  .btn-highlight:hover{background:var(--highlight)}
+  .btn-highlight{background:var(--highlight); color:var(--highlight-foreground)}
+  .btn-highlight:hover{background:var(--highlight-strong)}
   .btn-destructive{background:var(--destructive); color:var(--destructive-foreground)}
-  .btn-ghost{background:transparent; color:var(--link)}
-  .btn-ghost:hover{background:var(--secondary); color:var(--link-hover)}
-  .btn-pill{border-radius:9999px}
+  /* hover mirrors the component's bg-destructive/90: the same colour at 90% alpha. */
+  .btn-destructive:hover{background:color-mix(in srgb, var(--destructive) 90%, transparent)}
+  .btn-ghost{background:transparent; color:var(--foreground)}
+  .btn-ghost:hover{background:var(--muted); color:var(--foreground)}
   .btn:disabled{opacity:.5; cursor:not-allowed}
+
+  /* Button matrix */
+  .matrix{
+    display:grid; gap:.75rem 1.25rem; grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));
+    padding:1.25rem; margin:0 0 1.25rem; border:1px solid var(--border);
+    border-radius:var(--radius-lg); background:var(--background); color:var(--foreground);
+  }
+  .variant{display:flex; align-items:center; gap:.75rem; flex-wrap:wrap}
+  .variant-name{
+    font-size:var(--text-caption); font-weight:700; letter-spacing:.02em;
+    color:var(--muted-foreground); min-width:6.5rem; font-variant-numeric:tabular-nums;
+  }
+
+  /* Dark values, limited to the tokens the button matrix consumes. The full dark
+     layer lives in preset/tokens.css; scripts/verify_tokens.py fails if these
+     declarations stop matching it. */
+  .dark{
+    --background:var(--brand-navy-900); --foreground:#f2f4f3;
+    --primary:var(--brand-yellow-400); --primary-foreground:var(--brand-ink-900); --primary-hover:#e8d05a;
+    --secondary:#0d3f56; --secondary-foreground:#f2f4f3;
+    --tertiary:var(--brand-navy-900); --tertiary-foreground:var(--brand-yellow-400); --tertiary-border:var(--brand-yellow-400);
+    --info:var(--brand-navy-600); --info-foreground:#ffffff;
+    --highlight:var(--brand-yellow-400); --highlight-foreground:var(--brand-ink-900); --highlight-strong:var(--brand-gold-400);
+    --destructive:#e0706f; --destructive-foreground:var(--brand-ink-900);
+    --muted:#0d3f56; --muted-foreground:#a9b2b1;
+    --border:#2a5a70; --input:#6f93a8; --ring:var(--brand-yellow-400);
+  }
 
   label.field{display:block; font-size:var(--text-sm); font-weight:600; margin-bottom:.375rem}
   .input{
@@ -290,27 +327,73 @@
     </div>
   </section>
 
-  <section>
-    <span class="eyebrow">04 · Componentes</span>
+  <section class="component-section" id="button">
+    <span class="eyebrow">04 · Botones</span>
     <h2>Botones</h2>
-    <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
-    <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
-      <button class="btn btn-default">Sumarme al club</button>
-      <button class="btn btn-info">Ver Pathways</button>
-      <button class="btn btn-highlight">Reservar mi lugar</button>
-      <button class="btn btn-secondary">Descargar guía</button>
-      <button class="btn btn-tertiary">Contactar al club</button>
-      <button class="btn btn-outline">Cómo llegar</button>
-      <button class="btn btn-destructive">Cancelar inscripción</button>
-      <button class="btn btn-ghost">Ver más</button>
-      <button class="btn btn-default btn-pill">Estilo portada</button>
-      <button class="btn btn-default btn-lg">Grande 44px</button>
-      <button class="btn btn-default btn-sm">Chico</button>
-      <button class="btn btn-default" disabled>Deshabilitado</button>
-    </div>
-    <p class="hint" style="margin-top:1rem"><code>btn-highlight</code> es el gold de marca: siempre con etiqueta tinta. Blanco sobre gold da 1.99:1 y no es aceptable.</p>
+    <p class="component-section-desc">Ocho variantes de marca, tres tamaños y un piso de 44 px en todos los casos. El foco es un único anillo de 3 px con offset de 2 px que se dibuja sobre el fondo de la página: por eso un botón enfocado no se apoya sobre una superficie <code>--primary</code>.</p>
 
-    <h2 style="margin-top:3rem">Formularios</h2>
+    <div class="matrix" data-theme="light">
+      <div class="variant"><span class="variant-name">default</span><button class="btn btn-default">Sumarme al club</button></div>
+      <div class="variant"><span class="variant-name">secondary</span><button class="btn btn-secondary">Descargar guía</button></div>
+      <div class="variant"><span class="variant-name">tertiary</span><button class="btn btn-tertiary">Contactar al club</button></div>
+      <div class="variant"><span class="variant-name">info</span><button class="btn btn-info">Ver Pathways</button></div>
+      <div class="variant"><span class="variant-name">highlight</span><button class="btn btn-highlight">Reservar mi lugar</button></div>
+      <div class="variant"><span class="variant-name">destructive</span><button class="btn btn-destructive">Cancelar inscripción</button></div>
+      <div class="variant"><span class="variant-name">outline</span><button class="btn btn-outline">Cómo llegar</button></div>
+      <div class="variant"><span class="variant-name">ghost</span><button class="btn btn-ghost">Ver más</button></div>
+    </div>
+
+    <div class="matrix dark" data-theme="dark">
+      <div class="variant"><span class="variant-name">default</span><button class="btn btn-default">Sumarme al club</button></div>
+      <div class="variant"><span class="variant-name">secondary</span><button class="btn btn-secondary">Descargar guía</button></div>
+      <div class="variant"><span class="variant-name">tertiary</span><button class="btn btn-tertiary">Contactar al club</button></div>
+      <div class="variant"><span class="variant-name">info</span><button class="btn btn-info">Ver Pathways</button></div>
+      <div class="variant"><span class="variant-name">highlight</span><button class="btn btn-highlight">Reservar mi lugar</button></div>
+      <div class="variant"><span class="variant-name">destructive</span><button class="btn btn-destructive">Cancelar inscripción</button></div>
+      <div class="variant"><span class="variant-name">outline</span><button class="btn btn-outline">Cómo llegar</button></div>
+      <div class="variant"><span class="variant-name">ghost</span><button class="btn btn-ghost">Ver más</button></div>
+    </div>
+
+    <h3>Tamaños y estados</h3>
+    <div class="matrix" data-theme="light">
+      <div class="variant"><span class="variant-name">sm</span><button class="btn btn-default btn-sm">Chico</button></div>
+      <div class="variant"><span class="variant-name">default</span><button class="btn btn-default">Base</button></div>
+      <div class="variant"><span class="variant-name">lg</span><button class="btn btn-default btn-lg">Grande</button></div>
+      <div class="variant"><span class="variant-name">disabled</span><button class="btn btn-default" disabled>Deshabilitado</button></div>
+      <div class="variant"><span class="variant-name">aria-busy</span><button class="btn btn-secondary" aria-busy="true">Guardando</button></div>
+    </div>
+
+    <h3>Foco</h3>
+    <div class="matrix" data-theme="light">
+      <div class="variant"><span class="variant-name">foco sobre el fondo</span><button class="btn btn-default is-focused">Sumarme al club</button></div>
+      <div class="variant"><span class="variant-name">foco sobre --muted</span><span class="focus-surface"><button class="btn btn-outline is-focused">Cómo llegar</button></span></div>
+    </div>
+    <p class="hint">Las dos muestras de arriba pintan el anillo sin teclado: en la página real lo enciende <code>:focus-visible</code>, con la misma regla. El offset de 2 px lo deja fuera de la caja del borde, así que el anillo se mide contra la superficie que lo rodea —6.14:1 sobre blanco, 5.63:1 sobre <code>--muted</code>— y nunca contra el relleno del botón.</p>
+
+    <p class="hint">El anillo de foco es idéntico en las ocho variantes porque vive en la regla base, no en cada variante. Blanco sobre <code>--highlight-strong</code> da 1.99:1 y no es aceptable: la etiqueta de <code>highlight</code> es siempre <code>--highlight-foreground</code>.</p>
+
+    <ul class="component-tokens">
+      <li><code>--primary</code></li>
+      <li><code>--primary-foreground</code></li>
+      <li><code>--secondary</code></li>
+      <li><code>--tertiary-foreground</code></li>
+      <li><code>--tertiary-border</code></li>
+      <li><code>--info</code></li>
+      <li><code>--highlight</code></li>
+      <li><code>--highlight-strong</code></li>
+      <li><code>--destructive</code></li>
+      <li><code>--ring</code></li>
+      <li><code>--muted</code></li>
+      <li><code>--background</code></li>
+      <li><code>--radius-md</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">05 · Componentes</span>
+    <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
+
+    <h2>Formularios</h2>
     <div class="grid cols-2">
       <div>
         <label class="field" for="f1">Nombre y apellido</label>
@@ -402,7 +485,7 @@
   </section>
 
   <section>
-    <span class="eyebrow">05 · Editorial</span>
+    <span class="eyebrow">06 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -411,7 +494,7 @@
   </section>
 
   <section>
-    <span class="eyebrow">06 · Tema oscuro</span>
+    <span class="eyebrow">07 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>
