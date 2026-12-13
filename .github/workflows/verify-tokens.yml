@@ -30,3 +30,8 @@ jobs:
         # The step fails with the verifier's own exit code and the log keeps
         # the failing check ("FAIL ...") plus the failure count.
         run: python3 scripts/verify_tokens.py
+
+      - name: Test the check chain
+        # Pins what the verifier alone cannot: npm run check stops on the first
+        # failure with that step's exit code instead of reporting a false pass.
+        run: sh scripts/check_chain_test.sh

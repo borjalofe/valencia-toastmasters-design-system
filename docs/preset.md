@@ -75,6 +75,14 @@ npm run check                      # todos los pasos disponibles, en orden
 
 `npm run check` corre `scripts/check.sh`, que encadena el verificador, `scripts/check_artboard.py` cuando exista (V01-04), `tsc --noEmit` sobre `registry/` cuando exista (V01-05) y `shadcn build` cuando exista (V01-24). Cada paso imprime su nombre, el encadenado se detiene en el primero que falla con su propio código de salida, y un paso cuyos insumos todavía no existen se saltea con un aviso visible: saltear nunca se ve como pasar.
 
+Prueba de la cadena, para no depender de haberla mirado a ojo una vez:
+
+```bash
+sh scripts/check_chain_test.sh
+```
+
+Corre `npm run check` en verde, desincroniza la fila `--ring` de `design/system.md` para comprobar que la cadena sale 1 con la línea `FAIL` exacta y se detiene ahí, restaura el archivo byte a byte y revisa que el workflow siga sin secretos, sin matriz y con `contents: read`. CI lo corre en el mismo job.
+
 Qué cubre el verificador: 46 comprobaciones. Paridad bidireccional entre `preset/tokens.css` y `design/system.md`, 34 parejas de contraste en ambos temas, la excepción documentada del borde decorativo y la procedencia de los 43 colores del artboard. Sale 0 con `RESULT: all 46 checks passed`.
 
 Qué no cubre: no valida HTML en navegador, no mide foco real y no ejecuta los componentes. El artboard y su verificador llegan en el issue #4.
