@@ -1,6 +1,6 @@
 # DesignSystemBrief — Valencia Toastmasters
 
-Artefacto de handoff del sistema de diseño. Tokens ejecutables: `design/tokens.css`. Referencia visual: `design/system.html`. Lista de tokens con su fuente: `design/system.md`. Mapa Bootstrap 3 → shadcn: `docs/bootstrap-to-shadcn.md`. Auditoría automática: `python3 scripts/verify_tokens.py` (39 comprobaciones, exit 0).
+Artefacto de handoff del sistema de diseño. Tokens ejecutables: `preset/tokens.css`, la hoja que se instala; `design/tokens.css` sólo la importa. Referencia visual: `design/system.html`. Lista de tokens con su fuente: `design/system.md`. Mapa Bootstrap 3 → shadcn: `docs/bootstrap-to-shadcn.md`. Auditoría automática: `python3 scripts/verify_tokens.py` (46 comprobaciones, exit 0).
 
 Clases de evidencia: **E1** declarado en CSS servido, **E2** observado en el markup servido, **E3** aritmética o inferencia sobre E1/E2, **D** derivado para cumplir WCAG AA. `unknown` = no cerrable con la evidencia actual, con la evidencia que lo cerraría.
 
@@ -123,7 +123,7 @@ Contrato de tokens verificado contra la documentación oficial de shadcn/ui v4: 
 
 Objetivo: WCAG 2.2 AA, con AAA en texto de cuerpo donde la marca no se resienta.
 
-Verificado con `scripts/verify_tokens.py`, 46 comprobaciones, todas en verde: paridad de tokens entre `design/tokens.css` y `design/system.md` en ambas direcciones, 34 parejas de contraste (21 de texto en claro, 5 no textuales, 8 en oscuro), la excepción documentada del borde decorativo y la procedencia de los 43 colores del artboard.
+Verificado con `scripts/verify_tokens.py`, 46 comprobaciones, todas en verde: paridad de tokens entre `preset/tokens.css` y `design/system.md` en ambas direcciones, 34 parejas de contraste (21 de texto en claro, 5 no textuales, 8 en oscuro), la excepción documentada del borde decorativo y la procedencia de los 43 colores del artboard.
 
 Decisiones que la accesibilidad fuerza sobre la marca:
 

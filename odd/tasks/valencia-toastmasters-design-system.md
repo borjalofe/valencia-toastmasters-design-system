@@ -20,6 +20,7 @@ Alcance: propuesta de tokens y adaptaciones documentadas. Sin implementación de
 | T4 | S3 | Inline | n/a |
 | T5 | S1 | Inline | n/a |
 | T6 | S1-S4 | Inline | n/a |
+| T7 | issue #2 (V01-02) | Inline | issue/2-preset-instalable |
 
 ## Log
 
@@ -60,3 +61,14 @@ L11 (gates G3 y G4 cerrados por decisión del usuario):
 - Sin cambios de valores de token: el verificador sigue en 46/46 y el alcance del backlog no se mueve (82 issues, 68 componentes).
 
 L12 (ejecución del issue #1 / V01-01): los siete artefactos ya están en el repositorio y el verificador está en verde; no hubo copia ni reescritura. Desviación declarada sobre la aceptación 1 del issue: el directorio de origen `/home/borjalofe/Pro/toastmasters-ds` quedó en el estado previo a L10 y L11, así que copiarlo verbatim habría revertido las correcciones de G2, G3, G4 y del registro de `button-secondary`. El repositorio es superconjunto estricto: dos archivos son idénticos byte a byte (`docs/bootstrap-to-shadcn.md`, `scripts/verify_tokens.py`) y los cinco restantes sólo agregan o corrigen las líneas de L10/L11. Evidencia: `python3 scripts/verify_tokens.py` → exit 0, `RESULT: all 46 checks passed`; `wc -l` de los siete archivos (1737 líneas en total) y `sha256sum` por archivo en el PR. `git status --short` queda vacío tras el commit del comprobante de publicación del backlog, que era el único estado sucio heredado.
+
+L13 (issue #2 / V01-02, preset instalable). Decisión de estructura: `preset/tokens.css` pasa a ser la hoja canónica y `design/tokens.css` queda como importador de 13 líneas sin ningún token propio, para que los bytes que audita el verificador sean los que instala un consumidor y no haya dos copias que se separen. La reubicación es pura: `git show main:design/tokens.css | cmp - preset/tokens.css` → idéntico, 480 líneas, 0 cambios de contenido.
+- Verificador repointado a la ruta nueva. RED observado antes de mover (`FileNotFoundError: preset/tokens.css`, exit 1) y GREEN después (`RESULT: all 46 checks passed`, exit 0). El conteo de 46 no cambia: sólo cambian las rutas y las etiquetas que las nombran.
+- Aceptación 2 comprobada por script: 70 mapeos `--color-*` dentro de `@theme inline`, 0 sin resolver contra una variable declarada en la misma hoja; las capas 1, 2, 3 y el puente están.
+- Aceptación 4 comprobada con un build real, no con prosa: en un directorio temporal se instalaron `tailwindcss` (v4.3.5), `@tailwindcss/cli` y `shadcn`, se copió sólo `preset/tokens.css` y un `globals.css` con `@import "./tokens.css"` — sin `tailwind.config.js`. El build salió 0 y generó `.bg-background`, `.text-foreground`, `.bg-primary`, `.text-primary-foreground`, `.text-muted-foreground` y la variante `.dark\:bg-background` (12 637 bytes de salida).
+- Aceptación 5 comprobada con un RED provocado: al borrar `--primary:` del preset el verificador falla con `FAIL 1 documented token(s) missing from preset/tokens.css: --primary` y dos parejas sin resolver, `RESULT: 3 failure(s) out of 43 checks`, exit 1. Restaurado byte a byte y verificado en 46/46.
+- Entregables: `package.json` (`valencia-toastmasters-design-system` 0.1.0, sin `peerDependencies`), `components.json` (`style: new-york`, `tailwind.cssVariables: true`, `config: ""`, `css: preset/tokens.css`, `ui: @/registry/ui`, `lib: @/lib`), `docs/preset.md`, `.gitignore` y `package-lock.json` sin dependencias.
+- Punteros corregidos para que la fuente de verdad no mienta: `design/system.md`, `design/system.html` (comentario y pie) y `docs/design-system-brief.md`, donde además el conteo decía 39 comprobaciones en una línea y 46 en otra; queda 46 en ambas.
+- Sin cambios de valor, nombre ni capa de token. Sin build, sin bundler, sin `dist/`, sin componentes.
+
+L13 bis (corte de revisión). El contador marca 1113 líneas porque la reubicación entra como 480 borradas más 480 agregadas: 960 de esas líneas son contenido idéntico movido de sitio, comprobable con `git show main:design/tokens.css | cmp - preset/tokens.css`. La superficie realmente escrita es de ~150 líneas (docs/preset.md 81, components.json 21, script 17, package.json 9, punteros documentales 8, .gitignore 2, bitácora 4). No se parte en PRs encadenados: el cambio es una sola unidad —hoja canónica, shim, manifiestos y punteros— y partirla dejaría una PR con los docs apuntando a una ruta inexistente.

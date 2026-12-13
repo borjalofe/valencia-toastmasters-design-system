@@ -1,0 +1,9 @@
+{
+  "name": "valencia-toastmasters-design-system",
+  "version": "0.1.0",
+  "description": "Design tokens, preset and shadcn/ui registry for the Valencia Toastmasters website.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/borjalofe/valencia-toastmasters-design-system.git"
+  }
+}

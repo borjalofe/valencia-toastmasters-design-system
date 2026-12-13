@@ -1,6 +1,6 @@
 # Valencia Toastmasters — design system
 
-Tokens for the new Valencia Toastmasters site. Source of truth: `design/tokens.css`.
+Tokens for the new Valencia Toastmasters site. Source of truth: `preset/tokens.css`, the sheet that ships; `design/tokens.css` only imports it.
 Reference identity: `https://www.toastmasters.org` (Toastmasters International, the parent organisation).
 Target stack: Tailwind CSS v4 + shadcn/ui over Radix. Full evidence, evidence classes and open gates: `docs/design-system-brief.md`. Bootstrap 3 → shadcn component mapping: `docs/bootstrap-to-shadcn.md`.
 
