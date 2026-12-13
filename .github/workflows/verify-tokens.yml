@@ -1,4 +1,4 @@
-name: Verify design tokens
+name: Verify design system
 
 # Every push and every pull request. No secrets, no matrix, no third-party
 # service: the job needs a checkout and a Python interpreter, nothing else.
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   tokens:
-    name: Token verifier
+    name: Design system checks
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -35,3 +35,13 @@ jobs:
         # Pins what the verifier alone cannot: npm run check stops on the first
         # failure with that step's exit code instead of reporting a false pass.
         run: sh scripts/check_chain_test.sh
+
+      - name: Check the artboard
+        # Every published slug documented, no section documenting an unpublished
+        # one, and a file that still opens by double click with no network.
+        run: python3 scripts/check_artboard.py
+
+      - name: Test the artboard check
+        # Today no component is published, so the check above runs over an empty
+        # set. This fixture proves it fails on the four ways documentation rots.
+        run: sh scripts/check_artboard_test.sh
