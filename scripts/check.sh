@@ -1,0 +1,38 @@
+#!/usr/bin/env sh
+# Single verification entry point for this repository (issue #3).
+#
+# Every step prints its own name. A failing step stops the chain and the script
+# exits with that step's exit code, so `npm run check` is a faithful proxy for
+# the checks CI runs. A step whose inputs do not exist yet is skipped with a
+# visible note: skipping must never look like passing.
+set -eu
+
+cd "$(dirname "$0")/.."
+
+step() {
+  printf '\n== %s ==\n' "$1"
+  shift
+  "$@"
+}
+
+step "tokens" python3 scripts/verify_tokens.py
+
+if [ -f scripts/check_artboard.py ]; then
+  step "artboard" python3 scripts/check_artboard.py
+else
+  printf '\n== artboard == skipped: scripts/check_artboard.py arrives with V01-04 (issue #4)\n'
+fi
+
+if [ -d registry ] && [ -x node_modules/.bin/tsc ]; then
+  step "types" node_modules/.bin/tsc --noEmit
+else
+  printf '\n== types == skipped: registry/ and a local tsc arrive with V01-05 (issue #5)\n'
+fi
+
+if [ -x node_modules/.bin/shadcn ]; then
+  step "registry build" node_modules/.bin/shadcn build
+else
+  printf '\n== registry build == skipped: the shadcn CLI arrives with V01-24\n'
+fi
+
+printf '\nall available checks passed\n'

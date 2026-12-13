@@ -66,13 +66,22 @@ El tema oscuro es parte del contrato de v0.1, no una capa opcional. Un component
 
 ## Verificación
 
+Dos comandos, uno envuelve al otro:
+
 ```bash
-python3 scripts/verify_tokens.py
+python3 scripts/verify_tokens.py   # el verificador solo
+npm run check                      # todos los pasos disponibles, en orden
 ```
 
-46 comprobaciones: paridad bidireccional entre `preset/tokens.css` y `design/system.md`, 34 parejas de contraste en ambos temas, la excepción documentada del borde decorativo y la procedencia de los 43 colores del artboard. Sale 0 con `RESULT: all 46 checks passed`.
+`npm run check` corre `scripts/check.sh`, que encadena el verificador, `scripts/check_artboard.py` cuando exista (V01-04), `tsc --noEmit` sobre `registry/` cuando exista (V01-05) y `shadcn build` cuando exista (V01-24). Cada paso imprime su nombre, el encadenado se detiene en el primero que falla con su propio código de salida, y un paso cuyos insumos todavía no existen se saltea con un aviso visible: saltear nunca se ve como pasar.
 
-Qué no cubre: no valida HTML en navegador, no mide foco real y no ejecuta los componentes. El artboard y su verificador llegan en el issue #4; el encadenado `npm run check` y CI, en el #3.
+Qué cubre el verificador: 46 comprobaciones. Paridad bidireccional entre `preset/tokens.css` y `design/system.md`, 34 parejas de contraste en ambos temas, la excepción documentada del borde decorativo y la procedencia de los 43 colores del artboard. Sale 0 con `RESULT: all 46 checks passed`.
+
+Qué no cubre: no valida HTML en navegador, no mide foco real y no ejecuta los componentes. El artboard y su verificador llegan en el issue #4.
+
+### En integración continua
+
+`.github/workflows/verify-tokens.yml` corre el verificador en cada push y en cada pull request, con Python 3.12 fijado y `permissions: contents: read`. El job no usa secretos ni matrices de sistema operativo, así que también corre en pull requests desde forks, donde no hay secretos disponibles. Si una comprobación falla, el paso sale con el código de salida del verificador y el log conserva la línea `FAIL` de la comprobación rota junto con el conteo de fallas.
 
 ## Lo que el preset no hace
 

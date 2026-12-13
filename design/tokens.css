@@ -5,9 +5,11 @@
    bytes this repository audits are the same bytes a consumer installs. This
    file stays as a thin forwarder so every existing reference keeps resolving.
 
-   It declares no token of its own and must stay that way: if a token is ever
-   copied back here, the verifier's parity check would audit a copy instead of
-   the sheet that ships.
+   It declares no token of its own and must stay that way. The verifier reads
+   preset/tokens.css only, so a token added here would reach every consumer
+   that imports this path while staying invisible to the parity and contrast
+   checks: unaudited drift on a still-consumed path, not a second opinion on
+   the shipped sheet.
    -------------------------------------------------------------------------- */
 
 @import url("../preset/tokens.css");
