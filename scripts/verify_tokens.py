@@ -4,11 +4,14 @@
 Three independent checks, all read-only:
 
 1. Token parity: every token documented in design/system.md exists in
-   design/tokens.css and vice versa (exempting the Tailwind bridge).
+   preset/tokens.css and vice versa (exempting the Tailwind bridge).
 2. WCAG audit: every foreground/background pair the components actually use
    meets its declared requirement (AA 4.5:1 text, 3:1 non-text).
 3. HTML colour provenance: every hex colour inlined in design/system.html is a
-   value declared in design/tokens.css.
+   value declared in preset/tokens.css.
+
+The preset is the single source of truth: design/tokens.css only imports it, so
+the audited sheet and the sheet a consumer installs are the same bytes.
 
 Exit code 0 only when all three pass. Run: python3 scripts/verify_tokens.py
 """
@@ -20,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TOKENS = ROOT / "design" / "tokens.css"
+TOKENS = ROOT / "preset" / "tokens.css"
 SYSTEM_MD = ROOT / "design" / "system.md"
 SYSTEM_HTML = ROOT / "design" / "system.html"
 
@@ -188,7 +191,7 @@ def main() -> int:
             print(f"missing file: {path}")
             return 2
 
-    print("1. Token parity between design/tokens.css and design/system.md")
+    print("1. Token parity between preset/tokens.css and design/system.md")
     doc_rows = {}
     for line in SYSTEM_MD.read_text(encoding="utf-8").splitlines():
         m = MD_ROW.match(line)
@@ -207,9 +210,9 @@ def main() -> int:
 
     missing_in_css = sorted(name for name in doc_rows if name not in declared)
     if missing_in_css:
-        bad(f"{len(missing_in_css)} documented token(s) missing from tokens.css: {', '.join(missing_in_css)}")
+        bad(f"{len(missing_in_css)} documented token(s) missing from preset/tokens.css: {', '.join(missing_in_css)}")
     else:
-        ok(f"all {len(doc_rows)} documented tokens exist in tokens.css")
+        ok(f"all {len(doc_rows)} documented tokens exist in preset/tokens.css")
 
     unknown_dark = sorted(name for name in dark if name not in root)
     if unknown_dark:
@@ -255,7 +258,7 @@ def main() -> int:
     if orphans:
         bad(f"{len(orphans)} colour(s) in system.html with no token origin: {', '.join(orphans)}")
     else:
-        ok(f"all {len(inline)} colours in system.html trace to tokens.css or a documented value")
+        ok(f"all {len(inline)} colours in system.html trace to preset/tokens.css or a documented value")
 
     print()
     if failures:
