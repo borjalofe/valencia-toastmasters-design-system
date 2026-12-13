@@ -25,10 +25,13 @@ cosas fallan.
 
 ## Estado actual
 
-Ningún componente está publicado todavía: el registro se llena desde V01-05, y cada issue de
-componente trae su archivo y su sección. Hoy el chequeo corre sobre un conjunto vacío, y por eso
-`scripts/check_artboard_test.sh` existe: construye árboles de prueba con slugs publicados y
-comprueba que el chequeo falla cuando la documentación se pudre.
+El registro se llena desde V01-05 y cada issue de componente trae su archivo y su sección. Hoy
+publica un solo slug, `button`, con su sección `#button`. El resto de los archivos del sistema
+—tipografía, color, espaciado— no son componentes y no cuentan como slugs.
+
+`scripts/check_artboard_test.sh` sigue existiendo por lo que el chequeo no puede probar sobre el
+árbol real: construye árboles de prueba con slugs publicados y comprueba que falla cuando la
+documentación se pudre.
 
 ## Cómo se agrega una sección
 
@@ -40,7 +43,7 @@ comprueba que el chequeo falla cuando la documentación se pudre.
 ```html
 <section class="component-section" id="button">
   <h2>Botón</h2>
-  <p class="component-section-desc">La acción principal de una pantalla, en siete variantes.</p>
+  <p class="component-section-desc">La acción principal de una pantalla, en ocho variantes.</p>
   <div class="component-sample" data-theme="light">
     <!-- muestra en claro -->
   </div>
@@ -94,6 +97,13 @@ una imagen protocol-relative rompen la garantía, y el chequeo nombra cada uno.
 
 La muestra se reconoce por el atributo `data-theme`: el chequeo exige que exista en algún elemento
 de la sección, no que sea un contenedor ni que el marcado de adentro sea el del componente.
+
+Una muestra oscura necesita una capa oscura de verdad, no un fondo pintado a mano: la sección
+`#button` la resuelve con un bloque `.dark` en el `<style>` que espeja sólo los tokens que esa
+sección pinta. Ese espejo no es decorativo: `scripts/verify_tokens.py` lo compara contra la capa
+oscura de `preset/tokens.css` y falla cuando un valor se separa, porque un artboard que muestra un
+color que la hoja no tiene enseña mal. El espejo cubre hoy los tokens del botón; el resto del
+archivo todavía arrastra diferencias propias, medidas y no exigidas.
 
 La prueba de comportamiento, con sus árboles de prueba:
 
