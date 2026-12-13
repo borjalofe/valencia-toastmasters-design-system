@@ -95,3 +95,21 @@ L17 (issue #4, artboard como documentación viva). El registro no publica ningun
 - `docs/artboard.md`: qué significa viva, estado actual, cómo se agrega una sección con el bloque exacto, de dónde salen los slugs, qué comprueba el chequeo, por qué no hay framework y qué no hace.
 - Evidencia observada: `python3 scripts/check_artboard.py` → `RESULT: all 8 checks passed`; `python3 scripts/verify_tokens.py` → `RESULT: all 46 checks passed`; `sh scripts/check_artboard_test.sh` → los diez casos; `sh scripts/check_chain_test.sh` → `OK check chain`; `npm run check` → exit 0 con el paso `artboard` ejecutado y los dos que faltan salteados con aviso. Recursos externos: vacío. Secciones: 0, y por eso no hay capturas por sección en la PR.
 - Slices de commits, tres por debajo de las ~400 líneas: el chequeo (308), su prueba con el encadenado en CI (174) y la documentación con este registro (139).
+
+L18 (issue #4, verificación independiente y lo que encontró). El verificador independiente dio PASS en los cuatro criterios con evidencia observada, no leída, y encontró siete defectos que ningún criterio convertía en fallo. Tres rompían la garantía central del issue —que la página se abra completa sin servidor—, así que se cierran antes de publicar:
+
+- `REMOTE_URL` exigía esquema, así que una imagen protocol-relative (`//cdn…`) pasaba. Ahora detecta `//` y el chequeo recorre **todos** los atributos de **todos** los elementos, salvo `xmlns`, que es un identificador y no un recurso.
+- `CSS_URL` sólo miraba `url(`, así que `@import "https://…"` —la forma normal de traer una tipografía— pasaba entera. Ahora cubre `@import` y `url()` con o sin esquema.
+- `REMOTE_TAGS` era un conjunto de tres etiquetas, así que `<iframe src="https://…">` pasaba. Se elimina el conjunto: no queda lista que mantener ni etiqueta que olvidar.
+- El mensaje decía «has a one-line description» pero nunca contaba líneas; el chequeo exige texto, así que ahora dice `has a description with text` y el contrato de una línea queda del lado de quien escribe.
+- Con el `id` ausente, la comprobación de cobertura sumaba un huérfano con slug vacío (`section(s) documenting unpublished slug(s): `). La lista de documentados ahora excluye los vacíos, y el caso queda reportado una vez, por su propio mensaje.
+- Una etiqueta de cierre de un elemento vacío (`</br>`) se ignoraba en silencio; ahora se reporta.
+- La muestra se reconoce por el atributo `data-theme` en cualquier elemento, no en un contenedor concreto: se deja permisivo a propósito y se documenta en `docs/artboard.md`, porque el chequeo no compara el marcado interno contra el componente.
+
+Tres casos nuevos en `scripts/check_artboard_test.sh` (13 en total): `@import` remoto, recurso protocol-relative y `iframe` externo. Discriminación comprobada por mutación en una copia descartable: volver `CSS_URL` a la forma con esquema hace fallar el caso del `@import`, y volver `REMOTE_URL` a exigir esquema hace fallar el protocol-relative; el archivo se restauró y `cmp -s` lo confirma.
+
+Lo que el verificador dejó como advertencia y no se toca: el chequeo cuenta elementos `section` mientras `grep -c` cuenta líneas —coinciden mientras haya una sección por línea—; y la unión de fuentes de slugs asume que `items[].name` de `registry.json` coincide con el nombre de archivo, algo que recién se puede comparar cuando V01-24 publique el registro.
+
+Evidencia: `python3 scripts/check_artboard.py` → `RESULT: all 8 checks passed`; `sh scripts/check_artboard_test.sh` → 13 casos, exit 0; `python3 scripts/verify_tokens.py` → `RESULT: all 46 checks passed`; `sh scripts/check_chain_test.sh` → `OK check chain`; `npm run check` → exit 0 con el paso `artboard` ejecutado.
+
+La revisión nativa de este candidato volvió a fallar igual que en V01-03: el revisor `nan/glm5.3-flash` agotó 45 029 tokens de razonamiento sin emitir texto (`stopReason: length`) para `review-reliability`, linaje `review-26c38e4057fbdf27`, transporte `pi_host_relay`. No hubo reintento: es el mismo desbordamiento del perfil de sesión, no un hallazgo sobre el candidato, y la disposición humana anterior fue no reintentar. La revisión se informa como no disponible y el linaje queda abierto y sin quemar.

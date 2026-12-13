@@ -9,8 +9,9 @@ Three independent checks, all read-only:
 2. Section shape: each of those sections carries a title, a one-line
    description, a light sample, a dark sample and the list of tokens it
    consumes.
-3. Self-contained file: no `link`, `script` or `img` pointing at http:// or
-   https://, no remote `url()` in the styles, and every tag closed in order.
+3. Self-contained file: no element attribute pointing at http://, https:// or
+   //, no remote `url()` or `@import` in the styles, and every tag closed in
+   order.
 
 Published slugs come from the registry sources on disk: `registry/ui/<slug>.tsx`,
 `registry/blocks/<slug>/`, and the `items` of `registry.json` once V01-24
@@ -36,9 +37,15 @@ VOID = {
     "area", "base", "br", "col", "embed", "hr", "img", "input",
     "link", "meta", "param", "source", "track", "wbr",
 }
-REMOTE_TAGS = {"link", "script", "img"}
-REMOTE_URL = re.compile(r"^\s*https?://", re.IGNORECASE)
-CSS_URL = re.compile(r"url\(\s*['\"]?\s*https?://", re.IGNORECASE)
+REMOTE_URL = re.compile(r"^\s*(?:https?:)?//", re.IGNORECASE)
+# Remote CSS: `url(...)` and `@import`, with or without a scheme.
+CSS_URL = re.compile(
+    r"(?:@import\s+(?:url\()?\s*['\"]?\s*(?:https?:)?//|url\(\s*['\"]?\s*(?:https?:)?//)",
+    re.IGNORECASE,
+)
+# Attributes that legitimately hold a URI: an XML namespace is an identifier, not
+# a resource the page loads.
+NAMESPACE_ATTRIBUTES = {"xmlns"}
 TOKEN_NAME = re.compile(r"^--[a-z0-9][a-z0-9-]*$")
 
 checks = 0
@@ -122,6 +129,7 @@ class ArtboardParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag in VOID:
+            self.unbalanced.append(f"line {self.getpos()[0]}: </{tag}> closes a void element")
             return
 
         line = self.getpos()[0]
@@ -164,9 +172,9 @@ class ArtboardParser(HTMLParser):
 
     # -- helpers ---------------------------------------------------------
     def _note_external(self, tag: str, attributes: dict[str, str]) -> None:
-        if tag not in REMOTE_TAGS:
-            return
         for name, value in attributes.items():
+            if name.startswith("xmlns") or name in NAMESPACE_ATTRIBUTES:
+                continue
             if REMOTE_URL.match(value):
                 self.external.append(f"line {self.getpos()[0]}: <{tag} {name}=\"{value}\">")
 
@@ -213,7 +221,7 @@ def main() -> int:
 
     print("\n1. Section coverage (registry -> artboard)")
     slugs = published_slugs()
-    documented = [section["id"] for section in parser.sections]
+    documented = [section["id"] for section in parser.sections if section["id"]]
     print(f"  published slugs: {len(slugs)}" + (f" ({', '.join(slugs)})" if slugs else ""))
     print(f"  component sections: {len(parser.sections)}")
 
@@ -253,7 +261,7 @@ def main() -> int:
             bad(f"{where}: has no h2 or h3 title")
 
         if section["description"]:
-            ok(f"{where}: has a one-line description")
+            ok(f"{where}: has a description with text")
         else:
             bad(f"{where}: has no p.component-section-desc with text")
 
@@ -277,13 +285,13 @@ def main() -> int:
     if parser.external:
         bad(f"{len(parser.external)} external resource(s): {'; '.join(parser.external)}")
     else:
-        ok("no link, script or img points outside the file")
+        ok("no attribute of any element points outside the file")
 
     remote_css = CSS_URL.findall(html)
     if remote_css:
-        bad(f"{len(remote_css)} remote url() in the styles")
+        bad(f"{len(remote_css)} remote url() or @import in the styles")
     else:
-        ok("no remote url() in the styles")
+        ok("no remote url() or @import in the styles")
 
     if parser.unbalanced:
         for problem in parser.unbalanced:

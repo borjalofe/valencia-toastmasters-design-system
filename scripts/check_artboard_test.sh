@@ -6,7 +6,9 @@
 # trees that do publish components and asserts the four ways the documentation
 # can rot: a published slug with no section, a published slug whose section lost
 # its id, a section documenting a slug the registry does not publish, and a
-# section without the token list that makes it documentation.
+# section without the token list that makes it documentation. It also covers the ways a
+# page stops being self-contained: a remote script, a remote @import, a protocol-relative
+# image and an external frame.
 #
 # Run: sh scripts/check_artboard_test.sh
 
@@ -158,5 +160,34 @@ check "$tmp/empty"
 [ "$code" -eq 0 ] || { sed 's/^/      /' "$tmp/out" >&2; fail "an empty registry did not pass"; }
 expects 'published slugs: 0'
 pass "no published component means no section to miss"
+
+# --- 10. a remote @import in the styles ------------------------------------
+
+tree "$tmp/at-import" button
+page "$tmp/at-import/design/system.html" "$(section button)" '<style>@import "https://fonts.example/x.css";</style>'
+check "$tmp/at-import"
+[ "$code" -eq 1 ] || fail "a remote @import left exit $code, expected 1"
+expects 'remote url() or @import in the styles'
+pass "a remote @import fails"
+
+# --- 11. a protocol-relative image -----------------------------------------
+
+tree "$tmp/proto-rel" button
+page "$tmp/proto-rel/design/system.html" "$(section button)" '<img src="//cdn.example.com/x.png" alt="muestra">'
+check "$tmp/proto-rel"
+[ "$code" -eq 1 ] || fail "a protocol-relative img left exit $code, expected 1"
+expects 'external resource(s)'
+expects '//cdn.example.com/x.png'
+pass "a protocol-relative resource fails and is named"
+
+# --- 12. an external frame -------------------------------------------------
+
+tree "$tmp/iframe" button
+page "$tmp/iframe/design/system.html" "$(section button)" '<iframe src="https://example.com/embed"></iframe>'
+check "$tmp/iframe"
+[ "$code" -eq 1 ] || fail "an external iframe left exit $code, expected 1"
+expects 'external resource(s)'
+expects 'https://example.com/embed'
+pass "an external iframe fails and is named"
 
 printf '\nRESULT: all artboard check behaviours hold\n'

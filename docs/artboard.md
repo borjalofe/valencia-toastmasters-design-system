@@ -81,13 +81,19 @@ comprobación y un `RESULT:` final.
 
 1. **Cobertura**: cada slug publicado tiene su sección, ninguna sección se repite y ninguna
    documenta un slug sin publicar.
-2. **Forma**: cada sección tiene título, descripción de una línea con texto, muestra en claro,
-   muestra en oscuro y la lista de tokens, con entradas que sean nombres de token (`--nombre`).
-3. **Archivo autocontenido**: ninguna etiqueta `link`, `script` o `img` apunta a `http://` o
-   `https://`, ningún `url()` remoto en los estilos y todas las etiquetas cierran en orden.
+2. **Forma**: cada sección tiene título, descripción con texto, muestra en claro, muestra en
+   oscuro y la lista de tokens, con entradas que sean nombres de token (`--nombre`). Comprueba
+   que la descripción tenga texto, no cuánto: lo de una línea es contrato de quien escribe.
+3. **Archivo autocontenido**: ningún atributo de ningún elemento apunta a `http://`, `https://`
+   ni `//`, ningún `url()` ni `@import` remoto en los estilos y todas las etiquetas cierran en
+   orden. Los atributos `xmlns` quedan afuera: un namespace es un identificador, no un recurso.
 
 Sobre los recursos externos: que la página se abra completa sin servidor depende de que no los
-tenga. Un solo `<script src="https://...">` rompe la garantía, y el chequeo lo nombra.
+tenga. Un `<script src="https://...">`, un `<iframe>` remoto, un `@import` de una tipografía o
+una imagen protocol-relative rompen la garantía, y el chequeo nombra cada uno.
+
+La muestra se reconoce por el atributo `data-theme`: el chequeo exige que exista en algún elemento
+de la sección, no que sea un contenedor ni que el marcado de adentro sea el del componente.
 
 La prueba de comportamiento, con sus árboles de prueba:
 
@@ -95,9 +101,10 @@ La prueba de comportamiento, con sus árboles de prueba:
 sh scripts/check_artboard_test.sh
 ```
 
-Cubre los diez casos que importan: el árbol real, el registro vacío de hoy, una sección completa,
+Cubre los trece casos que importan: el árbol real, el registro vacío de hoy, una sección completa,
 la sección sin `id`, el slug sin publicar, la lista de tokens ausente, la muestra oscura ausente,
-el script remoto y la etiqueta sin cerrar.
+las cuatro formas de dejar de ser autocontenido (script remoto, `@import` remoto, recurso
+protocol-relative, `iframe` externo) y la etiqueta sin cerrar.
 
 ## Por qué no hay framework
 
