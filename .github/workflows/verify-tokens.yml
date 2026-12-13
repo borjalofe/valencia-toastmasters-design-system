@@ -1,0 +1,37 @@
+name: Verify design tokens
+
+# Every push and every pull request. No secrets, no matrix, no third-party
+# service: the job needs a checkout and a Python interpreter, nothing else.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tokens-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tokens:
+    name: Token verifier
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run token verifier
+        # The step fails with the verifier's own exit code and the log keeps
+        # the failing check ("FAIL ...") plus the failure count.
+        run: python3 scripts/verify_tokens.py
+
+      - name: Test the check chain
+        # Pins what the verifier alone cannot: npm run check stops on the first
+        # failure with that step's exit code instead of reporting a false pass.
+        run: sh scripts/check_chain_test.sh

@@ -1,0 +1,48 @@
+#!/usr/bin/env sh
+# Regression for the check chain (V01-03).
+#
+# Green: `npm run check` exits 0 and announces every available step.
+# Red: a token desynced between design/system.md and preset/tokens.css makes it
+# exit 1 with the exact failing check, and the chain stops there instead of
+# running the later steps or printing the final all-clear line.
+# Workflow statics: no secrets, no OS matrix, least privilege.
+#
+# The token table is restored byte-identical on exit, including on failure.
+set -eu
+cd "$(dirname "$0")/.."
+
+work=$(mktemp -d)
+trap 'cp "$work/system.md" design/system.md 2>/dev/null || true; rm -rf "$work"' EXIT INT TERM
+cp design/system.md "$work/system.md"
+
+echo "1. green run"
+out=$(sh scripts/check.sh)
+printf '%s\n' "$out" | grep -q '^== tokens =='
+printf '%s\n' "$out" | grep -q '^== artboard =='
+printf '%s\n' "$out" | grep -q 'all available checks passed'
+
+echo "2. red run stops the chain on the token step"
+python3 - <<'PY'
+lines = open("design/system.md").read().splitlines(keepends=True)
+kept = [line for line in lines if not line.startswith("| `--ring` |")]
+assert len(kept) == len(lines) - 1, "the --ring row is not where this test expects it"
+open("design/system.md", "w").writelines(kept)
+PY
+set +e
+out=$(sh scripts/check.sh 2>&1)
+rc=$?
+set -e
+[ "$rc" -eq 1 ]
+printf '%s\n' "$out" | grep -q 'FAIL  1 token(s) declared but undocumented: --ring'
+printf '%s\n' "$out" | grep -q 'RESULT: 1 failure(s) out of 45 checks'
+! printf '%s\n' "$out" | grep -q '^== artboard =='
+! printf '%s\n' "$out" | grep -q 'all available checks passed'
+cp "$work/system.md" design/system.md
+cmp -s "$work/system.md" design/system.md
+
+echo "3. workflow statics"
+! grep -q 'secrets\.' .github/workflows/verify-tokens.yml
+! grep -q 'matrix:' .github/workflows/verify-tokens.yml
+grep -q 'contents: read' .github/workflows/verify-tokens.yml
+
+echo "OK check chain"
