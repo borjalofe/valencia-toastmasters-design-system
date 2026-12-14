@@ -245,6 +245,15 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 | Focus | `--ring` ring, offset 2px | `--background` | `6.14:1` light, `11.17:1` dark |
 | Invalid | `--destructive` | `--background` | `5.85:1` light, `4.82:1` dark |
 | Disabled | `--input` | `--muted` | text `5.08:1` light, `5.20:1` dark |
+- Textareas: the multi-line field shares the single-line field's whole boundary layer — `--input` for the edge, `--ring` for focus, `--destructive` for the invalid border, `--muted` for the disabled pair — because a form where the two shapes draw different edges is a form with two contracts. The floor is three lines and it is derived, not chosen: `--text-base` at 1rem with `--leading-normal` at 1.4 is 22.4 px per line, so 67.2 px of text plus 16 px of vertical padding and 2 px of border is 85.2 px, and the control asks for 88 px. The resize axis is vertical only: pulling the edge sideways takes the field out of its column and the page cannot reflow around it.
+
+| Rule | Declared | Measured |
+| --- | --- | --- |
+| Floor | `min-h-22` (88 px) | three lines of 22.4 px plus padding and border, 85.2 px |
+| Resize | `resize-y`, no `resize-x`, no bare `resize` | vertical only |
+| Internal scroll | no fixed height, no `overflow-hidden` | a long value scrolls inside the field |
+| Boundary | same layer as `input` | `3.53:1` light, `4.60:1` dark on `--background` |
+
 - Labels and the explicit association between a label and its control: the label names the control by `htmlFor` and the control by `id`, never by proximity. In `registry/ui/label.tsx` that is not a convention but a type: `htmlFor` is a required prop, so a label that names nothing does not compile. The required marker never rests on colour: a visible `*` hidden from assistive technology plus `sr-only` text, which is what a screen reader announces after the control's name. The row variant exists for a control that sits beside its text, and it keeps the explicit pair. No floating labels and no label animation.
 
 | Marker channel | Visible | Announced | Why |

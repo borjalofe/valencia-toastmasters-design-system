@@ -77,6 +77,22 @@ jobs:
         # rules.
         run: sh scripts/check_input_test.sh
 
+      - name: Check the textarea contract
+        # Same boundary layer as the input, plus what only a multi-line field has:
+        # a floor derived from the type scale, vertical-only resize, and no
+        # autosize that would remove the floor and the internal scroll.
+        run: python3 scripts/check_textarea.py
+
+      - name: Test the textarea contract check
+        # Proves the check fails on a floor under three lines, a missing
+        # resize-y, a two-axis resize, a horizontal resize, autosize, a border
+        # from --border, a missing ring token, a clipped value, an artboard floor
+        # under three lines, a two-axis resize in the sheet, a hidden overflow, a
+        # fixed height, an invalid border that goes missing, a disabled surface
+        # that is not --muted, a dark sample that loses its name and a missing
+        # .textarea rule.
+        run: sh scripts/check_textarea_test.sh
+
       - name: Check the label contract
         # Reads the required htmlFor prop, the sr-only alternate text and the row
         # variant, then every label of the artboard section against the ids that
