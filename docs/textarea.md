@@ -45,7 +45,7 @@ La altura sí la puede tocar el usuario: crece hacia abajo, dentro de la columna
 
 El número no se eligió a ojo. La hoja de tokens publica `--text-base` en 1rem y `--leading-normal` en 1.4, así que una línea mide 22.4 px y tres líneas son 67.2 px de texto. Sumando 8 px de relleno arriba, 8 abajo y 1 px de borde de cada lado quedan **85.2 px** como altura mínima real.
 
-El componente pide `min-h-22` (88 px) y el artboard `min-height:5.5rem`, los dos por encima del mínimo y sobre el paso de 4 px de la escala de control. `check_textarea.py` recalcula el mínimo en cada corrida (`scripts/check_textarea.py:THREE_LINES_PX`, hoy 86 px por el redondeo hacia arriba de 85.2) y falla si el piso declarado queda por debajo. Cambiar la escala tipográfica mueve el piso con ella, sin que nadie edite el chequeo.
+El componente pide `min-h-22` (88 px) y el artboard `min-height:5.5rem`, los dos por encima del mínimo y sobre el paso de 4 px de la escala de control. `check_textarea.py` no lleva esos números escritos: lee `--text-base` y `--leading-normal` de `preset/tokens.css` en cada corrida, calcula el piso (hoy 86 px por el redondeo hacia arriba de 85.2) y falla si el piso declarado queda por debajo. Cambiar la escala tipográfica en la hoja mueve el piso con ella, sin editar el chequeo; si la hoja deja de declarar cualquiera de los dos tokens, el chequeo falla en vez de adivinar.
 
 ## El texto largo hace scroll interno
 
@@ -69,7 +69,7 @@ La muestra «texto largo con scroll interno» de la sección lleva nueve líneas
 
 ```
 python3 scripts/check_textarea.py      # el contrato: 48 comprobaciones
-sh scripts/check_textarea_test.sh      # 18 casos de mutación sobre una copia
+sh scripts/check_textarea_test.sh      # 20 casos de mutación sobre una copia
 python3 scripts/check_artboard.py      # la sección existe y tiene forma
 npm run check                          # la cadena completa
 ```
@@ -81,6 +81,8 @@ El fixture no se afloja cuando falla. Cada caso rompe **una** regla en una copia
 | Caso | Rotura esperada |
 | --- | --- |
 | Piso del componente | `min-h-22` → `min-h-11`, por debajo de tres líneas |
+| Escala tipográfica | `--text-base` 1rem → 2rem en la hoja: el mismo 88 px deja de alcanzar |
+| Escala ausente | se quita `--leading-normal`: el chequeo falla en vez de adivinar |
 | Redimensión ausente | sin `resize-y` |
 | Dos ejes | `resize-y` → `resize` |
 | Eje horizontal | `resize-y` → `resize-x` |

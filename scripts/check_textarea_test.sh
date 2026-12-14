@@ -16,11 +16,12 @@ fail=0
 
 reset_copy() {
   rm -rf "$work"
-  mkdir -p "$work/scripts" "$work/registry/ui" "$work/design"
+  mkdir -p "$work/scripts" "$work/registry/ui" "$work/design" "$work/preset"
   cp scripts/check_textarea.py scripts/field_contract.py scripts/control_height.py \
      scripts/artboard_css.py "$work/scripts/"
   cp registry/ui/textarea.tsx "$work/registry/ui/"
   cp design/system.html "$work/design/"
+  cp preset/tokens.css "$work/preset/"
 }
 
 # edit <file> <sed-expression>: apply one breakage to the working copy.
@@ -52,6 +53,16 @@ expect 0 "RESULT: all 48 checks passed"
 reset_copy
 edit registry/ui/textarea.tsx 's/"min-h-22 /"min-h-11 /'
 expect 1 "under the 86 px minimum"
+
+reset_copy
+# The floor is read from the sheet, not written here: move the type scale and the
+# same 88 px stops clearing three lines.
+edit preset/tokens.css 's/--text-base: 1rem;/--text-base: 2rem;/'
+expect 1 "under the 153 px minimum"
+
+reset_copy
+edit preset/tokens.css 's/--leading-normal: 1.4;/--leading-normal: normal;/'
+expect 1 "the floor is read from them"
 
 reset_copy
 edit registry/ui/textarea.tsx 's/"resize-y",//'

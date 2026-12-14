@@ -29,10 +29,10 @@ S9. Validación: "`python3 scripts/verify_tokens.py` → exit 0. `npm run check`
 | T1 | S1-S9 | inline: documento de feature, traza del gate y rama `issue/8-textarea` | `adc66af` |
 | T2 | S1, S2, S4 | inline: `registry/ui/textarea.tsx` | `dfa3eb8` |
 | T3 | S1, S3, S4 | inline: sección `#textarea` y `.textarea` en `design/system.html` | `dfa3eb8` |
-| T4 | S1, S5 | inline: `scripts/field_contract.py` compartido, `check_textarea.py` y su fixture | `8349dda` |
+| T4 | S1, S5 | inline: `scripts/field_contract.py` compartido, `check_textarea.py` y su fixture | `15244f7` |
 | T5 | S5, S8 | inline: fila en `design/system.md`, `docs/textarea.md` | `e0f818b` |
-| T6 | S6, S9 | inline: `check.sh`, workflow y prueba de cadena | `e0f818b` |
-| T7 | S1-S9 | verificación independiente y PR que cierra el issue | `TBD` |
+| T6 | S6, S9 | inline: `check.sh` y prueba de cadena en `15244f7`, workflow en `e0f818b` | `15244f7`, `e0f818b` |
+| T7 | S1-S9 | verificación independiente y PR que cierra el issue | veredicto en L12, PR #90 |
 
 ## Log
 
@@ -52,8 +52,12 @@ L7. Decisión: **el texto largo se prueba con `overflow` visible en la regla y c
 
 L8. Decisión: **se renumera el artboard una sola vez**: `#textarea` entra como «06 · Campos», `#label` pasa a «07 · Campos», `#componentes` a «08 · Componentes», editorial a «09» y tema oscuro a «10». Las dos últimas secciones ya venían numeradas 06 y 07, duplicando a campos y componentes; se corrige en el mismo movimiento porque el archivo se está tocando igual.
 
-L9. Frontera de rebanada: **875 líneas autoradas en 4 commits** sobre `issue/8-textarea`, por encima del slice de ~400. El commit `dfa3eb8` es el corte entre la forma escrito y su contrato (`8349dda`), y la documentación y el wiring van en `e0f818b`. La entrega es un PR, porque el issue es una unidad atómica del backlog: partirlo en dos PR dejaría el primero sin el chequeo que lo sostiene.
+L9. Frontera de rebanada: **811 líneas agregadas y 82 borradas en 5 commits** sobre `issue/8-textarea`, por encima del slice de ~400. El commit `dfa3eb8` es el corte entre la forma escrita y su contrato (`15244f7`), y la documentación y el wiring van en `e0f818b`. La entrega es un PR, porque el issue es una unidad atómica del backlog: partirlo en dos PR dejaría el primero sin el chequeo que lo sostiene. (Corregido en L12: la primera versión de esta línea decía «875 líneas en 4 commits» y nombraba `8349dda`, que era el commit enmendado.)
 
 L10. Hallazgo al escribir el chequeo: `artboard_css.rules()` leía las líneas de un comentario CSS como parte del selector siguiente, así que `/* ... */` encima de `.textarea{` producía un selector que empezaba con la prosa. Se corrige en el parser compartido, no en el artboard: un comentario en una hoja de estilos es prosa y no puede cambiar a quién responde una regla. Los 14 casos de `input` y los 15 de `label` siguen verdes, y la salida de `check_input.py` quedó idéntica a la de antes de la extracción.
 
 L11. `check_textarea.py` recalcula el piso en cada corrida: `3 x 16 x 1.4 = 67.2`, techo 68, más 16 de relleno y 2 de borde, **86 px** medidos en la salida frente a los 85.2 px del comentario. La diferencia de 0.8 px es el redondeo hacia arriba de 67.2; el documento lo dice para que no parezca una discrepancia.
+
+L12. Verificación independiente (`gentle-ai-verify`, tarea `mxn7o939-7-i3d4`), baseline `dfa3eb87` y candidato `92a7fd93`: **S1, S2, S3, S4, S5, S6, S8 y S9 Met; S7 Not met por evidencia pendiente** (no hay capturas en el árbol y la prueba visual es abrir el artboard en un navegador). Tres observaciones corregidas en el commit siguiente: (a) el docstring y el comentario de `check_textarea.py` decían 87 px donde el valor calculado es 86, y el mensaje del commit `15244f7` conserva ese error porque el historial no se reescribe; (b) el documento prometía que mover la tipografía mueve el piso, pero las constantes estaban escritas a mano — ahora `check_textarea.py` lee `--text-base` y `--leading-normal` de `preset/tokens.css` en cada corrida y falla si la hoja deja de declararlos, con dos casos nuevos en el fixture (20 en total); (c) esta misma bitácora nombraba un commit colgante y contaba mal la rebanada. El verificador confirmó además que la extracción no movió el contrato del input: la salida de `check_input.py` es idéntica, 37 comprobaciones y 14/14 en su fixture.
+
+L13. Receipt-driven development: la revisión nativa se abrió para el target `sha256:04a190a7…` con tier alto y las cuatro lentes (`review-1ae29abf55fea7f0`), y el revisor `nan/glm5.3-flash` falló dos veces por la misma causa de transporte, no por el candidato: `reviewer-empty-output`, `reasoning-exhausted-output-budget`, 52.090 tokens de razonamiento sobre un techo de 65.536, `stopReason: length`, 544 s, 189.037 caracteres de pensamiento y **cero revisores admitidos**. Es la octava vez en dos issues. El linaje queda abierto y sin quemar; la disposición elegida fue desactivar RDD para este clon, así que la entrega sigue por política ordinaria y el linaje no se quema. El binario `gentle-ai` no está instalado en este entorno (`command -v gentle-ai` vacío, sólo existe el paquete `gentle-pi` y la fachada de Pi), así que la desactivación no se puede ejecutar desde acá y el modo queda como lo tenga la sesión.
