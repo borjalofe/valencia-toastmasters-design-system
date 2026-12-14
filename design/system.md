@@ -89,7 +89,7 @@ The shadcn contract. Components consume these names only; they resolve into the 
 | `--highlight-foreground` | `var(--brand-ink-900)` | Label on highlight | E1 |
 | `--highlight-strong` | `var(--brand-gold-400)` | Emphasis surface (7.80:1 with ink) | E1 |
 | `--border` | `var(--brand-neutral-border)` | Decorative borders only, 1.51:1 | E1 |
-| `--input` | `#7f8b89` | Control boundary, 3.23:1 on white and on `#f5f5f5` | D |
+| `--input` | `#7f8b89` | Control boundary, 3.53:1 on white, 3.23:1 on `#f5f5f5` | D |
 | `--ring` | `var(--brand-blue-600)` | Focus ring, 6.14:1 on white, 5.63:1 on `#f5f5f5` | E1 `main.css a:focus-visible` |
 | `--link` | `var(--brand-blue-700)` | Link text (7.75:1) | E1 |
 | `--link-hover` | `#742330` | Link hover (10.37:1) | E1 `Site.css .siteWrap a:hover` |

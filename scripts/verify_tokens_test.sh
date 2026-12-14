@@ -63,5 +63,26 @@ check "the failure names the dark pair and its new ratio" "$?"
 printf '%s\n' "$out" | grep -qE '^RESULT: [1-9][0-9]* failure\(s\) out of [0-9]+ checks$'
 check "the run reports failures and still counts every check" "$?"
 
+# The input boundary is a non-text pair, so its floor is 3:1 rather than 4.5:1,
+# and the artboard mirrors the palette. Darkening --input in both places leaves
+# the mirror green, which is exactly the state where a pair can go unmeasured:
+# the point of the case is that the verifier still fails and names the ratio.
+cp preset/tokens.css "$tmp/preset/"
+cp design/system.html "$tmp/design/"
+for file in "$tmp/preset/tokens.css" "$tmp/design/system.html"; do
+  sed -e 's/--input: #6f93a8/--input: #2f3a41/' -e 's/--input:#6f93a8/--input:#2f3a41/' "$file" >"$tmp/edited"
+  mv "$tmp/edited" "$file"
+done
+
+if out=$(run 2>/dev/null); then
+  status=0
+else
+  status=$?
+fi
+[ "$status" = "1" ]
+check "a darkened --input exits 1 even when the artboard mirrors it" "$?"
+printf '%s\n' "$out" | grep -q 'FAIL  dark: dark input on background = 1.29:1'
+check "the failure names the dark input pair and its new ratio" "$?"
+
 printf '\nRESULT: %s case(s), %s failure(s)\n' "$((pass + fail))" "$fail"
 [ "$fail" = "0" ]
