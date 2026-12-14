@@ -179,6 +179,19 @@
   .input:focus-visible,.input.is-focused{outline:3px solid var(--ring); outline-offset:2px}
   .input[aria-invalid="true"]{border-color:var(--destructive)}
   .input:disabled{background:var(--muted); color:var(--muted-foreground); cursor:not-allowed}
+  /* Multi-line field: same boundary, ring and invalid border as .input. The floor
+     is three lines derived from --text-base and --leading-normal (3 x 22.4 px of
+     text, plus 16 px of padding and 2 px of border = 85.2 px), not a number picked
+     by eye. Resizing is vertical: pulling the edge sideways breaks the column. */
+  .textarea{
+    width:100%; min-height:5.5rem; padding:.5rem var(--space-control-x); font:inherit; font-size:var(--text-base);
+    color:var(--foreground); background:var(--background); border:1px solid var(--input); border-radius:var(--radius-md);
+    resize:vertical; transition:border-color var(--duration-fast) var(--ease-out);
+  }
+  .textarea::placeholder{color:var(--muted-foreground)}
+  .textarea:focus-visible,.textarea.is-focused{outline:3px solid var(--ring); outline-offset:2px}
+  .textarea[aria-invalid="true"]{border-color:var(--destructive)}
+  .textarea:disabled{background:var(--muted); color:var(--muted-foreground); cursor:not-allowed}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -439,8 +452,63 @@
     </ul>
   </section>
 
-  <section class="component-section" id="label">
+  <section class="component-section" id="textarea">
     <span class="eyebrow">06 · Campos</span>
+    <h2>Campos de varias líneas</h2>
+    <p class="component-section-desc">El mismo borde que el campo de texto (<code>--input</code>, no <code>--border</code>), el mismo anillo de foco de 3 px y la misma pareja deshabilitada: un formulario donde la línea simple y la línea múltiple dibujan bordes distintos tiene dos contratos. El piso no es un número elegido a ojo: son tres líneas derivadas de <code>--text-base</code> y <code>--leading-normal</code>.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant"><span class="variant-name">reposo</span><textarea class="textarea" placeholder="Contá el objetivo del discurso" aria-label="Campo de varias líneas en reposo"></textarea></div>
+      <div class="variant"><span class="variant-name">foco</span><textarea class="textarea is-focused" aria-label="Campo de varias líneas enfocado">Preparé la apertura y el cierre.</textarea></div>
+      <div class="variant"><span class="variant-name">inválido</span><textarea class="textarea" aria-invalid="true" aria-label="Campo de varias líneas inválido">Sin objetivo</textarea></div>
+      <div class="variant"><span class="variant-name">deshabilitado</span><textarea class="textarea" disabled aria-label="Campo de varias líneas deshabilitado">Sin editar</textarea></div>
+      <div class="variant"><span class="variant-name">texto largo con scroll interno</span><textarea class="textarea" aria-label="Campo de varias líneas con texto largo">María Fernández
+Viviana Pérez
+Cecilia González
+Diego Rodríguez
+Lucía Martínez
+Andrés Silva
+Rosa Méndez
+Tomás Rivas
+Elena Duarte</textarea></div>
+    </div>
+
+    <div class="matrix dark" data-theme="dark">
+      <div class="variant"><span class="variant-name">reposo</span><textarea class="textarea" placeholder="Contá el objetivo del discurso" aria-label="Campo de varias líneas en reposo"></textarea></div>
+      <div class="variant"><span class="variant-name">foco</span><textarea class="textarea is-focused" aria-label="Campo de varias líneas enfocado">Preparé la apertura y el cierre.</textarea></div>
+      <div class="variant"><span class="variant-name">inválido</span><textarea class="textarea" aria-invalid="true" aria-label="Campo de varias líneas inválido">Sin objetivo</textarea></div>
+      <div class="variant"><span class="variant-name">deshabilitado</span><textarea class="textarea" disabled aria-label="Campo de varias líneas deshabilitado">Sin editar</textarea></div>
+      <div class="variant"><span class="variant-name">texto largo con scroll interno</span><textarea class="textarea" aria-label="Campo de varias líneas con texto largo">María Fernández
+Viviana Pérez
+Cecilia González
+Diego Rodríguez
+Lucía Martínez
+Andrés Silva
+Rosa Méndez
+Tomás Rivas
+Elena Duarte</textarea></div>
+    </div>
+
+    <p class="hint">El piso de tres líneas se calcula: <code>--text-base</code> de 1rem con <code>--leading-normal</code> de 1.4 da 22.4 px por línea, 67.2 px de texto, más 16 px de relleno vertical y 2 px de borde, 85.2 px antes de que el navegador dibuje nada. El componente pide 88 px (<code>min-h-22</code>) y esta hoja 5.5rem, los dos por encima del mínimo. Cambiar la escala tipográfica mueve el piso con ella.</p>
+
+    <p class="hint">La redimensión es sólo vertical: estirar el borde hacia el costado saca el campo de su columna y no hay reflujo que lo salve. La última muestra prueba que el contenido largo hace scroll dentro del campo en vez de romper el contenedor: nadie apaga ese scroll con <code>overflow:hidden</code> ni con una altura fija.</p>
+
+    <ul class="component-tokens">
+      <li><code>--input</code></li>
+      <li><code>--background</code></li>
+      <li><code>--foreground</code></li>
+      <li><code>--muted</code></li>
+      <li><code>--muted-foreground</code></li>
+      <li><code>--destructive</code></li>
+      <li><code>--ring</code></li>
+      <li><code>--text-base</code></li>
+      <li><code>--leading-normal</code></li>
+      <li><code>--radius-md</code></li>
+    </ul>
+  </section>
+
+  <section class="component-section" id="label">
+    <span class="eyebrow">07 · Campos</span>
     <h2>Etiquetas</h2>
     <p class="component-section-desc">Una etiqueta nombra un control por <code>htmlFor</code> y un <code>id</code>, nunca por cercanía: si falta la asociación, el patrón es inválido. El texto usa <code>--foreground</code> con el peso y el tamaño de la escala. El marcador de obligatorio suma texto para el lector de pantalla —<code>*</code> oculto más «obligatorio» visible sólo para la tecnología de asistencia—, porque el color no avisa a quien no lo ve.</p>
 
@@ -491,7 +559,7 @@
   </section>
 
   <section>
-    <span class="eyebrow">07 · Componentes</span>
+    <span class="eyebrow">08 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -586,7 +654,7 @@
   </section>
 
   <section>
-    <span class="eyebrow">06 · Editorial</span>
+    <span class="eyebrow">09 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -595,7 +663,7 @@
   </section>
 
   <section>
-    <span class="eyebrow">07 · Tema oscuro</span>
+    <span class="eyebrow">10 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>
