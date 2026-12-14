@@ -63,6 +63,20 @@ jobs:
         # variant hover and a capped artboard rule.
         run: sh scripts/check_button_test.sh
 
+      - name: Check the input contract
+        # Reads the declared classes and the artboard rules: the border token,
+        # the ring, the invalid border that leaves the ring alone, the disabled
+        # pair and the 44 px floor without a fixed height.
+        run: python3 scripts/check_input.py
+
+      - name: Test the input contract check
+        # Proves the check above fails on a 34 px floor, a --border boundary, an
+        # unstyled placeholder, an invalid state with no border change, an
+        # invalid state that kills the ring, a disabled field with no --muted
+        # surface, a fixed height, a clipping utility and four broken artboard
+        # rules.
+        run: sh scripts/check_input_test.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

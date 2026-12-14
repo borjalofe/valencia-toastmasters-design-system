@@ -25,6 +25,8 @@ fi
 
 step "button height" python3 scripts/check_button.py
 
+step "input contract" python3 scripts/check_input.py
+
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
 else
