@@ -6,17 +6,16 @@ them in plain CSS. Nothing here renders a page: the check reads the declarations
 so a border on `--border` or a lost focus ring fails before anyone opens the
 artboard. The rendered proof remains `design/system.html` in a browser.
 
-Rules:
-  1. The boundary is `--input`: `border-input` present, `border-border` absent.
-     `--border` is decorative and does not reach 3:1 against the page.
-  2. The surface is `--background`, the placeholder `--muted-foreground`.
-  3. Focus is one ring: `outline-3`, `outline-offset-2`, `outline-ring`, and
-     nothing in the component turns the outline off.
-  4. `aria-invalid` changes the border to `--destructive` and nothing else.
-  5. `disabled` uses `--muted` for the surface and `--muted-foreground` for the
-     text, which is the pair the token sheet measures.
-  6. The floor is `min-h` at 44 px or more, with no fixed height and no utility
-     that clips text: the field must grow with a long value, not truncate it.
+The component half is the shared field contract in `field_contract.py`, which the
+`textarea` check calls too; the artboard half is this shape's own four states.
+
+Rules for the artboard:
+  1. A `#input` section with the four states, named in both themes.
+  2. `.input` declares the 44 px floor and never a fixed height.
+  3. Focus draws the `--ring` outline 2 px off the border box, and the static
+     twin sample draws the same ring.
+  4. `aria-invalid` moves the border to `--destructive` and leaves the ring alone.
+  5. `:disabled` paints the `--muted` surface.
 
 Usage: check_input.py [component.tsx] [artboard.html]
 """
@@ -28,36 +27,14 @@ import sys
 from pathlib import Path
 
 from artboard_css import matrices, rules, section, styles_of
-from control_height import FLOOR_PX, scan
+from control_height import FLOOR_PX
+from field_contract import check_field
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_COMPONENT = ROOT / "registry" / "ui" / "input.tsx"
 DEFAULT_ARTBOARD = ROOT / "design" / "system.html"
 
-REQUIRED = (
-    ("border-input", "the rest border is --input, never --border"),
-    ("bg-background", "the field surface is --background"),
-    ("text-base", "the text size is --text-base, the size the floor was set for"),
-    ("placeholder:text-muted-foreground", "the placeholder is --muted-foreground"),
-    ("focus-visible:outline-3", "focus draws a 3 px ring"),
-    ("focus-visible:outline-offset-2", "the ring sits 2 px off the border box"),
-    ("focus-visible:outline-ring", "the ring uses --ring"),
-    ("aria-invalid:border-destructive", "invalid moves the border to --destructive"),
-    ("disabled:bg-muted", "disabled uses the --muted surface"),
-    ("disabled:text-muted-foreground", "disabled text is --muted-foreground on --muted"),
-)
-FORBIDDEN = (
-    ("border-border", "the border must not come from --border, which fails 3:1"),
-    ("outline-none", "the outline must never be switched off"),
-    ("outline-0", "the outline must never be switched off"),
-    ("truncate", "the value must wrap, not truncate"),
-    ("line-clamp", "the value must wrap, not clamp"),
-    ("overflow-hidden", "a hidden overflow clips the value"),
-    ("whitespace-nowrap", "nowrap forces the value onto one clipped line"),
-)
 STATES = ("reposo", "foco", "inválido", "deshabilitado")
-STRING = re.compile(r'"((?:[^"\\]|\\.)*)"')
-
 failures: list[str] = []
 checks = 0
 
@@ -75,46 +52,11 @@ def bad(message: str) -> None:
     print(f"  FAIL  {message}")
 
 
-def class_string(source: str) -> str:
-    """The class literals of the component, joined into one searchable string."""
-    return " ".join(STRING.findall(source))
-
-
 def check_component(path: Path) -> None:
     if not path.exists():
         bad(f"{path.relative_to(ROOT)} does not exist")
         return
-    classes = class_string(path.read_text(encoding="utf-8"))
-    tokens = classes.split()
-
-    for token, reason in REQUIRED:
-        if token in tokens:
-            ok(f"component: {token} — {reason}")
-        else:
-            bad(f"component: no {token} — {reason}")
-
-    for token, reason in FORBIDDEN:
-        offenders = [entry for entry in tokens if entry.split(":")[-1].startswith(token)]
-        if offenders:
-            bad(f"component: {', '.join(offenders)} — {reason}")
-        else:
-            ok(f"component: no {token} — {reason}")
-
-    heights, problems = scan(classes)
-    for problem in problems:
-        bad(f"component: {problem}")
-    fixed = [value for token, value in heights if not token.startswith("min-h-")]
-    floors = [value for token, value in heights if token.startswith("min-h-")]
-    if fixed:
-        bad(f"component: fixes {min(fixed)} px of height, so a long value would be clipped")
-    else:
-        ok("component: no fixed height, only a floor")
-    if not floors:
-        bad(f"component: declares no floor, so {FLOOR_PX} px is unproven")
-    elif min(floors) < FLOOR_PX:
-        bad(f"component: floor {min(floors)} px, under the {FLOOR_PX} px minimum")
-    else:
-        ok(f"component: floor of {max(floors)} px, at or above {FLOOR_PX} px")
+    check_field(path.read_text(encoding="utf-8"), "component", ok, bad)
 
 
 def check_artboard(path: Path) -> None:

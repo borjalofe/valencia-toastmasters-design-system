@@ -23,6 +23,10 @@ def rules(styles: str) -> dict[str, str]:
     has to answer for both, or the twin sample would look undocumented.
     """
     found: dict[str, str] = {}
+    # Comments are prose, not selectors: a comment line above a rule would be read
+    # as part of its selector list and the rule would answer to a name nobody
+    # wrote.
+    styles = re.sub(r"/\*.*?\*/", "", styles, flags=re.S)
     for match in re.finditer(r"^\s*([^{}\n][^{}]*?)\s*\{([^}]*)\}", styles, re.M):
         for selector in match.group(1).split(","):
             found.setdefault(selector.strip(), match.group(2))
