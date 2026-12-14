@@ -58,6 +58,11 @@ a control that grows when it opens moves the form under the pointer.
 may use it. A panel edge bounds no control, so the popup uses `bg-popover` with
 `border-border` and `text-popover-foreground`.
 
+The popup takes its maximum height from `--radix-select-content-available-height`,
+the variable Radix publishes for the content with `position="popper"`, and
+scrolls with `overflow-y-auto`. A shorter window narrows the panel instead of
+pushing the row the keyboard moved to outside it.
+
 The highlighted item is `focus:bg-accent` with `focus:text-accent-foreground`:
 the accent pair is what the keyboard moves and what the eye follows. A disabled
 item drops its text to `--muted-foreground` and takes no pointer events; it is
@@ -87,13 +92,15 @@ already works.
 
 ## Checks
 
-`scripts/check_select.py` reports 83 checks:
+`scripts/check_select.py` reports 86 checks:
 
 - the trigger measured with the shared field contract in
   `scripts/field_contract.py`, with the placeholder requirement rewritten to the
   primitive's `data-placeholder`;
 - `w-full` present and no width declared for the open state;
-- the popup on `--popover`, its edge on `--border`, and no `border-input`;
+- the popup on `--popover`, its edge on `--border`, no `border-input`, its maximum
+  height on `--radix-select-content-available-height`, no fixed `max-h-<n>`, and
+  `overflow-y-auto`;
 - the item on the accent pair, its disabled state on `--muted-foreground` with
   no `opacity-`;
 - every primitive part present, and none of `onKeyDown`, `onKeyUp`,
@@ -106,12 +113,12 @@ already works.
 Comments are stripped before the keyboard scan: the source's own prose may name
 a thing the code must not do.
 
-`scripts/check_select_test.sh` runs 28 mutation cases on a copy of the shipped
+`scripts/check_select_test.sh` runs 31 mutation cases on a copy of the shipped
 files, each breaking one rule and expecting the exact failure.
 
 | Case | Breaks |
 | --- | --- |
-| Baseline | Nothing: `RESULT: all 83 checks passed` |
+| Baseline | Nothing: `RESULT: all 86 checks passed` |
 | `min-h-9` on the trigger | The 44 px floor |
 | `border-border` on the trigger | The `--input` boundary |
 | `focus-visible:outline-ring` removed | The focus ring token |
@@ -122,6 +129,9 @@ files, each breaking one rule and expecting the exact failure.
 | `data-[state=open]:w-40` added | Opening resizes the trigger |
 | `bg-popover` replaced | The popup surface |
 | `border-border` → `border-input` in the popup | The field boundary borrowed by a panel |
+| The available-height utility replaced by `max-h-72` | The popup height follows the space the viewport leaves |
+| `max-h-72` added beside it | No fixed maximum on the popup |
+| `overflow-y-auto` removed | A long list scrolls inside the panel |
 | `focus:bg-accent` removed | The accent surface |
 | `focus:text-accent-foreground` removed | The accent text |
 | `data-[disabled]:text-muted-foreground` removed | The disabled item text |

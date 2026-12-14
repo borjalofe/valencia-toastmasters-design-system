@@ -25,7 +25,9 @@ Rules:
   2. The trigger is `w-full` and declares no width for its open state, so opening
      the list never resizes the control.
   3. The popup is `--popover` with the decorative `--border`; the separator is
-     `--border`; the group label is `--muted-foreground`.
+     `--border`; the group label is `--muted-foreground`. Its maximum height is
+     the space Radix publishes for the content, so the highlighted row stays
+     inside the window, and it scrolls instead of clipping.
   4. The item is highlighted with `--accent` / `--accent-foreground`; a disabled
      item drops to `--muted-foreground` and no token uses opacity.
   5. The component adds no key handler, no ARIA expanded state, no `role`, no
@@ -139,6 +141,28 @@ def check_component(path: Path) -> None:
             bad("content: border-input — the panel edge borrowed the field boundary token")
         else:
             ok("content: no border-input — the field boundary stays on the trigger")
+        if "max-h-[var(--radix-select-content-available-height)]" in tokens:
+            ok(
+                "content: max-h-[var(--radix-select-content-available-height)] "
+                "— the popup never exceeds the space the viewport gives it"
+            )
+        else:
+            bad(
+                "content: no max-h-[var(--radix-select-content-available-height)] "
+                "— the popup height ignores the space the viewport leaves"
+            )
+        fixed = [token for token in tokens if re.fullmatch(r"max-h-\d+(\.\d+)?", token)]
+        if fixed:
+            bad(
+                f"content: {', '.join(fixed)} — a fixed maximum ignores the space left by the trigger, "
+                "so the highlighted row can fall outside the window"
+            )
+        else:
+            ok("content: no fixed max-h — the popup height follows the space available")
+        if "overflow-y-auto" in tokens:
+            ok("content: overflow-y-auto — a long list scrolls inside the panel")
+        else:
+            bad("content: no overflow-y-auto — a list taller than the panel would be clipped")
 
     item = block(source, "itemClasses")
     if item is None:

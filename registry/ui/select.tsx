@@ -28,7 +28,7 @@ const triggerClasses = [
 ].join(" ")
 
 const contentClasses = [
-  "z-50 max-h-72 min-w-32 overflow-hidden overflow-y-auto rounded-md border border-border",
+  "z-50 max-h-[var(--radix-select-content-available-height)] min-w-32 overflow-hidden overflow-y-auto rounded-md border border-border",
   "bg-popover p-1 text-popover-foreground shadow-md",
 ].join(" ")
 

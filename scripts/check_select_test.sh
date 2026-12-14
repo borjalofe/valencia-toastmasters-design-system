@@ -48,7 +48,7 @@ expect() {
 }
 
 reset_copy
-expect 0 "RESULT: all 83 checks passed"
+expect 0 "RESULT: all 86 checks passed"
 
 # 1. The trigger is a field: floor, boundary, ring, invalid border, disabled pair.
 reset_copy
@@ -92,6 +92,18 @@ expect 1 "the popup surface is not --popover"
 reset_copy
 edit registry/ui/select.tsx 's/border border-border/border border-input/'
 expect 1 "the panel edge borrowed the field boundary token"
+
+reset_copy
+edit registry/ui/select.tsx 's/max-h-\[var(--radix-select-content-available-height)\]/max-h-72/'
+expect 1 "the popup height ignores the space the viewport leaves"
+
+reset_copy
+edit registry/ui/select.tsx 's/ min-w-32/ max-h-72 min-w-32/'
+expect 1 "a fixed maximum ignores the space left by the trigger"
+
+reset_copy
+edit registry/ui/select.tsx 's/ overflow-y-auto//'
+expect 1 "a list taller than the panel would be clipped"
 
 # 4. The highlighted item is the accent pair; the disabled item is a token.
 reset_copy
