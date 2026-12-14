@@ -165,7 +165,11 @@
     --border:#2a5a70; --input:#6f93a8; --ring:var(--brand-yellow-400);
   }
 
-  label.field{display:block; font-size:var(--text-sm); font-weight:600; margin-bottom:.375rem}
+  .label{display:block; font-size:var(--text-sm); font-weight:600; color:var(--foreground); margin-bottom:.375rem}
+  .label-row{display:flex; align-items:center; gap:.5rem; font-weight:400; margin-bottom:0}
+  .label .req{color:var(--destructive); margin-left:.25rem}
+  .checkbox{inline-size:1.125rem; block-size:1.125rem; accent-color:var(--primary); flex:none; margin:0}
+  .sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; border:0}
   .input{
     width:100%; min-height:2.75rem; padding:.5rem var(--space-control-x); font:inherit; font-size:var(--text-base);
     color:var(--foreground); background:var(--background); border:1px solid var(--input); border-radius:var(--radius-md);
@@ -435,19 +439,70 @@
     </ul>
   </section>
 
+  <section class="component-section" id="label">
+    <span class="eyebrow">06 · Campos</span>
+    <h2>Etiquetas</h2>
+    <p class="component-section-desc">Una etiqueta nombra un control por <code>htmlFor</code> y un <code>id</code>, nunca por cercanía: si falta la asociación, el patrón es inválido. El texto usa <code>--foreground</code> con el peso y el tamaño de la escala. El marcador de obligatorio suma texto para el lector de pantalla —<code>*</code> oculto más «obligatorio» visible sólo para la tecnología de asistencia—, porque el color no avisa a quien no lo ve.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">label sola</span>
+        <label class="label" for="lbl-a">Nombre y apellido</label>
+        <input class="input" id="lbl-a" placeholder="María Fernández">
+      </div>
+      <div class="variant">
+        <span class="variant-name">label en fila con checkbox</span>
+        <label class="label label-row" for="lbl-b"><input class="checkbox" type="checkbox" id="lbl-b" checked> Acepto el código de conducta</label>
+      </div>
+      <div class="variant">
+        <span class="variant-name">label con marcador de obligatorio</span>
+        <label class="label" for="lbl-c">Correo electrónico<span class="req" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+        <input class="input" id="lbl-c" aria-required="true" placeholder="nombre@dominio.com">
+      </div>
+    </div>
+
+    <div class="matrix dark" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">label sola</span>
+        <label class="label" for="lbl-d">Nombre y apellido</label>
+        <input class="input" id="lbl-d" placeholder="María Fernández">
+      </div>
+      <div class="variant">
+        <span class="variant-name">label en fila con checkbox</span>
+        <label class="label label-row" for="lbl-e"><input class="checkbox" type="checkbox" id="lbl-e" checked> Acepto el código de conducta</label>
+      </div>
+      <div class="variant">
+        <span class="variant-name">label con marcador de obligatorio</span>
+        <label class="label" for="lbl-f">Correo electrónico<span class="req" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span></label>
+        <input class="input" id="lbl-f" aria-required="true" placeholder="nombre@dominio.com">
+      </div>
+    </div>
+
+    <p class="hint">La fila lleva <code>for</code> e <code>id</code> igual que la etiqueta sola: envolver el control no reemplaza la asociación explícita. El <code>*</code> está oculto para el lector de pantalla para que no lea «asterisco»; lo que oye es «Correo electrónico, obligatorio», y el control lo confirma con <code>aria-required</code>.</p>
+
+    <p class="hint">No hay etiquetas flotantes ni animación de etiqueta: el texto no se mueve, no cambia de tamaño ni se desvanece. Una etiqueta que se transforma obliga a memorizar lo que ya no está.</p>
+
+    <ul class="component-tokens">
+      <li><code>--foreground</code></li>
+      <li><code>--destructive</code></li>
+      <li><code>--text-sm</code></li>
+      <li><code>--primary</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">06 · Componentes</span>
+    <span class="eyebrow">07 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
     <div class="grid cols-2">
       <div>
-        <label class="field" for="f1">Nombre y apellido</label>
+        <label class="label" for="f1">Nombre y apellido</label>
         <input class="input" id="f1" placeholder="María Fernández">
         <p class="hint">Como figura en tu DNI.</p>
       </div>
       <div>
-        <label class="field" for="f2">Correo electrónico</label>
+        <label class="label" for="f2">Correo electrónico</label>
         <input class="input" id="f2" aria-invalid="true" value="maria.fernandez@" aria-describedby="f2e">
         <p class="hint error" id="f2e">Escribí un correo válido, por ejemplo nombre@dominio.com.</p>
       </div>

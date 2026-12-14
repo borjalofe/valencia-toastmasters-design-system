@@ -27,6 +27,7 @@ import re
 import sys
 from pathlib import Path
 
+from artboard_css import matrices, rules, section, styles_of
 from control_height import FLOOR_PX, scan
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -116,19 +117,6 @@ def check_component(path: Path) -> None:
         ok(f"component: floor of {max(floors)} px, at or above {FLOOR_PX} px")
 
 
-def rules(styles: str) -> dict[str, str]:
-    """Every selector of the sheet mapped to its declarations.
-
-    Grouped selectors count one by one: `.input:focus-visible,.input.is-focused`
-    has to answer for both, or the twin sample would look undocumented.
-    """
-    found: dict[str, str] = {}
-    for match in re.finditer(r"^\s*([^{}\n][^{}]*?)\s*\{([^}]*)\}", styles, re.M):
-        for selector in match.group(1).split(","):
-            found.setdefault(selector.strip(), match.group(2))
-    return found
-
-
 def check_artboard(path: Path) -> None:
     if not path.exists():
         bad(f"{path.relative_to(ROOT)} does not exist")
@@ -139,15 +127,19 @@ def check_artboard(path: Path) -> None:
     else:
         bad('artboard: no <section class="component-section" id="input">')
 
-    names = re.findall(r'<span class="variant-name">([^<]+)</span>', html)
-    for state in STATES:
-        if any(state in name for name in names):
-            ok(f"artboard: the {state} state has a name")
-        else:
-            bad(f"artboard: no sample named {state}")
+    themes = matrices(section(html, "input") or "")
+    for theme in ("light", "dark"):
+        if theme not in themes:
+            bad(f"artboard: no {theme} matrix in the #input section")
+            continue
+        names = re.findall(r'<span class="variant-name">([^<]+)</span>', themes[theme])
+        for state in STATES:
+            if any(state in name for name in names):
+                ok(f"artboard: the {state} state has a name in {theme}")
+            else:
+                bad(f"artboard: no sample named {state} in {theme}")
 
-    styles = html.split("<style>", 1)[-1].split("</style>", 1)[0]
-    selectors = rules(styles)
+    selectors = rules(styles_of(html))
 
     body = selectors.get(".input")
     if body is None:

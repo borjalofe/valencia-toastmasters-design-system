@@ -77,6 +77,20 @@ jobs:
         # rules.
         run: sh scripts/check_input_test.sh
 
+      - name: Check the label contract
+        # Reads the required htmlFor prop, the sr-only alternate text and the row
+        # variant, then every label of the artboard section against the ids that
+        # live beside it: an association by proximity fails here.
+        run: python3 scripts/check_label.py
+
+      - name: Test the label contract check
+        # Proves the check fails on an optional htmlFor, a label that renders no
+        # association, a lost scale size, a marker with no aria-hidden, a marker
+        # with no word, a transition, a dangling for, a missing .sr-only, a label
+        # without --foreground, a control with no aria-required and a row that
+        # renders as a block.
+        run: sh scripts/check_label_test.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -92,3 +106,8 @@ jobs:
         # The component is TypeScript with no build step: tsc --noEmit is the
         # whole compilation story, and it runs on every push.
         run: npx tsc --noEmit
+
+      - name: Test that omitting htmlFor is a compile error
+        # Compiles a usage of the shipped component twice on a copy: with the
+        # association it passes, without it tsc reports TS2741.
+        run: sh scripts/label_type_test.sh
