@@ -29,6 +29,7 @@ step "input contract" python3 scripts/check_input.py
 
 step "textarea contract" python3 scripts/check_textarea.py
 step "label contract" python3 scripts/check_label.py
+step "select contract" python3 scripts/check_select.py
 
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
