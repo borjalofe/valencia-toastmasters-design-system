@@ -101,6 +101,8 @@ already works.
 - the popup on `--popover`, its edge on `--border`, no `border-input`, its maximum
   height on `--radix-select-content-available-height`, no fixed `max-h-<n>`, and
   `overflow-y-auto`;
+- the separator's `bg-border` and the group label's `text-muted-foreground` inside
+  their own bodies, never by a match elsewhere in the file;
 - the item on the accent pair, its disabled state on `--muted-foreground` with
   no `opacity-`;
 - every primitive part present, and none of `onKeyDown`, `onKeyUp`,
@@ -113,7 +115,7 @@ already works.
 Comments are stripped before the keyboard scan: the source's own prose may name
 a thing the code must not do.
 
-`scripts/check_select_test.sh` runs 31 mutation cases on a copy of the shipped
+`scripts/check_select_test.sh` runs 34 mutation cases on a copy of the shipped
 files, each breaking one rule and expecting the exact failure.
 
 | Case | Breaks |
@@ -132,6 +134,9 @@ files, each breaking one rule and expecting the exact failure.
 | The available-height utility replaced by `max-h-72` | The popup height follows the space the viewport leaves |
 | `max-h-72` added beside it | No fixed maximum on the popup |
 | `overflow-y-auto` removed | A long list scrolls inside the panel |
+| `bg-border` removed from `SelectSeparator` | The separator's own colour |
+| `bg-border` moved from the separator to the trigger | The separator's own colour, matched anywhere |
+| `text-muted-foreground` removed from the group label | The group label's own colour |
 | `focus:bg-accent` removed | The accent surface |
 | `focus:text-accent-foreground` removed | The accent text |
 | `data-[disabled]:text-muted-foreground` removed | The disabled item text |

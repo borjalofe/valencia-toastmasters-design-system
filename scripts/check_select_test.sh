@@ -105,6 +105,18 @@ reset_copy
 edit registry/ui/select.tsx 's/ overflow-y-auto//'
 expect 1 "a list taller than the panel would be clipped"
 
+reset_copy
+edit registry/ui/select.tsx 's/my-1 h-px bg-border/my-1 h-px/'
+expect 1 "SelectSeparator does not declare bg-border"
+
+reset_copy
+edit registry/ui/select.tsx 's/my-1 h-px bg-border/my-1 h-px/; s/rounded-md border px-3 py-2 text-left/rounded-md border px-3 py-2 text-left bg-border/'
+expect 1 "SelectSeparator does not declare bg-border"
+
+reset_copy
+edit registry/ui/select.tsx 's/text-sm font-semibold text-muted-foreground/text-sm font-semibold/'
+expect 1 "SelectLabel does not declare text-muted-foreground"
+
 # 4. The highlighted item is the accent pair; the disabled item is a token.
 reset_copy
 edit registry/ui/select.tsx 's/focus:bg-accent focus:text-accent-foreground/focus:bg-muted focus:text-accent-foreground/'
