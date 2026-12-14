@@ -30,7 +30,7 @@ import re
 import sys
 from pathlib import Path
 
-from artboard_css import rules, section, styles_of
+from artboard_css import matrices, rules, section, styles_of
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_COMPONENT = ROOT / "registry" / "ui" / "label.tsx"
@@ -153,12 +153,17 @@ def check_artboard(path: Path) -> None:
         return
     ok("artboard: the #label section exists")
 
-    names = re.findall(r'<span class="variant-name">([^<]+)</span>', body)
-    for sample in SAMPLES:
-        if any(sample in name for name in names):
-            ok(f"artboard: the sample «{sample}» has a name")
-        else:
-            bad(f"artboard: no sample named {sample}")
+    themes = matrices(body)
+    for theme in ("light", "dark"):
+        if theme not in themes:
+            bad(f"artboard: no {theme} matrix in the section, so one theme is unproven")
+            continue
+        names = re.findall(r'<span class="variant-name">([^<]+)</span>', themes[theme])
+        for sample in SAMPLES:
+            if any(sample in name for name in names):
+                ok(f"artboard: the sample «{sample}» has a name in {theme}")
+            else:
+                bad(f"artboard: no sample named {sample} in {theme}")
 
     labels = re.findall(r"<label\b[^>]*>", body)
     if not labels:

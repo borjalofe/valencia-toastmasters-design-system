@@ -31,8 +31,10 @@ step "label contract" python3 scripts/check_label.py
 
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
+  step "label type" sh scripts/label_type_test.sh
 else
   printf '\n== types == skipped: no local tsc, run npm ci first\n'
+  printf '\n== label type == skipped: no local tsc, run npm ci first\n'
 fi
 
 if [ -x node_modules/.bin/shadcn ]; then

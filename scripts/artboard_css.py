@@ -36,3 +36,20 @@ def section(html: str, slug: str) -> str | None:
         return None
     end = html.find("</section>", start)
     return html[start:end] if end < 0 else html[start:end]
+
+
+def matrices(body: str) -> dict[str, str]:
+    """The sample matrices of one section, keyed by `data-theme`.
+
+    A sample that exists only in the light matrix is half a sample: the theme is
+    part of the contract, so the checks ask each matrix separately instead of
+    looking for the name anywhere in the section.
+    """
+    found: dict[str, str] = {}
+    for match in re.finditer(
+        r'<div class="matrix[^"]*" data-theme="([a-z]+)">(.*?)(?=<div class="matrix[^"]*" data-theme=|\Z)',
+        body,
+        re.S,
+    ):
+        found.setdefault(match.group(1), match.group(2))
+    return found

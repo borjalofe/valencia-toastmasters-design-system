@@ -77,6 +77,14 @@ edit design/system.html 's/variant-name">label sola/variant-name">etiqueta sola/
 expect 1 "artboard: no sample named label sola"
 
 reset_copy
+# Only the dark matrix loses the name. A section-wide search would stay green and
+# certify a theme it never read.
+awk 'BEGIN{dark=0} /<section class="component-section" id="label"/{inlabel=1} inlabel && /<div class="matrix dark"/{dark=1} dark && !renamed && sub(/variant-name">label sola/,"variant-name\">etiqueta sola") {renamed=1} {print}' \
+  "$work/design/system.html" >"$work/edited"
+mv "$work/edited" "$work/design/system.html"
+expect 1 "artboard: no sample named label sola in dark"
+
+reset_copy
 edit design/system.html 's/for="lbl-a"/for="lbl-nowhere"/'
 expect 1 'artboard: for="lbl-nowhere" points at no id in the section'
 

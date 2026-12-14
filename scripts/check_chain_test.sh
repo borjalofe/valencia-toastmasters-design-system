@@ -53,6 +53,7 @@ grep -q 'python3 scripts/check_input.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_input_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_label.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_label_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/label_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml

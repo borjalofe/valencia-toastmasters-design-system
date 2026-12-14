@@ -43,7 +43,7 @@ expect() {
 }
 
 reset_copy
-expect "the shipped input and artboard pass" 0 "RESULT: all 33 checks passed"
+expect "the shipped input and artboard pass" 0 "RESULT: all 37 checks passed"
 
 reset_copy
 edit registry/ui/input.tsx 's/min-h-11/min-h-[34px]/'
@@ -80,6 +80,12 @@ expect "truncation fails" 1 "the value must wrap, not truncate"
 reset_copy
 edit design/system.html 's/variant-name">inválido/variant-name">roto/g'
 expect "an artboard with no invalid sample fails" 1 "no sample named inválido"
+# Only the dark matrix loses the state name: the check must read each theme.
+awk 'BEGIN{dark=0} /<section class="component-section" id="input"/{ininput=1} ininput && /<div class="matrix dark"/{dark=1} dark && !renamed && sub(/variant-name">deshabilitado/,"variant-name\">apagado") {renamed=1} {print}' \
+  "$tmp/work/design/system.html" >"$tmp/work/edited"
+mv "$tmp/work/edited" "$tmp/work/design/system.html"
+expect "only the dark matrix loses the state name" 1 "artboard: no sample named deshabilitado in dark"
+
 
 reset_copy
 edit design/system.html 's|width:100%; min-height:2.75rem;|width:100%; height:2.5rem;|'

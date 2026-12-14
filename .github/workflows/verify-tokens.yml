@@ -106,3 +106,8 @@ jobs:
         # The component is TypeScript with no build step: tsc --noEmit is the
         # whole compilation story, and it runs on every push.
         run: npx tsc --noEmit
+
+      - name: Test that omitting htmlFor is a compile error
+        # Compiles a usage of the shipped component twice on a copy: with the
+        # association it passes, without it tsc reports TS2741.
+        run: sh scripts/label_type_test.sh

@@ -8,8 +8,9 @@
 | --- | --- |
 | `registry/ui/label.tsx` | El componente: `htmlFor` obligatorio, marcador de obligatorio en texto y variante `row` |
 | `design/system.html` | Sección `#label` con las tres muestras en claro y oscuro |
-| `scripts/check_label.py` | 37 comprobaciones sobre las declaraciones y el marcado de la sección |
-| `scripts/check_label_test.sh` | 14 casos de mutación que prueban que el chequeo falla |
+| `scripts/check_label.py` | 40 comprobaciones sobre las declaraciones y el marcado de la sección |
+| `scripts/check_label_test.sh` | 15 casos de mutación que prueban que el chequeo falla |
+| `scripts/label_type_test.sh` | 2 casos que compilan: con `htmlFor` pasa, sin él falla con `TS2741` |
 
 ## La asociación no es proximidad
 
@@ -50,17 +51,19 @@ Una etiqueta deshabilitada no se apaga: un control apagado sigue necesitando nom
 - **No flota.** No hay `transition`, `translate`, `scale` ni `animate-` en el componente ni en las reglas del artboard, y el chequeo falla si aparecen. Una etiqueta que se mueve obliga a recordar lo que ya no está en su lugar.
 - **No valida.** No sabe si el campo está vacío ni si el correo es válido; eso es `form`, en v0.2.
 - **No renderiza.** `check_label.py` lee declaraciones y marcado. Que la página pintada sea correcta lo prueba el navegador, y que el nombre se anuncie lo prueba una pasada con lector de pantalla, que ninguna herramienta de este repositorio puede hacer por vos.
+- **No distingue un `htmlFor` vacío.** `htmlFor=""` compila. El tipo garantiza que la prop exista, no que apunte a algo; para eso está `check_label.py`, que resuelve cada `for` del artboard contra los `id` de su sección. Un chequeo que afirmara lo contrario estaría midiendo una intención.
 - **No acepta `aria-labelledby`.** El componente usa `htmlFor`; `aria-labelledby` sigue siendo válido en HTML y queda fuera de este componente a propósito, para que el registro tenga una forma y no dos.
 
 ## Verificación
 
 ```sh
-python3 scripts/check_label.py      # 37 comprobaciones
-sh scripts/check_label_test.sh      # 14 casos de mutación
+python3 scripts/check_label.py      # 40 comprobaciones
+sh scripts/check_label_test.sh      # 15 casos de mutación
+sh scripts/label_type_test.sh       # 2 casos de compilación
 npm run check                       # la cadena completa
 ```
 
-El primer comando es verde sobre los archivos reales y eso no dice nada por sí solo: lo que le da dientes es el segundo, que rompe una regla por caso —`htmlFor` opcional, etiqueta sin asociación, tamaño perdido, marcador sin `aria-hidden`, marcador sin palabra, `transition`, `for` que apunta a ninguna parte, `.sr-only` borrado, texto sin `--foreground`, control sin `aria-required`, fila que se pinta como bloque— y exige que el chequeo nombre la que rompió.
+El primer comando es verde sobre los archivos reales y eso no dice nada por sí solo: lo que le da dientes es el segundo, que rompe una regla por caso —`htmlFor` opcional, etiqueta sin asociación, tamaño perdido, marcador sin `aria-hidden`, marcador sin palabra, `transition`, `for` que apunta a ninguna parte, `.sr-only` borrado, texto sin `--foreground`, control sin `aria-required`, fila que se pinta como bloque, muestra que falta en una sola matriz— y exige que el chequeo nombre la que rompió.
 
 ## La pasada con lector de pantalla
 

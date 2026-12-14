@@ -27,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-from artboard_css import rules, styles_of
+from artboard_css import matrices, rules, section, styles_of
 from control_height import FLOOR_PX, scan
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -127,12 +127,17 @@ def check_artboard(path: Path) -> None:
     else:
         bad('artboard: no <section class="component-section" id="input">')
 
-    names = re.findall(r'<span class="variant-name">([^<]+)</span>', html)
-    for state in STATES:
-        if any(state in name for name in names):
-            ok(f"artboard: the {state} state has a name")
-        else:
-            bad(f"artboard: no sample named {state}")
+    themes = matrices(section(html, "input") or "")
+    for theme in ("light", "dark"):
+        if theme not in themes:
+            bad(f"artboard: no {theme} matrix in the #input section")
+            continue
+        names = re.findall(r'<span class="variant-name">([^<]+)</span>', themes[theme])
+        for state in STATES:
+            if any(state in name for name in names):
+                ok(f"artboard: the {state} state has a name in {theme}")
+            else:
+                bad(f"artboard: no sample named {state} in {theme}")
 
     selectors = rules(styles_of(html))
 
