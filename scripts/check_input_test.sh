@@ -14,7 +14,7 @@ fail=0
 reset_copy() {
   rm -rf "$tmp/work"
   mkdir -p "$tmp/work/scripts" "$tmp/work/registry/ui" "$tmp/work/design"
-  cp scripts/check_input.py scripts/control_height.py scripts/artboard_css.py "$tmp/work/scripts/"
+  cp scripts/check_input.py scripts/control_height.py scripts/artboard_css.py scripts/field_contract.py "$tmp/work/scripts/"
   cp registry/ui/input.tsx "$tmp/work/registry/ui/"
   cp design/system.html "$tmp/work/design/"
 }
