@@ -26,13 +26,13 @@ S9. Validación del issue: "`python3 scripts/verify_tokens.py` → exit 0. `pyth
 
 | ID | Spec | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S1-S9 | inline: documento de feature, traza del gate y rama `issue/6-input-states` | `docs(odd)` |
-| T2 | S1, S5, S6 | inline: `registry/ui/input.tsx` y extracción de `scripts/control_height.py` | `feat(input)` |
-| T3 | S1, S3, S6 | inline: sección `#input` en `design/system.html` | `feat(artboard)` |
-| T4 | S4 | inline: parejas nuevas en `verify_tokens.py` y comentario de `--input` | `test(tokens)` |
-| T5 | S6, S7 | inline: `scripts/check_input.py` y `scripts/check_input_test.sh` | `test(input)` |
-| T6 | S8 | inline: fila en `design/system.md` y `docs/input.md` | `docs(input)` |
-| T7 | S7, S9 | inline: `check.sh`, workflow y prueba de cadena | `build(ci)` |
+| T1 | S1-S9 | inline: documento de feature, traza del gate y rama `issue/6-input-states` | `5e3192e` |
+| T2 | S1, S5, S6 | inline: `registry/ui/input.tsx` y extracción de `scripts/control_height.py` | `7ba1712` |
+| T3 | S1, S3, S6 | inline: sección `#input` en `design/system.html` | `0f69545` |
+| T4 | S4 | inline: parejas nuevas en `verify_tokens.py` y comentario de `--input` | `a23c746`, `df3c89c` |
+| T5 | S6, S7 | inline: `scripts/check_input.py` y `scripts/check_input_test.sh` | `1b40fbd` |
+| T6 | S8 | inline: fila en `design/system.md` y `docs/input.md` | `854b9ae` |
+| T7 | S7, S9 | inline: `check.sh`, workflow y prueba de cadena | `4b7d59e` |
 | T8 | S1-S9 | verificación independiente y PR que cierra el issue | — |
 
 ## Log
@@ -48,3 +48,11 @@ L4. El artboard ya tiene desde antes una sección libre de "Formularios" con un 
 L5. `check_input.py` comprueba lo que el issue nombra y nada más: que el borde sea `--input` y no `--border`, que el fondo sea `--background`, que el placeholder sea `--muted-foreground`, que el anillo sea `--ring` con offset 2 px, que `aria-invalid` cambie el borde a `--destructive` sin apagar el anillo, que `disabled` use `--muted` y que la altura declarada llegue a 44 px sin utilidades que recorten el texto. No renderiza: leer clases declaradas no es ver la página pintada, y `docs/input.md` lo dice.
 
 L6. El estado de foco del artboard es una muestra estática gemela de `:focus-visible`, como en el botón: un archivo abierto desde el disco no tiene foco de teclado.
+
+L7. Frontera de rebanada: la unidad autorada llega a 722 líneas en 8 commits, por encima del objetivo de ~400. No se reescribe historia pusheada y la forma de entrega se decide al publicar: un PR con ocho commits legibles, o dos rebanadas con el artboard y su verificación en la segunda. Lo que no se negocia es que tests, documentación y comportamiento viajen juntos.
+
+L8. El fixture del input falló tres veces en su primera corrida y las tres veces tuvo razón: una mutación borraba un espacio final que no existía, otra escondía la clase detrás de una coma y la tercera renombraba una muestra mientras su gemela `inválido y enfocado` conservaba la palabra. Las tres mutaciones se estrecharon a la cadena exacta que rompen; el chequeo no se aflojó.
+
+L9. Observación de alcance: la sección legacy de "Formularios" del artboard usaba `.input` con `height:2.5rem` (40 px, debajo del piso que este issue declara) y un halo de dos tonos en foco. Se corrigió en el lugar en vez de crear una segunda clase: dos inputs con dos contratos en la misma página de documentación enseñan lo contrario de lo que el issue pide.
+
+L10. Los ratios que la tabla de `design/system.md` cita salen de `verify_tokens.py`: 3.53 y 3.23 en claro, 4.60 y 3.44 en oscuro para el borde; 5.85 y 4.82 para el borde inválido, pareja que el verificador no medía y ahora mide; 5.08 y 5.20 para el texto deshabilitado. 65 comprobaciones de tokens.
