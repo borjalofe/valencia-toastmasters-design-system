@@ -20,6 +20,7 @@ out=$(sh scripts/check.sh)
 printf '%s\n' "$out" | grep -q '^== tokens =='
 printf '%s\n' "$out" | grep -q '^== artboard =='
 printf '%s\n' "$out" | grep -q '^== button height =='
+printf '%s\n' "$out" | grep -q '^== input contract =='
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
@@ -47,6 +48,8 @@ echo "3. workflow statics"
 grep -q 'contents: read' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_button.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_button_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'python3 scripts/check_input.py' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/check_input_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml

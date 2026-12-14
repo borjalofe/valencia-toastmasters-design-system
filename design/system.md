@@ -89,7 +89,7 @@ The shadcn contract. Components consume these names only; they resolve into the 
 | `--highlight-foreground` | `var(--brand-ink-900)` | Label on highlight | E1 |
 | `--highlight-strong` | `var(--brand-gold-400)` | Emphasis surface (7.80:1 with ink) | E1 |
 | `--border` | `var(--brand-neutral-border)` | Decorative borders only, 1.51:1 | E1 |
-| `--input` | `#7f8b89` | Control boundary, 3.23:1 on white and on `#f5f5f5` | D |
+| `--input` | `#7f8b89` | Control boundary, 3.53:1 on white, 3.23:1 on `#f5f5f5` | D |
 | `--ring` | `var(--brand-blue-600)` | Focus ring, 6.14:1 on white, 5.63:1 on `#f5f5f5` | E1 `main.css a:focus-visible` |
 | `--link` | `var(--brand-blue-700)` | Link text (7.75:1) | E1 |
 | `--link-hover` | `#742330` | Link hover (10.37:1) | E1 `Site.css .siteWrap a:hover` |
@@ -236,7 +236,15 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 - `size="lg"` is the default on mobile-first pages, but it is not what makes the button reachable: the 44 px floor holds for `sm` as well.
 - A focused control never sits on a `--primary` surface. `--ring` is `1.64:1` against light `--primary` and `1.00:1` against dark `--primary`, so the ring is measured where it lands: the page surface, at 6.14:1 light and 11.17:1 dark, and off the border box because the offset is 2 px.
 - Links carry three states: `--link` unvisited, `--link-visited` once visited, `--link-hover` on hover and focus. The reference site declares exactly one `:visited` rule in its whole CSS, scoped to the login footer, value `#005dc9`; the token generalises it to the whole site.
-- Inputs: boundary uses `--input`, not `--border`. `--border` is decorative and does not meet the 3:1 non-text contrast minimum.
+- Inputs: the boundary uses `--input`, not `--border`. `--border` is decorative and does not reach the 3:1 non-text contrast minimum, so a field drawn with it has no visible edge at that size. The field never fixes a height: 44px is a floor, so a long value grows the control instead of being clipped. `aria-invalid` moves the border to `--destructive` and leaves the focus ring alone, because an invalid field that loses its ring is the state a keyboard user needs most.
+
+| State | Boundary | Surface | Measured |
+| --- | --- | --- | --- |
+| Rest | `--input` | `--background` | `3.53:1` light, `4.60:1` dark |
+| Rest on `--muted` | `--input` | `--muted` | `3.23:1` light, `3.44:1` dark |
+| Focus | `--ring` ring, offset 2px | `--background` | `6.14:1` light, `11.17:1` dark |
+| Invalid | `--destructive` | `--background` | `5.85:1` light, `4.82:1` dark |
+| Disabled | `--input` | `--muted` | text `5.08:1` light, `5.20:1` dark |
 - Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
 - Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.
 - Uppercase is a label style with `--tracking-caps`, never body text. The reference site uppercases page titles, table heads, hero headlines and eyebrows.

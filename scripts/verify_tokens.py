@@ -167,6 +167,7 @@ NON_TEXT_PAIRS = [
     ("input on background", "input", "background", 3.0),
     ("input on muted", "input", "muted", 3.0),
     ("input on card", "input", "card", 3.0),
+    ("destructive on background", "destructive", "background", 3.0),
     ("tertiary-border on tertiary", "tertiary-border", "tertiary", 3.0),
 ]
 
@@ -190,6 +191,11 @@ DARK_PAIRS = [
     ("dark foreground on muted", "foreground", "muted", 4.5),
     ("dark info-foreground on info", "info-foreground", "info", 4.5),
     ("dark destructive-foreground on destructive", "destructive-foreground", "destructive", 4.5),
+    ("dark destructive on background", "destructive", "background", 3.0),
+    # The input section shows a field on the muted well in both themes and a
+    # disabled field, which inverts the pair: muted-foreground on muted.
+    ("dark input on muted", "input", "muted", 3.0),
+    ("dark muted-foreground on muted", "muted-foreground", "muted", 4.5),
 ]
 
 # Pairs that must stay below the AA threshold. The sheet forbids them, so the
