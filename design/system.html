@@ -368,6 +368,10 @@
       <div class="variant"><span class="variant-name">foco sobre el fondo</span><button class="btn btn-default is-focused">Sumarme al club</button></div>
       <div class="variant"><span class="variant-name">foco sobre --muted</span><span class="focus-surface"><button class="btn btn-outline is-focused">Cómo llegar</button></span></div>
     </div>
+    <div class="matrix dark" data-theme="dark">
+      <div class="variant"><span class="variant-name">foco sobre el fondo</span><button class="btn btn-default is-focused">Sumarme al club</button></div>
+      <div class="variant"><span class="variant-name">foco sobre --muted</span><span class="focus-surface"><button class="btn btn-outline is-focused">Cómo llegar</button></span></div>
+    </div>
     <p class="hint">Las dos muestras de arriba pintan el anillo sin teclado: en la página real lo enciende <code>:focus-visible</code>, con la misma regla. El offset de 2 px lo deja fuera de la caja del borde, así que el anillo se mide contra la superficie que lo rodea —6.14:1 sobre blanco, 5.63:1 sobre <code>--muted</code>— y nunca contra el relleno del botón.</p>
 
     <p class="hint">El anillo de foco es idéntico en las ocho variantes porque vive en la regla base, no en cada variante. Blanco sobre <code>--highlight-strong</code> da 1.99:1 y no es aceptable: la etiqueta de <code>highlight</code> es siempre <code>--highlight-foreground</code>.</p>

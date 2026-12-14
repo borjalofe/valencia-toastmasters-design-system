@@ -188,6 +188,8 @@ DARK_PAIRS = [
     ("dark secondary-foreground on border", "secondary-foreground", "border", 4.5),
     ("dark tertiary-foreground on secondary", "tertiary-foreground", "secondary", 4.5),
     ("dark foreground on muted", "foreground", "muted", 4.5),
+    ("dark info-foreground on info", "info-foreground", "info", 4.5),
+    ("dark destructive-foreground on destructive", "destructive-foreground", "destructive", 4.5),
 ]
 
 # Pairs that must stay below the AA threshold. The sheet forbids them, so the

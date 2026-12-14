@@ -47,6 +47,7 @@ echo "3. workflow statics"
 grep -q 'contents: read' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_button.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_button_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml
 

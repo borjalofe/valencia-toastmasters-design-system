@@ -32,6 +32,11 @@ jobs:
         # the failing check ("FAIL ...") plus the failure count.
         run: python3 scripts/verify_tokens.py
 
+      - name: Test the token verifier
+        # Proves the prohibition of white on --highlight-strong is measured: a
+        # gold dark enough for white to clear 4.5:1 fails the run.
+        run: sh scripts/verify_tokens_test.sh
+
       - name: Test the check chain
         # Pins what the verifier alone cannot: npm run check stops on the first
         # failure with that step's exit code instead of reporting a false pass.

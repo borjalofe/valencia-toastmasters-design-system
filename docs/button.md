@@ -80,11 +80,14 @@ lleva comportamiento propio.
 ## Cómo se verifica
 
 ```sh
-sh scripts/check.sh            # tokens, artboard, altura del botón y el resto
-sh scripts/check_button_test.sh
+sh scripts/check.sh              # tokens, artboard, altura del botón y el resto
+sh scripts/check_button_test.sh  # los casos que prueban que el contrato de altura falla
+sh scripts/verify_tokens_test.sh # los que prueban que la prohibición del blanco sobre oro falla
 ```
 
-El primer comando es la misma cadena que corre la CI. El segundo es la suite de casos: muta una
-copia del componente para probar que fallan un botón de 34 px, un tamaño fijo de 32 px, un piso
-ausente, una variante renombrada, un tamaño indocumentado, un hover que falta en el artboard y una
-regla del artboard que tapa la altura.
+El primer comando es la misma cadena que corre la CI. El segundo muta una copia del componente para
+probar que fallan un botón de 34 px, un tamaño fijo de 32 px, un piso ausente, una variante
+renombrada, un tamaño indocumentado, un hover que falta en el artboard y una regla del artboard que
+tapa la altura. El tercero cambia el oro fuerte por uno lo bastante oscuro para que el blanco pase
+4.5:1, y comprueba que el verificador falla y nombra las dos parejas con su ratio nuevo: una
+prohibición que no se puede medir es folclore.
