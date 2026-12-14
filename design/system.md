@@ -217,7 +217,24 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 
 ## Component rules
 
-- Buttons: `default` is maroon primary, `secondary` is the light surface, `tertiary` is the maroon outline from `main.css .button-secondary` (white fill, 1px maroon border, maroon label, `min-width: 200px`, centred), `info` is navy, `highlight` is gold with ink label, `destructive` is `#a94442`. Never white text on `--highlight-strong` (1.99:1). Minimum height 44px for touch, so `size="lg"` is the default on mobile-first pages.
+- Buttons: eight variants, `min-height: 44px` for touch, one focus ring. The label sits on its surface at 4.5:1 or better; the hover column is the state that changes the pairing, so both are listed.
+
+| Variant | Surface | Label | Light | Dark | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| `default` | `--primary` | `--primary-foreground` | `10.08:1` | `11.52:1` | Maroon identity button |
+| `secondary` | `--secondary` | `--secondary-foreground` | `14.23:1` | `10.21:1` | Pale neutral surface |
+| `tertiary` | `--tertiary` on `--tertiary-border` | `--tertiary-foreground` | `10.08:1` | `11.17:1` | E1 `main.css .button-secondary` |
+| `info` | `--info` | `--info-foreground` | `10.80:1` | `6.77:1` | Navy informational |
+| `highlight` | `--highlight` | `--highlight-foreground` | `11.52:1` | `11.52:1` | Gold with ink label, hover `--highlight-strong` at `7.80:1` |
+| `destructive` | `--destructive` | `--destructive-foreground` | `5.85:1` | `4.96:1` | Action that removes data |
+| `outline` | `--background` on `--input` | `--foreground` | `15.52:1` | `13.63:1` | Neutral outline, hover `--muted` at `14.23:1` |
+| `ghost` | transparent | `--foreground` | `15.52:1` | `13.63:1` | Inline and toolbar actions, hover `--muted` |
+
+`scripts/verify_tokens.py` is the source of truth for every ratio above: it resolves the pairs from the sheet instead of trusting this table. Three consequences follow.
+
+- Never white text on `--highlight-strong`: the pair is `1.99:1` and no size or weight rescues it.
+- `size="lg"` is the default on mobile-first pages, but it is not what makes the button reachable: the 44 px floor holds for `sm` as well.
+- A focused control never sits on a `--primary` surface. `--ring` is `1.64:1` against light `--primary` and `1.00:1` against dark `--primary`, so the ring is measured where it lands: the page surface, at 6.14:1 light and 11.17:1 dark, and off the border box because the offset is 2 px.
 - Links carry three states: `--link` unvisited, `--link-visited` once visited, `--link-hover` on hover and focus. The reference site declares exactly one `:visited` rule in its whole CSS, scoped to the login footer, value `#005dc9`; the token generalises it to the whole site.
 - Inputs: boundary uses `--input`, not `--border`. `--border` is decorative and does not meet the 3:1 non-text contrast minimum.
 - Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
