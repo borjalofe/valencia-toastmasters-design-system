@@ -190,6 +190,10 @@ DARK_PAIRS = [
     ("dark foreground on muted", "foreground", "muted", 4.5),
     ("dark info-foreground on info", "info-foreground", "info", 4.5),
     ("dark destructive-foreground on destructive", "destructive-foreground", "destructive", 4.5),
+    # The input section shows a field on the muted well in both themes and a
+    # disabled field, which inverts the pair: muted-foreground on muted.
+    ("dark input on muted", "input", "muted", 3.0),
+    ("dark muted-foreground on muted", "muted-foreground", "muted", 4.5),
 ]
 
 # Pairs that must stay below the AA threshold. The sheet forbids them, so the
