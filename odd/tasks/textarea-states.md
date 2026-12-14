@@ -26,12 +26,12 @@ S9. Validación: "`python3 scripts/verify_tokens.py` → exit 0. `npm run check`
 
 | ID | Spec | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S1-S9 | inline: documento de feature, traza del gate y rama `issue/8-textarea` | `TBD` |
-| T2 | S1, S2, S4 | inline: `registry/ui/textarea.tsx` | `TBD` |
-| T3 | S1, S3, S4 | inline: sección `#textarea` y `.textarea` en `design/system.html` | `TBD` |
-| T4 | S1, S5 | inline: `scripts/field_contract.py` compartido, `check_textarea.py` y su fixture | `TBD` |
-| T5 | S5, S8 | inline: fila en `design/system.md`, `docs/textarea.md` | `TBD` |
-| T6 | S6, S9 | inline: `check.sh`, workflow y prueba de cadena | `TBD` |
+| T1 | S1-S9 | inline: documento de feature, traza del gate y rama `issue/8-textarea` | `adc66af` |
+| T2 | S1, S2, S4 | inline: `registry/ui/textarea.tsx` | `dfa3eb8` |
+| T3 | S1, S3, S4 | inline: sección `#textarea` y `.textarea` en `design/system.html` | `dfa3eb8` |
+| T4 | S1, S5 | inline: `scripts/field_contract.py` compartido, `check_textarea.py` y su fixture | `8349dda` |
+| T5 | S5, S8 | inline: fila en `design/system.md`, `docs/textarea.md` | `e0f818b` |
+| T6 | S6, S9 | inline: `check.sh`, workflow y prueba de cadena | `e0f818b` |
 | T7 | S1-S9 | verificación independiente y PR que cierra el issue | `TBD` |
 
 ## Log
@@ -51,3 +51,9 @@ L6. Decisión: **`field-sizing-content` entra en las prohibiciones del textarea*
 L7. Decisión: **el texto largo se prueba con `overflow` visible en la regla y con una muestra de contenido largo**, no con una captura. El scroll interno de un `textarea` es comportamiento del navegador cuando el contenido excede la altura; lo que el chequeo puede exigir es que nadie lo apague con `overflow:hidden` ni con una altura fija.
 
 L8. Decisión: **se renumera el artboard una sola vez**: `#textarea` entra como «06 · Campos», `#label` pasa a «07 · Campos», `#componentes` a «08 · Componentes», editorial a «09» y tema oscuro a «10». Las dos últimas secciones ya venían numeradas 06 y 07, duplicando a campos y componentes; se corrige en el mismo movimiento porque el archivo se está tocando igual.
+
+L9. Frontera de rebanada: **875 líneas autoradas en 4 commits** sobre `issue/8-textarea`, por encima del slice de ~400. El commit `dfa3eb8` es el corte entre la forma escrito y su contrato (`8349dda`), y la documentación y el wiring van en `e0f818b`. La entrega es un PR, porque el issue es una unidad atómica del backlog: partirlo en dos PR dejaría el primero sin el chequeo que lo sostiene.
+
+L10. Hallazgo al escribir el chequeo: `artboard_css.rules()` leía las líneas de un comentario CSS como parte del selector siguiente, así que `/* ... */` encima de `.textarea{` producía un selector que empezaba con la prosa. Se corrige en el parser compartido, no en el artboard: un comentario en una hoja de estilos es prosa y no puede cambiar a quién responde una regla. Los 14 casos de `input` y los 15 de `label` siguen verdes, y la salida de `check_input.py` quedó idéntica a la de antes de la extracción.
+
+L11. `check_textarea.py` recalcula el piso en cada corrida: `3 x 16 x 1.4 = 67.2`, techo 68, más 16 de relleno y 2 de borde, **86 px** medidos en la salida frente a los 85.2 px del comentario. La diferencia de 0.8 px es el redondeo hacia arriba de 67.2; el documento lo dice para que no parezca una discrepancia.
