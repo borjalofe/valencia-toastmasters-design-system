@@ -192,6 +192,29 @@
   .textarea:focus-visible,.textarea.is-focused{outline:3px solid var(--ring); outline-offset:2px}
   .textarea[aria-invalid="true"]{border-color:var(--destructive)}
   .textarea:disabled{background:var(--muted); color:var(--muted-foreground); cursor:not-allowed}
+  /* Select: the trigger is a field and shares .input's boundary layer; the popup is
+     the one place --border is allowed, because a panel edge decorates while a field
+     edge bounds. The open state changes colour only: a trigger that resizes when it
+     opens moves the form under the user's eyes. */
+  .select-trigger{
+    display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+    width:100%; min-height:2.75rem; padding:.5rem var(--space-control-x); font:inherit; font-size:var(--text-base);
+    color:var(--foreground); background:var(--background); border:1px solid var(--input); border-radius:var(--radius-md);
+    text-align:left; cursor:pointer; transition:border-color var(--duration-fast) var(--ease-out);
+  }
+  .select-trigger[data-placeholder]{color:var(--muted-foreground)}
+  .select-trigger:focus-visible,.select-trigger.is-focused{outline:3px solid var(--ring); outline-offset:2px}
+  .select-trigger[data-state="open"]{border-color:var(--ring)}
+  .select-trigger[aria-invalid="true"]{border-color:var(--destructive)}
+  .select-trigger:disabled{background:var(--muted); color:var(--muted-foreground); cursor:not-allowed}
+  .select-chevron{flex:none; width:1rem; height:1rem; color:var(--muted-foreground)}
+  .select-panel{margin-top:.25rem; width:100%; padding:.25rem; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--popover); color:var(--popover-foreground); font-size:var(--text-base)}
+  .select-item{position:relative; display:flex; align-items:center; gap:.5rem; padding:.375rem .5rem .375rem 2rem; border-radius:var(--radius-sm)}
+  .select-item.is-active{background:var(--accent); color:var(--accent-foreground)}
+  .select-item[aria-disabled="true"]{color:var(--muted-foreground)}
+  .select-item.is-selected::before{content:"✓"; position:absolute; left:.5rem}
+  .select-label{padding:.375rem .5rem; font-size:var(--text-sm); font-weight:600; color:var(--muted-foreground)}
+  .select-separator{height:1px; margin:.25rem 0; background:var(--border)}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -508,7 +531,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section class="component-section" id="label">
-    <span class="eyebrow">07 · Campos</span>
+    <span class="eyebrow">08 · Campos</span>
     <h2>Etiquetas</h2>
     <p class="component-section-desc">Una etiqueta nombra un control por <code>htmlFor</code> y un <code>id</code>, nunca por cercanía: si falta la asociación, el patrón es inválido. El texto usa <code>--foreground</code> con el peso y el tamaño de la escala. El marcador de obligatorio suma texto para el lector de pantalla —<code>*</code> oculto más «obligatorio» visible sólo para la tecnología de asistencia—, porque el color no avisa a quien no lo ve.</p>
 
@@ -558,8 +581,119 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+  <section class="component-section" id="select">
+    <span class="eyebrow">07 · Campos</span>
+    <h2>Select</h2>
+    <p class="component-section-desc">El trigger es un campo: mismo borde <code>--input</code>, mismo anillo de 3 px, mismo piso de 44 px y el mismo ancho cuando se abre. El popup usa <code>--popover</code> con borde decorativo <code>--border</code>, porque el borde de un panel no delimita un control. El ítem activo es la pareja <code>--accent</code> / <code>--accent-foreground</code>, que es lo que mueve el teclado y lo que sigue la vista.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">cerrado</span>
+        <button type="button" class="select-trigger" data-placeholder aria-haspopup="listbox" aria-expanded="false" aria-label="Sede">Elegí una sede<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+      </div>
+      <div class="variant">
+        <span class="variant-name">abierto</span>
+        <button type="button" class="select-trigger is-focused" data-state="open" aria-haspopup="listbox" aria-expanded="true" aria-label="Sede">Valencia<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="select-panel" role="listbox" aria-label="Sede">
+          <div class="select-item is-active" role="option" aria-selected="false">Valencia</div>
+          <div class="select-item" role="option" aria-selected="false">Paterna</div>
+          <div class="select-item" role="option" aria-selected="false">Torrent</div>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con grupo</span>
+        <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sede y modalidad">Valencia<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="select-panel" role="listbox" aria-label="Sede y modalidad">
+          <div class="select-label">Sede</div>
+          <div class="select-item is-selected" role="option" aria-selected="true">Valencia</div>
+          <div class="select-item" role="option" aria-selected="false">Paterna</div>
+          <div class="select-separator" role="separator"></div>
+          <div class="select-label">Modalidad</div>
+          <div class="select-item" role="option" aria-selected="false">Presencial</div>
+          <div class="select-item" role="option" aria-selected="false">En línea</div>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con ítem deshabilitado</span>
+        <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sede">Paterna<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="select-panel" role="listbox" aria-label="Sede">
+          <div class="select-item" role="option" aria-selected="false">Valencia</div>
+          <div class="select-item is-active" role="option" aria-selected="true">Paterna</div>
+          <div class="select-item" role="option" aria-selected="false" aria-disabled="true">Torrent (cupo lleno)</div>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con valor seleccionado</span>
+        <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sede">Valencia<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+      </div>
+    </div>
+
+    <div class="matrix dark" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">cerrado</span>
+        <button type="button" class="select-trigger" data-placeholder aria-haspopup="listbox" aria-expanded="false" aria-label="Sede">Elegí una sede<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+      </div>
+      <div class="variant">
+        <span class="variant-name">abierto</span>
+        <button type="button" class="select-trigger is-focused" data-state="open" aria-haspopup="listbox" aria-expanded="true" aria-label="Sede">Valencia<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="select-panel" role="listbox" aria-label="Sede">
+          <div class="select-item is-active" role="option" aria-selected="false">Valencia</div>
+          <div class="select-item" role="option" aria-selected="false">Paterna</div>
+          <div class="select-item" role="option" aria-selected="false">Torrent</div>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con grupo</span>
+        <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sede y modalidad">Valencia<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="select-panel" role="listbox" aria-label="Sede y modalidad">
+          <div class="select-label">Sede</div>
+          <div class="select-item is-selected" role="option" aria-selected="true">Valencia</div>
+          <div class="select-item" role="option" aria-selected="false">Paterna</div>
+          <div class="select-separator" role="separator"></div>
+          <div class="select-label">Modalidad</div>
+          <div class="select-item" role="option" aria-selected="false">Presencial</div>
+          <div class="select-item" role="option" aria-selected="false">En línea</div>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con ítem deshabilitado</span>
+        <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sede">Paterna<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="select-panel" role="listbox" aria-label="Sede">
+          <div class="select-item" role="option" aria-selected="false">Valencia</div>
+          <div class="select-item is-active" role="option" aria-selected="true">Paterna</div>
+          <div class="select-item" role="option" aria-selected="false" aria-disabled="true">Torrent (cupo lleno)</div>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con valor seleccionado</span>
+        <button type="button" class="select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Sede">Valencia<svg class="select-chevron" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></button>
+      </div>
+    </div>
+
+    <p class="hint">El trigger abierto cambia de color de borde, no de tamaño: la muestra «abierto» mide lo mismo que «cerrado», así que el formulario no se corre bajo el dedo. El popup es la única superficie del sistema que usa <code>--border</code>: el borde de un panel agrupa, el de un campo delimita.</p>
+
+    <p class="hint">El ítem deshabilitado se ve en <code>--muted-foreground</code> sobre <code>--popover</code> y no se anuncia como elegible. La muestra de grupo lleva etiqueta y separador: los dos son texto y línea, no ítems, y por eso no reciben foco.</p>
+
+    <ul class="component-tokens">
+      <li><code>--input</code></li>
+      <li><code>--background</code></li>
+      <li><code>--foreground</code></li>
+      <li><code>--muted</code></li>
+      <li><code>--muted-foreground</code></li>
+      <li><code>--destructive</code></li>
+      <li><code>--ring</code></li>
+      <li><code>--popover</code></li>
+      <li><code>--popover-foreground</code></li>
+      <li><code>--accent</code></li>
+      <li><code>--accent-foreground</code></li>
+      <li><code>--border</code></li>
+      <li><code>--text-base</code></li>
+      <li><code>--radius-md</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">08 · Componentes</span>
+    <span class="eyebrow">09 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -654,7 +788,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">09 · Editorial</span>
+    <span class="eyebrow">10 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -663,7 +797,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">10 · Tema oscuro</span>
+    <span class="eyebrow">11 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>

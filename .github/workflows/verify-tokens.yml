@@ -107,6 +107,21 @@ jobs:
         # renders as a block.
         run: sh scripts/check_label_test.sh
 
+      - name: Check the select contract
+        # The trigger is a field and is measured with the shared field contract;
+        # the popup is measured against the opposite rule, decorative --border on
+        # --popover. Also proves the file adds no second keyboard model.
+        run: python3 scripts/check_select.py
+
+      - name: Test the select contract check
+        # Proves the check fails on a short trigger, a --border boundary, a lost
+        # ring token, a trigger that resizes when the list opens, a popup without
+        # --popover, an accent item without its pair, an item dimmed by opacity, a
+        # hand-written key handler, a hand-set aria-expanded, an ARIA role, a
+        # search input, a native select, an undeclared dependency and six broken
+        # artboard rules.
+        run: sh scripts/check_select_test.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

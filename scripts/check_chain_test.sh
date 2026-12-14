@@ -23,6 +23,7 @@ printf '%s\n' "$out" | grep -q '^== button height =='
 printf '%s\n' "$out" | grep -q '^== input contract =='
 printf '%s\n' "$out" | grep -q '^== textarea contract =='
 printf '%s\n' "$out" | grep -q '^== label contract =='
+printf '%s\n' "$out" | grep -q '^== select contract =='
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
@@ -57,6 +58,8 @@ grep -q 'sh scripts/check_textarea_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_label.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_label_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/label_type_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'python3 scripts/check_select.py' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/check_select_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml

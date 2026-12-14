@@ -261,6 +261,16 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 | Asterisk | `*` in `--destructive` | hidden with `aria-hidden` | A glyph alone is not a word |
 | Alternate text | `sr-only` | "(obligatorio)" | The name the reader hears after the label |
 | Control state | none | `aria-required` on the field | The control confirms the requirement |
+- Selects are not native. The registry ships no `<select>`: the OS draws its list, so the popup cannot take `--popover`, the highlighted option cannot take `--accent` / `--accent-foreground`, and the keyboard contract depends on the platform instead of on the page. `registry/ui/select.tsx` wraps the Radix select, which keeps the listbox in the page and in the brand tokens, handles `aria-expanded`, typeahead and roving focus, and honours arrows, `Enter`, `Esc` and `Home`/`End` alike. `native-select` arrives in v0.2 for the case this one cannot serve: a form that must work with no JavaScript at all, where the OS list is the price of opening at all. The trigger is a field, so it carries the same boundary, ring, invalid border and 44 px floor as `input`, and opening changes its colour only — a trigger that resizes moves the form under the pointer. The popup is the one surface allowed to use `--border`: a panel edge groups, a field edge bounds.
+
+| Surface | Pair | Measured light | Measured dark |
+| --- | --- | --- | --- |
+| Trigger boundary | `--input` on `--background` | `3.53:1` | `4.60:1` |
+| Focus | `--ring` ring, offset 2px | `6.14:1` | `11.17:1` |
+| Invalid trigger | `--destructive` | `5.85:1` | `4.82:1` |
+| Popup | `--popover-foreground` on `--popover` | `15.52:1` | `9.78:1` |
+| Active item | `--accent-foreground` on `--accent` | `9.25:1` | `8.37:1` |
+| Disabled item | `--muted-foreground` on `--popover` | `5.54:1` | `4.98:1` |
 - Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
 - Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.
 - Uppercase is a label style with `--tracking-caps`, never body text. The reference site uppercases page titles, table heads, hero headlines and eyebrows.
