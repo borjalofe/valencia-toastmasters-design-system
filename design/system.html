@@ -215,6 +215,21 @@
   .select-item.is-selected::before{content:"✓"; position:absolute; left:.5rem}
   .select-label{padding:.375rem .5rem; font-size:var(--text-sm); font-weight:600; color:var(--muted-foreground)}
   .select-separator{height:1px; margin:.25rem 0; background:var(--border)}
+  /* Checkbox: the hit target is the control, not the square. The 44 px button
+     clears the touch floor while the 18 px box keeps --radius-sm, the --input
+     boundary and the --primary fill. The row leaves at least 8 px between the
+     box and its label. */
+  .checkbox-row{display:flex; align-items:center; gap:.5rem}
+  .checkbox-control{display:inline-flex; align-items:center; justify-content:center; min-inline-size:2.75rem; min-block-size:2.75rem; padding:0; border:0; background:none; cursor:pointer}
+  .checkbox-control:focus-visible,.checkbox-control.is-focused{outline:3px solid var(--ring); outline-offset:2px}
+  .checkbox-control:disabled{cursor:not-allowed}
+  .checkbox-box{display:flex; align-items:center; justify-content:center; inline-size:1.125rem; block-size:1.125rem; flex:none; border:1px solid var(--input); border-radius:var(--radius-sm); background:var(--background); color:var(--primary-foreground)}
+  .checkbox-control[aria-checked="true"] .checkbox-box{border-color:var(--primary); background:var(--primary)}
+  .checkbox-control[aria-checked="mixed"] .checkbox-box{border-color:var(--primary); background:var(--primary)}
+  .checkbox-control:disabled .checkbox-box{border-color:var(--input); background:var(--muted); color:var(--muted-foreground)}
+  .checkbox-icon{display:none; inline-size:.75rem; block-size:.75rem}
+  .checkbox-control[aria-checked="true"] .checkbox-icon-check{display:block}
+  .checkbox-control[aria-checked="mixed"] .checkbox-icon-dash{display:block}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -692,8 +707,107 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+  <section class="component-section" id="checkbox">
+    <span class="eyebrow">09 · Campos</span>
+    <h2>Checkbox</h2>
+    <p class="component-section-desc">El área táctil es el control entero, de 44 px, aunque la caja visible mida 18 px: el pulgar no tiene que apuntar a un cuadrado chico. La caja usa <code>--radius-sm</code>, borde <code>--input</code> y relleno <code>--primary</code> con el glifo en <code>--primary-foreground</code>. El estado indeterminado no se dibuja como marcado: cambia el glifo y se anuncia <code>aria-checked="mixed"</code>.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">sin marcar</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="false" id="cb-unchecked" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-unchecked">Acepto el código de conducta</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">marcado</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="true" id="cb-checked" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-checked">Recibir el boletín mensual</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">indeterminado</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="mixed" id="cb-mixed" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-mixed">Asistir a las tres sesiones</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">deshabilitado</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="false" disabled id="cb-disabled" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-disabled">Cupo completo</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con foco</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="false" id="cb-focused" class="checkbox-control is-focused"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-focused">Confirmar asistencia</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="matrix dark" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">sin marcar</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="false" id="cb-unchecked-dark" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-unchecked-dark">Acepto el código de conducta</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">marcado</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="true" id="cb-checked-dark" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-checked-dark">Recibir el boletín mensual</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">indeterminado</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="mixed" id="cb-mixed-dark" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-mixed-dark">Asistir a las tres sesiones</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">deshabilitado</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="false" disabled id="cb-disabled-dark" class="checkbox-control"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-disabled-dark">Cupo completo</label>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">con foco</span>
+        <div class="checkbox-row">
+          <button type="button" role="checkbox" aria-checked="false" id="cb-focused-dark" class="checkbox-control is-focused"><span class="checkbox-box" aria-hidden="true"><svg class="checkbox-icon checkbox-icon-check" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l3.5 3.5L13 5"/></svg><svg class="checkbox-icon checkbox-icon-dash" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h8"/></svg></span></button>
+          <label class="label" for="cb-focused-dark">Confirmar asistencia</label>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">El cuadrado mide 18 px y el botón que lo contiene 44 px: el área táctil sobra sin agrandar la marca. La fila deja 8 px entre la caja y la etiqueta, y la etiqueta se asocia por <code>for</code> e <code>id</code>, no por cercanía.</p>
+
+    <p class="hint">Indeterminado no es marcado: el glifo es una raya y el estado se anuncia <code>aria-checked="mixed"</code>. Radix lo deriva de <code>checked="indeterminate"</code>; el componente no escribe <code>aria-checked</code> por su cuenta.</p>
+
+    <ul class="component-tokens">
+      <li><code>--primary</code></li>
+      <li><code>--primary-foreground</code></li>
+      <li><code>--input</code></li>
+      <li><code>--background</code></li>
+      <li><code>--radius-sm</code></li>
+      <li><code>--ring</code></li>
+      <li><code>--muted</code></li>
+      <li><code>--muted-foreground</code></li>
+      <li><code>--foreground</code></li>
+      <li><code>--text-sm</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">09 · Componentes</span>
+    <span class="eyebrow">10 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -788,7 +902,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">10 · Editorial</span>
+    <span class="eyebrow">11 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -797,7 +911,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">11 · Tema oscuro</span>
+    <span class="eyebrow">12 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>

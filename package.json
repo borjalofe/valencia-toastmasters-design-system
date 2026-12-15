@@ -10,6 +10,7 @@
     "check": "sh scripts/check.sh"
   },
   "dependencies": {
+    "@radix-ui/react-checkbox": "^1.4.4",
     "@radix-ui/react-select": "^2.4.4",
     "@radix-ui/react-slot": "^1.5.3",
     "class-variance-authority": "^0.7.1",
