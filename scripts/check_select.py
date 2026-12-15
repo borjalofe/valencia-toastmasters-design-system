@@ -25,9 +25,10 @@ Rules:
   2. The trigger is `w-full` and declares no width for its open state, so opening
      the list never resizes the control.
   3. The popup is `--popover` with the decorative `--border`; the separator is
-     `--border`; the group label is `--muted-foreground`. Its maximum height is
-     the space Radix publishes for the content, so the highlighted row stays
-     inside the window, and it scrolls instead of clipping.
+     `--border` in its own body; the group label is `--muted-foreground` in its
+     own body. Its maximum height is the space Radix publishes for the content,
+     so the highlighted row stays inside the window, and it scrolls instead of
+     clipping.
   4. The item is highlighted with `--accent` / `--accent-foreground`; a disabled
      item drops to `--muted-foreground` and no token uses opacity.
   5. The component adds no key handler, no ARIA expanded state, no `role`, no
@@ -85,6 +86,36 @@ def block(source: str, name: str) -> str | None:
     """One class block of the component, from its opening bracket to `.join`."""
     match = re.search(rf"const {name} = \[(.*?)\]\.join\(", source, re.S)
     return match.group(1) if match else None
+
+
+def body_of(source: str, name: str) -> str | None:
+    """One function body, from its opening brace to the brace that closes it."""
+    start = re.search(rf"function {re.escape(name)}\s*\(", source)
+    if start is None:
+        return None
+    # The parameters may destructure, so skip to the paren that closes them.
+    close_at = start.end() - 1
+    depth = 0
+    for index in range(start.end() - 1, len(source)):
+        if source[index] == "(":
+            depth += 1
+        elif source[index] == ")":
+            depth -= 1
+            if depth == 0:
+                close_at = index
+                break
+    open_at = source.find("{", close_at)
+    if open_at == -1:
+        return None
+    depth = 0
+    for index in range(open_at, len(source)):
+        if source[index] == "{":
+            depth += 1
+        elif source[index] == "}":
+            depth -= 1
+            if depth == 0:
+                return source[open_at + 1 : index]
+    return None
 
 
 def code_of(source: str) -> str:
@@ -185,14 +216,27 @@ def check_component(path: Path) -> None:
         else:
             ok("item: no opacity — the disabled item is a token, not a transparency")
 
-    for token, holder in (
-        ("bg-border", "the separator"),
-        ("text-muted-foreground", "the group label"),
+    for name, token, holder in (
+        ("SelectSeparator", "bg-border", "the separator"),
+        ("SelectLabel", "text-muted-foreground", "the group label"),
     ):
-        if token in source:
-            ok(f"component: {token} — {holder} uses it")
+        body = body_of(code, name)
+        if body is None:
+            bad(f"component: no {name} function to measure — {holder} is not written here")
+            continue
+        # A body may take its classes from a block it names: that block is its own.
+        for const in re.findall(r"\b(\w+Classes)\b", body):
+            classes = block(source, const)
+            if classes is None:
+                literal = re.search(rf"(?m)^const {re.escape(const)} = (.*)$", source)
+                classes = literal.group(1) if literal else None
+            if classes is not None:
+                body += " " + classes
+        tokens = " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', body)).split()
+        if token in tokens:
+            ok(f"component: {name} declares {token} — {holder} has its own colour")
         else:
-            bad(f"component: no {token} — {holder} has no colour")
+            bad(f"component: {name} does not declare {token} — {holder} has no colour of its own")
 
     primitives = re.findall(r"SelectPrimitive\.(\w+)", code)
     for part in ("Root", "Trigger", "Value", "Content", "Viewport", "Item", "ItemIndicator", "Group", "Label", "Separator"):
