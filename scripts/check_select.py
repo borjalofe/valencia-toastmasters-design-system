@@ -150,7 +150,7 @@ def check_component(path: Path) -> None:
             for token in joined
             if token.startswith("data-[state=open]:")
             and token.split(":")[-1].lstrip("-").startswith(
-                ("w-", "min-w-", "max-w-", "h-", "min-h-", "max-h-")
+                ("w-", "min-w-", "max-w-", "h-", "min-h-", "max-h-", "size-")
             )
         ]
         if resizing:

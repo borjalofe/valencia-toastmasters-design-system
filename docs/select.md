@@ -116,7 +116,7 @@ already works.
 Comments are stripped before the keyboard scan: the source's own prose may name
 a thing the code must not do.
 
-`scripts/check_select_test.sh` runs 36 mutation cases on a copy of the shipped
+`scripts/check_select_test.sh` runs 37 mutation cases on a copy of the shipped
 files, each breaking one rule and expecting the exact failure.
 
 | Case | Breaks |
@@ -131,6 +131,7 @@ files, each breaking one rule and expecting the exact failure.
 | `w-full` removed | The width comes from the column |
 | `data-[state=open]:w-40` added | Opening resizes the trigger |
 | `data-[state=open]:h-12` added | Opening resizes the trigger |
+| `data-[state=open]:size-10` added | Opening resizes the trigger, both axes at once |
 | `data-[state=open]:border-ring` removed | The open trigger paints `--ring` |
 | `bg-popover` replaced | The popup surface |
 | `border-border` → `border-input` in the popup | The field boundary borrowed by a panel |

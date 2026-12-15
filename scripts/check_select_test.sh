@@ -89,6 +89,10 @@ edit registry/ui/select.tsx 's/"focus-visible:outline-3/"data-[state=open]:h-12 
 expect 1 "the trigger resizes when the list opens"
 
 reset_copy
+edit registry/ui/select.tsx 's/"focus-visible:outline-3/"data-[state=open]:size-10 focus-visible:outline-3/'
+expect 1 "the trigger resizes when the list opens"
+
+reset_copy
 edit registry/ui/select.tsx 's/.*border-ring.*//'
 expect 1 "no data-[state=open]:border-ring"
 
