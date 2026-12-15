@@ -190,4 +190,52 @@ expects 'external resource(s)'
 expects 'https://example.com/embed'
 pass "an external iframe fails and is named"
 
+# --- 13. eyebrows that ascend pass ----------------------------------------
+
+tree "$tmp/eyebrows" button
+page "$tmp/eyebrows/design/system.html" \
+  '<span class="eyebrow">01 · Marca</span>' \
+  '<section class="component-section" id="button"><span class="eyebrow">02 · Campos</span>
+  <h2>button</h2>
+  <p class="component-section-desc">Componente de marca.</p>
+  <div data-theme="light"><button>Enviar</button></div>
+  <div data-theme="dark"><button>Enviar</button></div>
+  <ul class="component-tokens"><li><code>--primary</code></li></ul>
+</section>' \
+  '<span class="eyebrow">03 · Editorial</span>' \
+  '<span class="eyebrow">sin número</span>'
+check "$tmp/eyebrows"
+[ "$code" -eq 0 ] || { sed 's/^/      /' "$tmp/out" >&2; fail "ascending eyebrows were rejected"; }
+expects '3 numbered eyebrow(s) ascend 01..03 with no repeat or gap'
+pass "numbered eyebrows in ascending order pass"
+
+# --- 14. eyebrows out of order: the state before this issue ----------------
+
+tree "$tmp/eyebrows-swapped"
+page "$tmp/eyebrows-swapped/design/system.html" \
+  '<span class="eyebrow">01 · Marca</span>' \
+  '<span class="eyebrow">03 · Campos</span>' \
+  '<span class="eyebrow">02 · Campos</span>'
+check "$tmp/eyebrows-swapped"
+[ "$code" -eq 1 ] || fail "swapped eyebrows left exit $code, expected 1"
+expects 'eyebrow numbers do not ascend from 01 without repeats or gaps'
+expects '03 at line 7, 02 at line 8'
+pass "a swapped eyebrow number fails and names the lines"
+
+# --- 15. a repeated eyebrow and a gap --------------------------------------
+
+for pair in '01 01:repeated' '01 03:gap'; do
+  numbers=$(printf '%s' "${pair%%:*}")
+  what=${pair##*:}
+  tree "$tmp/eyebrows-$what"
+  set -- $numbers
+  page "$tmp/eyebrows-$what/design/system.html" \
+    "<span class=\"eyebrow\">$1 · Marca</span>" \
+    "<span class=\"eyebrow\">$2 · Campos</span>"
+  check "$tmp/eyebrows-$what"
+  [ "$code" -eq 1 ] || fail "a $what in the eyebrows left exit $code, expected 1"
+  expects 'eyebrow numbers do not ascend from 01 without repeats or gaps'
+done
+pass "a repeated number and a skipped number both fail"
+
 printf '\nRESULT: all artboard check behaviours hold\n'
