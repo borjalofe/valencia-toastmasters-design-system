@@ -48,7 +48,7 @@ expect() {
 }
 
 reset_copy
-expect 0 "RESULT: all 86 checks passed"
+expect 0 "RESULT: all 87 checks passed"
 
 # 1. The trigger is a field: floor, boundary, ring, invalid border, disabled pair.
 reset_copy
@@ -83,6 +83,18 @@ expect 1 "no w-full"
 reset_copy
 edit registry/ui/select.tsx 's/"focus-visible:outline-3/"data-[state=open]:w-40 focus-visible:outline-3/'
 expect 1 "the trigger resizes when the list opens"
+
+reset_copy
+edit registry/ui/select.tsx 's/"focus-visible:outline-3/"data-[state=open]:h-12 focus-visible:outline-3/'
+expect 1 "the trigger resizes when the list opens"
+
+reset_copy
+edit registry/ui/select.tsx 's/"focus-visible:outline-3/"data-[state=open]:size-10 focus-visible:outline-3/'
+expect 1 "the trigger resizes when the list opens"
+
+reset_copy
+edit registry/ui/select.tsx 's/.*border-ring.*//'
+expect 1 "no data-[state=open]:border-ring"
 
 # 3. The popup is --popover with the decorative edge, never the field boundary.
 reset_copy

@@ -22,8 +22,9 @@ one is the bug.
 Rules:
   1. The trigger satisfies `field_contract`: `--input` boundary, `--ring` focus,
      `--destructive` invalid border, `--muted` disabled pair, a 44 px floor.
-  2. The trigger is `w-full` and declares no width for its open state, so opening
-     the list never resizes the control.
+  2. The trigger is `w-full`, moves its boundary to `--ring` in the open state
+     and declares no size there, so opening the list neither resizes the control
+     nor leaves the boundary the documentation promises unpainted.
   3. The popup is `--popover` with the decorative `--border`; the separator is
      `--border` in its own body; the group label is `--muted-foreground` in its
      own body. Its maximum height is the space Radix publishes for the content,
@@ -148,12 +149,19 @@ def check_component(path: Path) -> None:
             token
             for token in joined
             if token.startswith("data-[state=open]:")
-            and token.split(":")[-1].lstrip("-").startswith(("w-", "min-w-", "max-w-"))
+            and token.split(":")[-1].lstrip("-").startswith(
+                ("w-", "min-w-", "max-w-", "h-", "min-h-", "max-h-", "size-")
+            )
         ]
         if resizing:
             bad(f"trigger: {', '.join(resizing)} — the trigger resizes when the list opens")
         else:
-            ok("trigger: no width in the open state — opening does not resize the control")
+            ok("trigger: no size in the open state — opening does not resize the control")
+
+        if "data-[state=open]:border-ring" in joined:
+            ok("trigger: data-[state=open]:border-ring — the open state moves the boundary to --ring")
+        else:
+            bad("trigger: no data-[state=open]:border-ring — the open trigger keeps its field boundary, not the ring the documentation names")
 
     content = block(source, "contentClasses")
     if content is None:
