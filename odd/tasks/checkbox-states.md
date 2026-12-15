@@ -36,3 +36,7 @@ S9. Validación: "`python3 scripts/check_artboard.py` → exit 0. `npm run check
 ## Log
 
 L1. Usuario: «mergeada, continúa con #10».
+
+L2. Evidencia: `python3 scripts/check_artboard.py` → `RESULT: all 33 checks passed`; `python3 scripts/check_checkbox.py` → `RESULT: all 72 checks passed`; `sh scripts/check_checkbox_test.sh` → `25 case(s), 0 failure(s)`; `npm run check` → exit 0. PR #102 con CI en verde.
+
+L3. Revisión nativa (linaje `review-5d0f67c060dd0db3`, lentes readability, reliability, risk): el revisor `nan/glm5.3-flash` agotó el presupuesto de salida razonando (`stopReason: length`, 47488 tokens de razonamiento) sin emitir veredicto. Misma falla que #92. El humano eligió el 2026-12-15 dejar el PR sin revisión nativa: el linaje queda sin quemar y no se reenvía.
