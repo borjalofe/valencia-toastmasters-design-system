@@ -122,6 +122,22 @@ jobs:
         # artboard rules.
         run: sh scripts/check_select_test.sh
 
+      - name: Check the checkbox contract
+        # The root clears the 44 px touch floor while the mark stays 18 px, the
+        # state belongs to Radix so indeterminate reaches the DOM as
+        # aria-checked="mixed", and the artboard ships the five samples in both
+        # themes with a resolved label and an 8 px row gap.
+        run: python3 scripts/check_checkbox.py
+
+      - name: Test the checkbox contract check
+        # Proves the check fails on a short target, a fixed height, a mark that
+        # became the target, a --border boundary, a lost ring token, an outline
+        # switched off, a missing radius, a missing fill, a missing disabled
+        # pair, an opacity dimmed control, a hand-written aria-checked, a mixed
+        # state sharing the check mark, an undeclared dependency and six broken
+        # artboard rules.
+        run: sh scripts/check_checkbox_test.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:

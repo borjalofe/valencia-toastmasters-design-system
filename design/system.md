@@ -271,6 +271,15 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 | Popup | `--popover-foreground` on `--popover` | `15.52:1` | `9.78:1` |
 | Active item | `--accent-foreground` on `--accent` | `9.25:1` | `8.37:1` |
 | Disabled item | `--muted-foreground` on `--popover` | `5.54:1` | `4.98:1` |
+- Checkboxes: the mark is smaller than the target and keeps three states. The Radix checkbox root is the 44 px target; the 18 px box sits inside it, so a thumb that misses the mark still hits the control, and enlarging the square never enlarges the target. The state belongs to Radix: `checked="indeterminate"` reaches the DOM as `aria-checked="mixed"`, which is announced as mixed and cannot be confused with checked, and the component writes no `aria-checked` of its own, because a second source of truth for one state eventually disagrees with the first. The mixed glyph is a dash, not a dimmed check mark: a mark that looks like the checked one reads as checked to anyone who never hears the announcement. The box is `--radius-sm` on the `--input` boundary, filled with `--primary` and a `--primary-foreground` glyph in both checked states, with the same single `--ring` focus ring as every field and the `--muted` / `--muted-foreground` pair when disabled — by specificity, never by opacity. The label is named by `htmlFor` and the control by `id`, with at least 8 px between box and text.
+
+| Surface | Pair | Measured light | Measured dark |
+| --- | --- | --- | --- |
+| Box boundary | `--input` on `--background` | `3.53:1` | `4.60:1` |
+| Focus | `--ring` ring, offset 2px | `6.14:1` | `11.17:1` |
+| Checked fill | `--primary-foreground` on `--primary` | `10.08:1` | `11.52:1` |
+| Indeterminate fill | `--primary-foreground` on `--primary` | `10.08:1` | `11.52:1` |
+| Disabled box | `--muted-foreground` on `--muted` | `5.08:1` | `5.20:1` |
 - Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
 - Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.
 - Uppercase is a label style with `--tracking-caps`, never body text. The reference site uppercases page titles, table heads, hero headlines and eyebrows.
