@@ -31,13 +31,16 @@ step "textarea contract" python3 scripts/check_textarea.py
 step "label contract" python3 scripts/check_label.py
 step "select contract" python3 scripts/check_select.py
 step "checkbox contract" python3 scripts/check_checkbox.py
+step "radio group contract" python3 scripts/check_radio_group.py
 
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
   step "label type" sh scripts/label_type_test.sh
+  step "radio group type" sh scripts/radio_group_type_test.sh
 else
   printf '\n== types == skipped: no local tsc, run npm ci first\n'
   printf '\n== label type == skipped: no local tsc, run npm ci first\n'
+  printf '\n== radio group type == skipped: no local tsc, run npm ci first\n'
 fi
 
 if [ -x node_modules/.bin/shadcn ]; then
