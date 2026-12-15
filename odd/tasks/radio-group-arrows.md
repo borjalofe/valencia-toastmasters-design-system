@@ -44,3 +44,5 @@ L3. Corte de commits: `git diff --shortstat 0fe13d5..97598f0` da 13 archivos y 1
 L4. Verificación independiente (2026-12-15): S1-S6, S8 y S9 PASS; S7 UNPROVEN porque las capturas de los cuatro estados y la secuencia de teclas exigen navegador. La sonda del verificador sobre el atributo `aria-labelledby` ausente se agregó como caso 36 del fixture.
 
 L5. Revisión nativa: `gentle_review_run` con lentes readability y reliability volvió a quedar bloqueada por el revisor `nan/glm5.3-flash` (48289 tokens de razonamiento sobre 65536, `stopReason: length`, linaje `review-f59fd190a3f29706`, 0 revisores preparados, sin mutación). El candidato queda sin revisión nativa por decisión humana, igual que #10.
+
+L6. Decisión humana del 2026-12-15 sobre el PR #103: dejar el PR sin revisión nativa. No se invocó `gentle_review` otra vez y nada se reenvió; el linaje `review-f59fd190a3f29706` queda sin quemar.
