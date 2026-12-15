@@ -92,7 +92,9 @@ already works.
 
 ## Checks
 
-`scripts/check_select.py` reports 87 checks:
+`scripts/check_select.py` checks the rules below. Its summary says how many
+checks it ran and the fixture does not pin that number, so adding a check does
+not break the baseline:
 
 - the trigger measured with the shared field contract in
   `scripts/field_contract.py`, with the placeholder requirement rewritten to the
@@ -116,12 +118,12 @@ already works.
 Comments are stripped before the keyboard scan: the source's own prose may name
 a thing the code must not do.
 
-`scripts/check_select_test.sh` runs 37 mutation cases on a copy of the shipped
-files, each breaking one rule and expecting the exact failure.
+`scripts/check_select_test.sh` breaks one rule at a time on a copy of the shipped
+files, each expecting the exact failure.
 
 | Case | Breaks |
 | --- | --- |
-| Baseline | Nothing: `RESULT: all 87 checks passed` |
+| Baseline | Nothing: the run passes and the summary reads `RESULT: all <n> checks passed` with no `FAIL` |
 | `min-h-9` on the trigger | The 44 px floor |
 | `border-border` on the trigger | The `--input` boundary |
 | `focus-visible:outline-ring` removed | The focus ring token |
