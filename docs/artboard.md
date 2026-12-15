@@ -79,7 +79,7 @@ Mientras ninguna de las tres exista, no hay slugs publicados y el conjunto está
 
 ## Qué comprueba `scripts/check_artboard.py`
 
-Tres comprobaciones, todas de solo lectura, con el estilo del verificador de tokens: una línea por
+Cuatro comprobaciones, todas de solo lectura, con el estilo del verificador de tokens: una línea por
 comprobación y un `RESULT:` final.
 
 1. **Cobertura**: cada slug publicado tiene su sección, ninguna sección se repite y ninguna
@@ -90,6 +90,9 @@ comprobación y un `RESULT:` final.
 3. **Archivo autocontenido**: ningún atributo de ningún elemento apunta a `http://`, `https://`
    ni `//`, ningún `url()` ni `@import` remoto en los estilos y todas las etiquetas cierran en
    orden. Los atributos `xmlns` quedan afuera: un namespace es un identificador, no un recurso.
+4. **Orden de eyebrows**: los eyebrows numerados (`NN · …`) ascienden desde 01 en orden de
+   documento, sin repetidos ni saltos. Un eyebrow sin número no participa; sin ninguno numerado
+   la comprobación es verde.
 
 Sobre los recursos externos: que la página se abra completa sin servidor depende de que no los
 tenga. Un `<script src="https://...">`, un `<iframe>` remoto, un `@import` de una tipografía o

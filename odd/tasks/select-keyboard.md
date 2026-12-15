@@ -32,7 +32,7 @@ S9. Validación: "`python3 scripts/check_artboard.py` → exit 0. `npm run check
 | T4 | S1, S4, S5 | inline: `scripts/check_select.py` (83 comprobaciones) y su fixture (28 casos) | `18ca3a7` |
 | T5 | S8 | inline: fila en `design/system.md`, `docs/select.md` | `5adb471` |
 | T6 | S6, S9 | inline: `check.sh`, workflow y prueba de cadena | `5adb471` |
-| T7 | S1-S9 | verificación independiente y PR que cierra el issue | `TBD` |
+| T7 | S1-S9 | verificación independiente y PR que cierra el issue | `d9713f9` (PR #91) |
 
 ## Log
 

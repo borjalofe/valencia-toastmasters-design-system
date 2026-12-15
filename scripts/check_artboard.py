@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify that the artboard stays living documentation.
 
-Three independent checks, all read-only:
+Four independent checks, all read-only:
 
 1. Section coverage: every slug the registry publishes has exactly one
    `<section class="component-section" id="<slug>">` in design/system.html, and
@@ -12,13 +12,15 @@ Three independent checks, all read-only:
 3. Self-contained file: no element attribute pointing at http://, https:// or
    //, no remote `url()` or `@import` in the styles, and every tag closed in
    order.
+4. Eyebrow order: the eyebrows numbered `NN · ...` ascend from 01 in document
+   order, with no repeat and no gap. An eyebrow without a number is skipped.
 
 Published slugs come from the registry sources on disk: `registry/ui/<slug>.tsx`,
 `registry/blocks/<slug>/`, and the `items` of `registry.json` once V01-24
 creates it. At V01-04 no component is published yet, so the coverage check is
 green over an empty set and starts biting with the first component issue.
 
-Exit code 0 only when all three pass. Run: python3 scripts/check_artboard.py
+Exit code 0 only when all four pass. Run: python3 scripts/check_artboard.py
 """
 
 from __future__ import annotations
@@ -47,6 +49,8 @@ CSS_URL = re.compile(
 # a resource the page loads.
 NAMESPACE_ATTRIBUTES = {"xmlns"}
 TOKEN_NAME = re.compile(r"^--[a-z0-9][a-z0-9-]*$")
+# A numbered eyebrow reads "07 · Campos".
+EYEBROW_NUMBER = re.compile(r"^\s*(\d+)\s*·")
 
 checks = 0
 failures: list[str] = []
@@ -74,8 +78,11 @@ class ArtboardParser(HTMLParser):
         self.unbalanced: list[str] = []
         self.sections: list[dict] = []
         self.external: list[str] = []
+        self.eyebrows: list[dict] = []
         self._section: dict | None = None
         self._capture: str | None = None
+        self._capture_tag: str | None = None
+        self._capture_line = 0
         self._buffer: list[str] = []
 
     # -- tags ------------------------------------------------------------
@@ -89,6 +96,13 @@ class ArtboardParser(HTMLParser):
         self.stack.append((tag, self.getpos()[0]))
 
         classes = attributes.get("class", "").split()
+        if "eyebrow" in classes:
+            self._capture = "eyebrow"
+            self._capture_tag = tag
+            self._capture_line = self.getpos()[0]
+            self._buffer = []
+            return
+
         if tag == "section" and "component-section" in classes:
             if self._section is not None:
                 self.unbalanced.append(
@@ -133,6 +147,12 @@ class ArtboardParser(HTMLParser):
             return
 
         line = self.getpos()[0]
+        if self._capture == "eyebrow" and tag == self._capture_tag:
+            self.eyebrows.append(
+                {"line": self._capture_line, "text": "".join(self._buffer).strip()}
+            )
+            self._capture = None
+            self._capture_tag = None
         if self._capture == "description" and tag == "p":
             if self._section is not None:
                 self._section["description"] = " ".join("".join(self._buffer).split())
@@ -301,6 +321,20 @@ def main() -> int:
         bad(f"{len(parser.stack)} tag(s) left open: {lines}")
     else:
         ok("every tag closes in order")
+
+    print("\n4. Eyebrow numbering")
+    numbered = []
+    for eyebrow in parser.eyebrows:
+        match = EYEBROW_NUMBER.match(eyebrow["text"])
+        if match is not None:
+            numbered.append((int(match.group(1)), eyebrow["line"]))
+    if not numbered:
+        ok("no numbered eyebrow to order yet")
+    elif [number for number, _ in numbered] == list(range(1, len(numbered) + 1)):
+        ok(f"{len(numbered)} numbered eyebrow(s) ascend 01..{len(numbered):02d} with no repeat or gap")
+    else:
+        where = ", ".join(f"{number:02d} at line {line}" for number, line in numbered)
+        bad(f"eyebrow numbers do not ascend from 01 without repeats or gaps: {where}")
 
     print()
     if failures:
