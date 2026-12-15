@@ -29,7 +29,7 @@ S9. Validación: "`python3 scripts/check_artboard.py` → exit 0. `npm run check
 | T1 | S1 | inline | `3a5b933` (dependencia `@radix-ui/react-radio-group@^1.5.4`, rama `issue/11-radio-group`) |
 | T2 | S1, S4, S5 | inline | `3a5b933` (componente `registry/ui/radio-group.tsx`) |
 | T3 | S1, S3, S5 | inline | `3a5b933` (sección `#radio-group` con los cuatro estados en ambos temas) |
-| T4 | S1-S6 | inline | `c1f17be` (checker, fixture, type test y encadenado) |
+| T4 | S1-S6 | inline | `c1f17be` (checker, fixture, type test y encadenado) y el caso 36 en `L4` |
 | T5 | S8 | inline | `a92defa` (regla y `docs/radio-group.md`) |
 | T6 | S6, S9 | inline | PR de la rama (evidencia abajo) |
 
@@ -37,6 +37,10 @@ S9. Validación: "`python3 scripts/check_artboard.py` → exit 0. `npm run check
 
 L1. Usuario: «mergeada, continúa con #11».
 
-L2. Evidencia del 2026-12-15: `python3 scripts/check_artboard.py` 43/43 (13 eyebrows, 7 secciones de componente); `python3 scripts/check_radio_group.py` 94/94; `sh scripts/check_radio_group_test.sh` 35 casos, 0 fallos; `sh scripts/radio_group_type_test.sh` 3 casos, 0 fallos; `npm run check` exit 0.
+L2. Evidencia del 2026-12-15: `python3 scripts/check_artboard.py` 43/43 (13 eyebrows, 7 secciones de componente); `python3 scripts/check_radio_group.py` 94/94; `sh scripts/check_radio_group_test.sh` 36 casos, 0 fallos; `sh scripts/radio_group_type_test.sh` 3 casos, 0 fallos; `npm run check` exit 0.
 
-L3. Corte de commits: 1087 líneas autoradas en tres commits sobre `origin/main`, por encima del slice de ~400. El corte sigue la unidad de revisión: componente y artboard, contrato y encadenado, documentación.
+L3. Corte de commits: `git diff --shortstat 0fe13d5..97598f0` da 13 archivos y 1154 inserciones en tres commits sobre `origin/main`, por encima del slice de ~400. El corte sigue la unidad de revisión: componente y artboard, contrato y encadenado, documentación.
+
+L4. Verificación independiente (2026-12-15): S1-S6, S8 y S9 PASS; S7 UNPROVEN porque las capturas de los cuatro estados y la secuencia de teclas exigen navegador. La sonda del verificador sobre el atributo `aria-labelledby` ausente se agregó como caso 36 del fixture.
+
+L5. Revisión nativa: `gentle_review_run` con lentes readability y reliability volvió a quedar bloqueada por el revisor `nan/glm5.3-flash` (48289 tokens de razonamiento sobre 65536, `stopReason: length`, linaje `review-f59fd190a3f29706`, 0 revisores preparados, sin mutación). El candidato queda sin revisión nativa por decisión humana, igual que #10.

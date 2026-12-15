@@ -34,4 +34,4 @@ Cada ítem mide al menos 44 px y el círculo visible 18 px. El círculo toma `--
 
 ## Verificación
 
-`python3 scripts/check_radio_group.py` (94 comprobaciones), `sh scripts/check_radio_group_test.sh` (35 casos), `sh scripts/radio_group_type_test.sh` (3 casos). Los tres corren dentro de `npm run check` y en CI.
+`python3 scripts/check_radio_group.py` (94 comprobaciones), `sh scripts/check_radio_group_test.sh` (36 casos), `sh scripts/radio_group_type_test.sh` (3 casos). Los tres corren dentro de `npm run check` y en CI.

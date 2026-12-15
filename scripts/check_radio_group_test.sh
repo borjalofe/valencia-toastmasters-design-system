@@ -159,6 +159,10 @@ edit design/system.html 's/aria-labelledby="rg-rest-l-name"/aria-labelledby="rg-
 expect 1 'artboard light group 1: aria-labelledby="rg-nowhere" names no label inside the group'
 
 reset_copy
+edit design/system.html 's/ aria-labelledby="rg-rest-l-name"//'
+expect 1 'artboard light group 1: no aria-labelledby, so the group has no name'
+
+reset_copy
 edit design/system.html 's/for="rg-chosen-l-1"/for="rg-nowhere"/'
 expect 1 'artboard light group 2: labels for ['"'"'rg-nowhere'"'"'] point nowhere'
 
