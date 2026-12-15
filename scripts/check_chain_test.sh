@@ -25,6 +25,7 @@ printf '%s\n' "$out" | grep -q '^== textarea contract =='
 printf '%s\n' "$out" | grep -q '^== label contract =='
 printf '%s\n' "$out" | grep -q '^== select contract =='
 printf '%s\n' "$out" | grep -q '^== checkbox contract =='
+printf '%s\n' "$out" | grep -q '^== radio group contract =='
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
@@ -63,6 +64,9 @@ grep -q 'python3 scripts/check_select.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_select_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_checkbox.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_checkbox_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'python3 scripts/check_radio_group.py' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/check_radio_group_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/radio_group_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml

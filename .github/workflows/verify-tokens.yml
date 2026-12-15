@@ -138,6 +138,19 @@ jobs:
         # artboard rules.
         run: sh scripts/check_checkbox_test.sh
 
+      - name: Check the radio group contract
+        # Radix owns the roving selection, the type requires a name, the item is
+        # a 44 px target around an 18 px circle, and the artboard ships four
+        # samples per theme with one Tab stop per group.
+        run: python3 scripts/check_radio_group.py
+
+      - name: Test the radio group contract check
+        # Proves the check fails on a short or fixed target, a circle that
+        # became the target, a lost boundary, fill, ring or disabled pair, a
+        # hand-written key handler, a name that stopped being required, an
+        # undeclared dependency, a group with no name and a broken Tab stop.
+        run: sh scripts/check_radio_group_test.sh
+
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -158,3 +171,8 @@ jobs:
         # Compiles a usage of the shipped component twice on a copy: with the
         # association it passes, without it tsc reports TS2741.
         run: sh scripts/label_type_test.sh
+
+      - name: Test that a nameless radio group is a compile error
+        # Compiles the shipped component three times on a copy: with either name
+        # prop it passes, with neither tsc reports the missing name.
+        run: sh scripts/radio_group_type_test.sh
