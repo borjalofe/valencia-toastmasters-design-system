@@ -241,6 +241,16 @@
   .radio-dot{display:none; inline-size:.5rem; block-size:.5rem; border-radius:50%; background:var(--primary)}
   .radio-control[aria-checked="true"] .radio-dot{display:block}
   .radio-control:disabled .radio-dot{background:var(--muted-foreground)}
+  .switch-row{display:flex; align-items:center; gap:.5rem}
+  .switch-control{display:inline-flex; align-items:center; justify-content:center; min-inline-size:2.75rem; min-block-size:2.75rem; padding:0; border:0; background:none; cursor:pointer}
+  .switch-control:focus-visible, .switch-control.is-focused{outline:3px solid var(--ring); outline-offset:2px}
+  .switch-control:disabled{cursor:not-allowed}
+  .switch-track{display:flex; align-items:center; inline-size:2.5rem; block-size:1.5rem; padding:.25rem; border-radius:9999px; background:var(--brand-surface-500)}
+  .switch-control[aria-checked="true"] .switch-track{background:var(--primary)}
+  .switch-control:disabled .switch-track{background:var(--muted)}
+  .switch-thumb{inline-size:1rem; block-size:1rem; border-radius:50%; background:var(--brand-ink-900)}
+  .switch-control[aria-checked="true"] .switch-thumb{transform:translateX(1rem); background:var(--primary-foreground)}
+  .switch-control:disabled .switch-thumb{background:var(--muted-foreground)}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -987,8 +997,88 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+<section class="component-section" id="switch">
+    <span class="eyebrow">11 · Campos</span>
+    <h2>Switch</h2>
+    <p class="component-section-desc">Un interruptor que se aplica al instante. Radix <code>Switch</code> es la raíz con <code>role="switch"</code> y <code>aria-checked</code>, así que el estado se anuncia como <code>on</code>/<code>off</code>; el componente no escribe <code>aria-checked</code> propio. La raíz es el área táctil de 44 px y adentro está la pista de 40 × 24 px: <code>--primary</code> encendida, <code>--brand-surface-500</code> apagada, y el pulgar cambia de posición y de relleno para que el estado no dependa sólo del color. Se nombra con <code>aria-labelledby</code> sobre su etiqueta; un switch sin nombre no se publica.</p>
+
+      <div class="matrix" data-theme="light">
+        <div class="variant">
+          <span class="variant-name">Encendido</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="true" id="sw-on-l" aria-labelledby="sw-on-l-name" class="switch-control"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-on-l-name" for="sw-on-l">Recordatorios por correo</label>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Apagado</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="false" id="sw-off-l" aria-labelledby="sw-off-l-name" class="switch-control"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-off-l-name" for="sw-off-l">Recordatorios por correo</label>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con foco de teclado</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="true" id="sw-focus-l" aria-labelledby="sw-focus-l-name" class="switch-control is-focused"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-focus-l-name" for="sw-focus-l">Recordatorios por correo</label>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Deshabilitado</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="true" id="sw-disabled-l" aria-labelledby="sw-disabled-l-name" class="switch-control" disabled><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-disabled-l-name" for="sw-disabled-l">Recordatorios por correo</label>
+          </div>
+        </div>
+      </div>
+      <div class="matrix" data-theme="dark">
+        <div class="variant">
+          <span class="variant-name">Encendido</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="true" id="sw-on-d" aria-labelledby="sw-on-d-name" class="switch-control"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-on-d-name" for="sw-on-d">Recordatorios por correo</label>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Apagado</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="false" id="sw-off-d" aria-labelledby="sw-off-d-name" class="switch-control"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-off-d-name" for="sw-off-d">Recordatorios por correo</label>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con foco de teclado</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="true" id="sw-focus-d" aria-labelledby="sw-focus-d-name" class="switch-control is-focused"><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-focus-d-name" for="sw-focus-d">Recordatorios por correo</label>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Deshabilitado</span>
+          <div class="switch-row">
+            <button type="button" role="switch" aria-checked="true" id="sw-disabled-d" aria-labelledby="sw-disabled-d-name" class="switch-control" disabled><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+            <label class="label" id="sw-disabled-d-name" for="sw-disabled-d">Recordatorios por correo</label>
+          </div>
+        </div>
+      </div>
+
+    <p class="hint">El pulgar apagado usa <code>--brand-ink-900</code> y el encendido <code>--primary-foreground</code>: ningún token semántico es oscuro en los dos temas, y el pulgar tiene que contrastar 3:1 contra la pista en claro y en oscuro.</p>
+    <p class="hint">Un switch deshabilitado se apaga con el par <code>--muted</code> / <code>--muted-foreground</code>, no con opacidad: la transparencia además borraría el anillo de foco.</p>
+
+    <ul class="component-tokens">
+      <li><code>--primary</code></li>
+      <li><code>--primary-foreground</code></li>
+      <li><code>--brand-surface-500</code></li>
+      <li><code>--brand-ink-900</code></li>
+      <li><code>--ring</code></li>
+      <li><code>--muted</code></li>
+      <li><code>--muted-foreground</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">11 · Componentes</span>
+    <span class="eyebrow">12 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -1083,7 +1173,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">12 · Editorial</span>
+    <span class="eyebrow">13 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1092,7 +1182,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">13 · Tema oscuro</span>
+    <span class="eyebrow">14 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>
