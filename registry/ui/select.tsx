@@ -22,6 +22,7 @@ const triggerClasses = [
   "flex min-h-11 w-full min-w-0 items-center justify-between gap-2 rounded-md border px-3 py-2 text-left",
   "border-input bg-background text-base text-foreground",
   "data-[placeholder]:text-muted-foreground",
+  "data-[state=open]:border-ring",
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring",
   "aria-invalid:border-destructive",
   "disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground",

@@ -92,12 +92,13 @@ already works.
 
 ## Checks
 
-`scripts/check_select.py` reports 86 checks:
+`scripts/check_select.py` reports 87 checks:
 
 - the trigger measured with the shared field contract in
   `scripts/field_contract.py`, with the placeholder requirement rewritten to the
   primitive's `data-placeholder`;
-- `w-full` present and no width declared for the open state;
+- `w-full` present, `data-[state=open]:border-ring` so the open trigger paints the
+  boundary the artboard names, and no width or height declared for the open state;
 - the popup on `--popover`, its edge on `--border`, no `border-input`, its maximum
   height on `--radix-select-content-available-height`, no fixed `max-h-<n>`, and
   `overflow-y-auto`;
@@ -115,12 +116,12 @@ already works.
 Comments are stripped before the keyboard scan: the source's own prose may name
 a thing the code must not do.
 
-`scripts/check_select_test.sh` runs 34 mutation cases on a copy of the shipped
+`scripts/check_select_test.sh` runs 36 mutation cases on a copy of the shipped
 files, each breaking one rule and expecting the exact failure.
 
 | Case | Breaks |
 | --- | --- |
-| Baseline | Nothing: `RESULT: all 86 checks passed` |
+| Baseline | Nothing: `RESULT: all 87 checks passed` |
 | `min-h-9` on the trigger | The 44 px floor |
 | `border-border` on the trigger | The `--input` boundary |
 | `focus-visible:outline-ring` removed | The focus ring token |
@@ -129,6 +130,8 @@ files, each breaking one rule and expecting the exact failure.
 | `disabled:bg-muted` removed | The disabled surface |
 | `w-full` removed | The width comes from the column |
 | `data-[state=open]:w-40` added | Opening resizes the trigger |
+| `data-[state=open]:h-12` added | Opening resizes the trigger |
+| `data-[state=open]:border-ring` removed | The open trigger paints `--ring` |
 | `bg-popover` replaced | The popup surface |
 | `border-border` → `border-input` in the popup | The field boundary borrowed by a panel |
 | The available-height utility replaced by `max-h-72` | The popup height follows the space the viewport leaves |
