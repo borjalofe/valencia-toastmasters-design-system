@@ -230,6 +230,17 @@
   .checkbox-icon{display:none; inline-size:.75rem; block-size:.75rem}
   .checkbox-control[aria-checked="true"] .checkbox-icon-check{display:block}
   .checkbox-control[aria-checked="mixed"] .checkbox-icon-dash{display:block}
+  .radio-group{display:flex; flex-direction:column; gap:.5rem}
+  .radio-row{display:flex; align-items:center; gap:.5rem}
+  .radio-control{display:inline-flex; align-items:center; justify-content:center; min-inline-size:2.75rem; min-block-size:2.75rem; padding:0; border:0; background:none; cursor:pointer}
+  .radio-control:focus-visible, .radio-control.is-focused{outline:3px solid var(--ring); outline-offset:2px}
+  .radio-control:disabled{cursor:not-allowed}
+  .radio-mark{display:flex; align-items:center; justify-content:center; inline-size:1.125rem; block-size:1.125rem; border:1px solid var(--input); border-radius:50%; background:var(--background)}
+  .radio-control[aria-checked="true"] .radio-mark{border-color:var(--primary)}
+  .radio-control:disabled .radio-mark{border-color:var(--input); background:var(--muted)}
+  .radio-dot{display:none; inline-size:.5rem; block-size:.5rem; border-radius:50%; background:var(--primary)}
+  .radio-control[aria-checked="true"] .radio-dot{display:block}
+  .radio-control:disabled .radio-dot{background:var(--muted-foreground)}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -806,8 +817,178 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+<section class="component-section" id="radio-group">
+    <span class="eyebrow">10 · Campos</span>
+    <h2>Radio group</h2>
+    <p class="component-section-desc">Una opción y sólo una. Radix <code>RadioGroup</code> es la raíz con <code>role="radiogroup"</code> y el recorrido por flechas; cada ítem es un botón con <code>role="radio"</code> que lleva el área táctil de 44 px y adentro el círculo de 18 px con <code>--input</code> de borde y el punto en <code>--primary</code>. El grupo se nombra con <code>aria-labelledby</code> sobre su etiqueta y cada ítem con <code>for</code>/<code>id</code>; un grupo sin nombre no se publica. Sólo una parada de teclado por grupo: la opción marcada (o la primera si no hay ninguna) tiene <code>tabindex="0"</code> y las demás <code>-1</code>.</p>
+
+      <div class="matrix" data-theme="light">
+        <div class="variant">
+          <span class="variant-name">En reposo</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-rest-l-name">
+            <span class="label" id="rg-rest-l-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-rest-l-0" tabindex="0" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-rest-l-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-rest-l-1" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-rest-l-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-rest-l-2" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-rest-l-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con una opción elegida</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-chosen-l-name">
+            <span class="label" id="rg-chosen-l-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-chosen-l-0" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-chosen-l-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="true" id="rg-chosen-l-1" tabindex="0" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-chosen-l-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-chosen-l-2" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-chosen-l-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con foco de teclado</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-focused-l-name">
+            <span class="label" id="rg-focused-l-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-focused-l-0" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-focused-l-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="true" id="rg-focused-l-1" tabindex="0" class="radio-control is-focused"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-focused-l-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-focused-l-2" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-focused-l-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con un ítem deshabilitado</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-disabled-l-name">
+            <span class="label" id="rg-disabled-l-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="true" id="rg-disabled-l-0" tabindex="0" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-disabled-l-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-disabled-l-1" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-disabled-l-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-disabled-l-2" tabindex="-1" class="radio-control" disabled><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-disabled-l-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="matrix dark" data-theme="dark">
+        <div class="variant">
+          <span class="variant-name">En reposo</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-rest-d-name">
+            <span class="label" id="rg-rest-d-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-rest-d-0" tabindex="0" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-rest-d-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-rest-d-1" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-rest-d-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-rest-d-2" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-rest-d-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con una opción elegida</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-chosen-d-name">
+            <span class="label" id="rg-chosen-d-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-chosen-d-0" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-chosen-d-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="true" id="rg-chosen-d-1" tabindex="0" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-chosen-d-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-chosen-d-2" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-chosen-d-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con foco de teclado</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-focused-d-name">
+            <span class="label" id="rg-focused-d-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-focused-d-0" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-focused-d-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="true" id="rg-focused-d-1" tabindex="0" class="radio-control is-focused"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-focused-d-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-focused-d-2" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-focused-d-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+        <div class="variant">
+          <span class="variant-name">Con un ítem deshabilitado</span>
+          <div class="radio-group" role="radiogroup" aria-labelledby="rg-disabled-d-name">
+            <span class="label" id="rg-disabled-d-name">Turno de la reunión</span>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="true" id="rg-disabled-d-0" tabindex="0" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-disabled-d-0">Apertura</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-disabled-d-1" tabindex="-1" class="radio-control"><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-disabled-d-1">Desarrollo</label>
+          </div>
+          <div class="radio-row">
+            <button type="button" role="radio" aria-checked="false" id="rg-disabled-d-2" tabindex="-1" class="radio-control" disabled><span class="radio-mark" aria-hidden="true"><span class="radio-dot"></span></span></button>
+            <label class="label" for="rg-disabled-d-2">Cierre</label>
+          </div>
+          </div>
+        </div>
+      </div>
+
+    <p class="hint">Las flechas mueven la selección y el foco juntos porque la raíz de Radix los mantiene en la misma opción: no hay <code>onKeyDown</code> propio que pueda desincronizarlos. <code>Tab</code> entra al grupo y sale de una sola vez.</p>
+    <p class="hint">Un ítem deshabilitado se apaga con el par <code>--muted</code> / <code>--muted-foreground</code>, no con opacidad: la transparencia además borraría el anillo de foco.</p>
+
+    <ul class="component-tokens">
+      <li><code>--primary</code></li>
+      <li><code>--input</code></li>
+      <li><code>--background</code></li>
+      <li><code>--ring</code></li>
+      <li><code>--muted</code></li>
+      <li><code>--muted-foreground</code></li>
+      <li><code>--foreground</code></li>
+      <li><code>--text-sm</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">10 · Componentes</span>
+    <span class="eyebrow">11 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -902,7 +1083,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">11 · Editorial</span>
+    <span class="eyebrow">12 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -911,7 +1092,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">12 · Tema oscuro</span>
+    <span class="eyebrow">13 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>
