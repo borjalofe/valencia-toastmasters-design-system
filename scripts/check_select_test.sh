@@ -47,8 +47,29 @@ expect() {
   fi
 }
 
+# expect_ok: the shipped files pass every check. The count in the summary is
+# free, so adding a check does not break the baseline, but the summary must keep
+# its shape and no check may have failed.
+expect_ok() {
+  if out=$(cd "$work" && python3 scripts/check_select.py 2>&1); then
+    status=0
+  else
+    status=$?
+  fi
+  if [ "$status" = 0 ] &&
+     printf '%s\n' "$out" | grep -qE '^RESULT: all [0-9]+ checks passed$' &&
+     ! printf '%s\n' "$out" | grep -q 'FAIL'; then
+    pass=$((pass + 1))
+    printf 'PASS  %s\n' "the shipped files pass and the summary names the count"
+  else
+    fail=$((fail + 1))
+    printf 'FAIL  %s (status %s, wanted 0)\n' "the shipped files pass and the summary names the count" "$status"
+    printf '%s\n' "$out" | tail -8 | sed 's/^/      /'
+  fi
+}
+
 reset_copy
-expect 0 "RESULT: all 87 checks passed"
+expect_ok
 
 # 1. The trigger is a field: floor, boundary, ring, invalid border, disabled pair.
 reset_copy
