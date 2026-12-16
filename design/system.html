@@ -281,6 +281,18 @@
   .separator-horizontal{inline-size:100%; block-size:1px}
   .separator-vertical{inline-size:1px; block-size:auto; align-self:stretch}
   .separator-row{display:flex; align-items:stretch; gap:.75rem; block-size:2.5rem}
+  .breadcrumb-list{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:0; padding:0; list-style:none; font-size:var(--text-sm)}
+  .breadcrumb-item{display:inline-flex; align-items:center; gap:.375rem}
+  .breadcrumb-link{color:var(--link); text-underline-offset:0.2em}
+  .breadcrumb-link:visited{color:var(--link-visited)}
+  .breadcrumb-link:hover, .breadcrumb-link:focus-visible{color:var(--link-hover); text-decoration:underline}
+  .breadcrumb-link.is-visited{color:var(--link-visited)}
+  .breadcrumb-link.is-hover{color:var(--link-hover); text-decoration:underline}
+  .breadcrumb-page{color:var(--foreground); font-weight:600}
+  .breadcrumb-separator{display:inline-flex; align-items:center; color:var(--muted-foreground)}
+  .breadcrumb-separator svg{inline-size:.875rem; block-size:.875rem}
+  .breadcrumb-ellipsis{display:inline-flex; align-items:center; color:var(--muted-foreground)}
+  .breadcrumb-mobile{max-inline-size:18rem}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -1342,8 +1354,70 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
-  <section>
+  <section class="component-section" id="breadcrumb">
     <span class="eyebrow">16 · Componentes</span>
+    <h2>Breadcrumb</h2>
+    <p class="component-section-desc">La miga de una página interior sobre una lista ordenada. Los niveles anteriores son enlaces con los tres estados del sistema (<code>--link</code>, <code>--link-visited</code>, <code>--link-hover</code>); el último ítem no es un enlace y se anuncia con <code>aria-current="page"</code>. El separador es un icono de <code>lucide-react</code> dentro de un ítem decorativo: <code>aria-hidden="true"</code>, así no se anuncia. La ruta no se calcula: el componente recibe los ítems.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Completa</span>
+        <nav class="breadcrumb" aria-label="Migas de pan">
+        <ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Inicio</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><a class="breadcrumb-link is-visited" href="#">Clubes</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><a class="breadcrumb-link is-hover" href="#">Recursos</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Una página interior</span></li></ol>
+        </nav>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Dos niveles</span>
+        <nav class="breadcrumb" aria-label="Migas de pan">
+        <ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Inicio</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Valencia Toastmasters</span></li></ol>
+        </nav>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Colapsada (móvil)</span>
+        <div class="breadcrumb-mobile">
+        <nav class="breadcrumb" aria-label="Migas de pan">
+        <ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Inicio</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-ellipsis" aria-hidden="true"><span aria-hidden="true">…</span></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Una página interior</span></li></ol>
+        </nav>
+        </div>
+      </div>
+    </div>
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Completa</span>
+        <nav class="breadcrumb" aria-label="Migas de pan">
+        <ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Inicio</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><a class="breadcrumb-link is-visited" href="#">Clubes</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><a class="breadcrumb-link is-hover" href="#">Recursos</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Una página interior</span></li></ol>
+        </nav>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Dos niveles</span>
+        <nav class="breadcrumb" aria-label="Migas de pan">
+        <ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Inicio</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Valencia Toastmasters</span></li></ol>
+        </nav>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Colapsada (móvil)</span>
+        <div class="breadcrumb-mobile">
+        <nav class="breadcrumb" aria-label="Migas de pan">
+        <ol class="breadcrumb-list"><li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Inicio</a></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-ellipsis" aria-hidden="true"><span aria-hidden="true">…</span></li><li class="breadcrumb-separator" role="presentation" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></li><li class="breadcrumb-item"><span class="breadcrumb-page" aria-current="page">Una página interior</span></li></ol>
+        </nav>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">La colapsada reemplaza los niveles intermedios por un punto suspensivo visual. No hay menú de migas ocultas: el ítem suspensivo no abre nada y la ruta completa se arma en el servidor o en la página.</p>
+    <p class="hint"><code>--link-visited</code> es una generalización declarada del único <code>:visited</code> del sitio de referencia, que estaba acotado al pie del formulario de sesión; los tres estados se miden en <code>scripts/verify_tokens.py</code>: <code>--link</code> 7.75:1, <code>--link-visited</code> 6.16:1 sobre blanco y <code>--link-hover</code> 10.37:1.</p>
+
+    <ul class="component-tokens">
+      <li><code>--link</code></li>
+      <li><code>--link-visited</code></li>
+      <li><code>--link-hover</code></li>
+      <li><code>--foreground</code></li>
+      <li><code>--muted-foreground</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">17 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -1438,7 +1512,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">17 · Editorial</span>
+    <span class="eyebrow">18 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1447,7 +1521,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">18 · Tema oscuro</span>
+    <span class="eyebrow">19 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>

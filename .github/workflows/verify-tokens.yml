@@ -264,3 +264,22 @@ jobs:
         # rule, both orientations and the semantic variant pass, an orientation
         # nobody ships does not.
         run: sh scripts/separator_type_test.sh
+
+      - name: Check the breadcrumb contract
+        # A nav landmark, an ordered list, a non-link current page carrying
+        # aria-current="page", the three link states and a decorative
+        # separator icon from lucide-react, with the artboard trails in both
+        # themes and the visited pair measured by the token verifier.
+        run: python3 scripts/check_breadcrumb.py
+
+      - name: Test the breadcrumb contract check
+        # Proves the check fails on a lost landmark, a link-shaped page item,
+        # a lost link state, an announced separator, a broken trail, wrong
+        # CSS and a dropped verifier pair.
+        run: sh scripts/check_breadcrumb_test.sh
+
+      - name: Test that an href on the current breadcrumb page is a compile error
+        # Compiles the shipped component three times on a copy: a full trail
+        # and the collapsed ellipsis pass, an href on the page item, which
+        # renders a span, does not.
+        run: sh scripts/breadcrumb_type_test.sh
