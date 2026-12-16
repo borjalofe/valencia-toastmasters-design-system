@@ -176,3 +176,22 @@ jobs:
         # Compiles the shipped component three times on a copy: with either name
         # prop it passes, with neither tsc reports the missing name.
         run: sh scripts/radio_group_type_test.sh
+
+      - name: Check the switch contract
+        # Radix owns aria-checked, the type requires a name, the root is a
+        # 44 px target around a 40 x 24 px track, the thumb travels and changes
+        # fill, and the artboard ships four samples per theme.
+        run: python3 scripts/check_switch.py
+
+      - name: Test the switch contract check
+        # Proves the check fails on a short or fixed target, a track that
+        # became the target, a lost fill, travel, ring or disabled pair, a
+        # second aria-checked, a key handler, a name that stopped being
+        # required, a checkbox or card in the component and unmeasured thumb
+        # contrast.
+        run: sh scripts/check_switch_test.sh
+
+      - name: Test that a nameless switch is a compile error
+        # Compiles the shipped component three times on a copy: with either
+        # name prop it passes, with neither tsc reports the missing name.
+        run: sh scripts/switch_type_test.sh

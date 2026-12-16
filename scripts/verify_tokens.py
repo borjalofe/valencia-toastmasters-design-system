@@ -169,6 +169,11 @@ NON_TEXT_PAIRS = [
     ("input on card", "input", "card", 3.0),
     ("destructive on background", "destructive", "background", 3.0),
     ("tertiary-border on tertiary", "tertiary-border", "tertiary", 3.0),
+    # The switch thumb clears 3:1 against the track in both states. Its off
+    # fill is the ink primitive because no semantic token stays dark in both
+    # themes.
+    ("switch thumb on checked track", "primary-foreground", "primary", 3.0),
+    ("switch thumb on off track", "brand-ink-900", "brand-surface-500", 3.0),
 ]
 
 DARK_PAIRS = [
@@ -196,6 +201,8 @@ DARK_PAIRS = [
     # disabled field, which inverts the pair: muted-foreground on muted.
     ("dark input on muted", "input", "muted", 3.0),
     ("dark muted-foreground on muted", "muted-foreground", "muted", 4.5),
+    ("dark switch thumb on checked track", "primary-foreground", "primary", 3.0),
+    ("dark switch thumb on off track", "brand-ink-900", "brand-surface-500", 3.0),
 ]
 
 # Pairs that must stay below the AA threshold. The sheet forbids them, so the

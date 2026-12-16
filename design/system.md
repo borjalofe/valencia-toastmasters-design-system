@@ -280,6 +280,15 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 | Checked fill | `--primary-foreground` on `--primary` | `10.08:1` | `11.52:1` |
 | Indeterminate fill | `--primary-foreground` on `--primary` | `10.08:1` | `11.52:1` |
 | Disabled box | `--muted-foreground` on `--muted` | `5.08:1` | `5.20:1` |
+
+- Switch: the state reaches the ear, the eye, and the track. Radix `Switch` renders a `role="switch"` button whose `aria-checked` is announced as on or off, and the component writes no `aria-checked` of its own, for the same reason as the checkbox: one state, one source. The root is the 44 px target and the 40 × 24 px track sits inside it, so the pill never becomes the thumb-sized hit area. The off track is `--brand-surface-500` and the on track is `--primary`; the thumb travels 16 px and changes fill, `--brand-ink-900` off and `--primary-foreground` on, so position carries the state even when colour does not. Ink is the one primitive that stays dark in both themes, which is what keeps the off thumb above 3:1 on the light grey track in light and dark. Focus is one `--ring` ring and disabled is the `--muted` / `--muted-foreground` pair, never opacity. **Switch is not checkbox**: a switch applies its change the moment it moves and the result is visible at once, so it is never used for an action with consequences that need a visible confirmation; a checkbox is a form choice that waits for submit, so a switch never replaces it in a submit form.
+
+| Surface | Pair | Measured light | Measured dark |
+| --- | --- | --- | --- |
+| On thumb | `--primary-foreground` on `--primary` | `10.08:1` | `11.52:1` |
+| Off thumb | `--brand-ink-900` on `--brand-surface-500` | `11.76:1` | `11.76:1` |
+| Focus | `--ring` ring, offset 2px | `6.14:1` | `11.17:1` |
+| Disabled thumb | `--muted-foreground` on `--muted` | `5.08:1` | `5.20:1` |
 - Radio groups: un grupo de radios, un nombre. Un grupo sin nombre es un montón de círculos: el tipo exige `aria-label` o `aria-labelledby` y el ejemplo del artboard que no lo tenga no se publica. Radix `RadioGroup` es la raíz con `role="radiogroup"` y es dueño del recorrido: las flechas mueven la selección y el foco juntos, y `Tab` entra y sale del grupo en una sola parada, porque sólo la opción marcada (o la primera si no hay ninguna) lleva `tabindex="0"`. Ningún `onKeyDown` propio compite con esa lógica. Cada ítem es el área táctil de 44 px y el círculo de 18 px va adentro, en `--input` sobre `--background`, con `--primary` en el borde y en el punto cuando está elegido y el par `--muted` / `--muted-foreground` cuando está deshabilitado, nunca por opacidad. Un grupo de radios no se convierte en un grupo de checkboxes ni en tarjetas seleccionables en v0.1.
 - Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
 - Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.
