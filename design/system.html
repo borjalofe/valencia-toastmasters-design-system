@@ -293,6 +293,45 @@
   .breadcrumb-separator svg{inline-size:.875rem; block-size:.875rem}
   .breadcrumb-ellipsis{display:inline-flex; align-items:center; color:var(--muted-foreground)}
   .breadcrumb-mobile{max-inline-size:18rem}
+  html{scroll-padding-top:9rem}
+  .site-header-demo{border-radius:var(--radius-sm); overflow:visible}
+  .site-header-frame{max-inline-size:22rem; border:1px dashed var(--border); border-radius:var(--radius-sm)}
+  .site-header{position:relative; width:100%}
+  .site-header-bar{height:2.625rem; background:var(--brand-maroon-600)}
+  .site-header-band{background:linear-gradient(180deg, var(--brand-maroon-400), var(--brand-maroon-700))}
+  .site-header-inner{margin:0 auto; max-inline-size:var(--container-nav); display:flex; align-items:center; gap:.5rem; padding:.5rem 1rem}
+  .site-header-brand{margin-inline-end:.5rem; display:inline-flex; align-items:center; block-size:2.75rem; padding-inline:.5rem; border-radius:var(--radius-sm); color:var(--brand-surface-0); font-size:var(--text-sm); font-weight:700; letter-spacing:var(--tracking-caps); text-transform:uppercase; text-decoration:none}
+  .site-header-nav{display:none}
+  .site-header-list{list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:.25rem}
+  .site-header-entry{position:relative}
+  .site-header-nav li{position:relative}
+  .site-header-item{display:inline-flex; align-items:center; gap:.25rem; block-size:2.75rem; padding-inline:.75rem; border:0; border-radius:var(--radius-sm); background:transparent; color:var(--brand-surface-0); font-size:var(--text-sm); font-weight:500; text-decoration:none; cursor:pointer}
+  .site-header-item:hover{background:color-mix(in srgb, var(--brand-surface-0) 14%, transparent)}
+  .site-header-item:focus-visible, .site-header-brand:focus-visible, .site-header-submit:focus-visible, .site-header-toggle:focus-visible, .site-header-link:focus-visible{outline:3px solid var(--brand-surface-0); outline-offset:2px}
+  .site-header-chevron{inline-size:1rem; block-size:1rem}
+  .site-header-submenu{position:absolute; left:0; top:100%; margin-top:.25rem; min-inline-size:12rem; list-style:none; padding:.25rem; border:1px solid var(--border); border-radius:var(--radius-md); background:var(--popover); color:var(--popover-foreground); box-shadow:var(--shadow-tooltip); z-index:var(--z-sticky)}
+  .site-header-submenu[hidden]{display:none}
+  .site-header-link{display:block; padding:.5rem .75rem; border-radius:var(--radius-sm); color:var(--popover-foreground); font-size:var(--text-sm); text-decoration:none}
+  .site-header-link:hover{background:var(--accent); color:var(--accent-foreground)}
+  .site-header-search{display:none; align-items:center; gap:.5rem; margin-inline-start:auto}
+  .site-header-input{inline-size:11rem; block-size:2.75rem; min-block-size:2.75rem}
+  .site-header-submit{display:inline-flex; align-items:center; justify-content:center; min-block-size:2.75rem; min-inline-size:2.75rem; border:0; border-radius:var(--radius-sm); background:var(--highlight); color:var(--highlight-foreground); cursor:pointer}
+  .site-header-submit svg{inline-size:1rem; block-size:1rem}
+  .site-header-toggle{display:none; align-items:center; justify-content:center; min-block-size:2.75rem; min-inline-size:2.75rem; border:0; border-radius:var(--radius-sm); background:transparent; color:var(--brand-surface-0); cursor:pointer}
+  .site-header-toggle svg{inline-size:1.25rem; block-size:1.25rem}
+  .site-header-panel{display:none}
+  .site-header-panel .site-header-search{display:flex; margin:0}
+  .site-header-panel .site-header-list{flex-direction:column; align-items:stretch}
+  .site-header[data-layout="desktop"] .site-header-nav{display:block}
+  .site-header[data-layout="desktop"] .site-header-search{display:flex}
+  .site-header[data-layout="mobile"] .site-header-nav,
+  .site-header[data-layout="mobile"] > .site-header-band > .site-header-inner > .site-header-search,
+  .site-header[data-layout="mobile"] .site-header-brand{display:none}
+  .site-header[data-layout="mobile"] .site-header-toggle{display:inline-flex}
+  .site-header[data-layout="mobile"] .site-header-inner{justify-content:flex-end}
+  .site-header[data-state="open"] .site-header-panel{display:block; padding:0 1rem 1rem}
+  .site-header[data-state="open"] .site-header-panel .site-header-list{gap:.25rem}
+  .site-header[data-state="open"] .site-header-panel .site-header-search{margin-top:.75rem}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -1511,8 +1550,62 @@ Elena Duarte</textarea></div>
     </div>
   </section>
 
+  <section class="component-section" id="site-header">
+    <span class="eyebrow">18 · Bloques</span>
+    <h2>SiteHeader</h2>
+    <p class="component-section-desc">El header de marca: barra superior <code>--brand-maroon-600</code>, gradiente <code>#892c3b</code> a <code>#69212d</code> (<code>--brand-maroon-400</code> a <code>--brand-maroon-700</code>), contenido en <code>--container-nav</code> y sticky con <code>--z-sticky</code>. Los submenús abren con click, <code>Enter</code>, <code>Space</code> o flechas y nunca con hover; el buscador usa <code>Input</code> y <code>Button</code> desde <code>md</code>; el disclosure móvil es propio, con <code>aria-expanded</code>, foco contenido y cierre con <code>Esc</code>.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Escritorio</span>
+        <div class="site-header-demo"><div class="site-header" data-layout="desktop" data-state="desktop"><div class="site-header-bar" aria-hidden="true"></div><div class="site-header-band"><div class="site-header-inner"><a class="site-header-brand" href="#">Valencia Toastmasters</a><nav class="site-header-nav" aria-label="Principal"><ul class="site-header-list"><li class="site-header-entry"><button type="button" class="site-header-item site-header-trigger" aria-expanded="true" aria-controls="sh-l-submenu">El club<svg class="site-header-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="site-header-submenu" id="sh-l-submenu"><li><a class="site-header-link" href="#">Historia</a></li><li><a class="site-header-link" href="#">Misión</a></li><li><a class="site-header-link" href="#">Autoridades</a></li></ul></li><li class="site-header-entry"><a class="site-header-item" href="#">Programa educativo</a></li><li class="site-header-entry"><a class="site-header-item" href="#">Recursos</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-l-q">Buscar en el sitio</label><input class="input site-header-input" id="sh-l-q" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form><button class="site-header-toggle" type="button" aria-expanded="false" aria-controls="sh-l-panel" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><div class="site-header-panel" id="sh-l-panel">hidden ><nav aria-label="Principal (móvil)"><ul class="site-header-list"><li><a class="site-header-item" href="#">El club</a></li><li><a class="site-header-item" href="#">Programa educativo</a></li><li><a class="site-header-item" href="#">Recursos</a></li><li><a class="site-header-item" href="#">Historia</a></li><li><a class="site-header-item" href="#">Misión</a></li><li><a class="site-header-item" href="#">Autoridades</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-l-mq">Buscar en el sitio</label><input class="input site-header-input" id="sh-l-mq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form></div></div></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Móvil cerrado</span>
+        <div class="site-header-frame"><div class="site-header" data-layout="mobile" data-state="closed"><div class="site-header-bar" aria-hidden="true"></div><div class="site-header-band"><div class="site-header-inner"><a class="site-header-brand" href="#">Valencia Toastmasters</a><nav class="site-header-nav" aria-label="Principal"><ul class="site-header-list"><li class="site-header-entry"><button type="button" class="site-header-item site-header-trigger" aria-expanded="true" aria-controls="sh-l-submenu">El club<svg class="site-header-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="site-header-submenu" id="sh-l-submenu"><li><a class="site-header-link" href="#">Historia</a></li><li><a class="site-header-link" href="#">Misión</a></li><li><a class="site-header-link" href="#">Autoridades</a></li></ul></li><li class="site-header-entry"><a class="site-header-item" href="#">Programa educativo</a></li><li class="site-header-entry"><a class="site-header-item" href="#">Recursos</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-l-xq">Buscar en el sitio</label><input class="input site-header-input" id="sh-l-xq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form><button class="site-header-toggle" type="button" aria-expanded="false" aria-controls="sh-l-panel" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><div class="site-header-panel" id="sh-l-panel">hidden ><nav aria-label="Principal (móvil)"><ul class="site-header-list"><li><a class="site-header-item" href="#">El club</a></li><li><a class="site-header-item" href="#">Programa educativo</a></li><li><a class="site-header-item" href="#">Recursos</a></li><li><a class="site-header-item" href="#">Historia</a></li><li><a class="site-header-item" href="#">Misión</a></li><li><a class="site-header-item" href="#">Autoridades</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-l-mq">Buscar en el sitio</label><input class="input site-header-input" id="sh-l-mq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form></div></div></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Móvil abierto</span>
+        <div class="site-header-frame"><div class="site-header" data-layout="mobile" data-state="open"><div class="site-header-bar" aria-hidden="true"></div><div class="site-header-band"><div class="site-header-inner"><a class="site-header-brand" href="#">Valencia Toastmasters</a><nav class="site-header-nav" aria-label="Principal"><ul class="site-header-list"><li class="site-header-entry"><button type="button" class="site-header-item site-header-trigger" aria-expanded="true" aria-controls="sh-l-submenu">El club<svg class="site-header-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="site-header-submenu" id="sh-l-submenu"><li><a class="site-header-link" href="#">Historia</a></li><li><a class="site-header-link" href="#">Misión</a></li><li><a class="site-header-link" href="#">Autoridades</a></li></ul></li><li class="site-header-entry"><a class="site-header-item" href="#">Programa educativo</a></li><li class="site-header-entry"><a class="site-header-item" href="#">Recursos</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-l-oq">Buscar en el sitio</label><input class="input site-header-input" id="sh-l-oq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form><button class="site-header-toggle" type="button" aria-expanded="true" aria-controls="sh-l-panel" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="site-header-panel" id="sh-l-panel">><nav aria-label="Principal (móvil)"><ul class="site-header-list"><li><a class="site-header-item" href="#">El club</a></li><li><a class="site-header-item" href="#">Programa educativo</a></li><li><a class="site-header-item" href="#">Recursos</a></li><li><a class="site-header-item" href="#">Historia</a></li><li><a class="site-header-item" href="#">Misión</a></li><li><a class="site-header-item" href="#">Autoridades</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-l-mq">Buscar en el sitio</label><input class="input site-header-input" id="sh-l-mq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form></div></div></div></div>
+      </div>
+    </div>
+
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Escritorio</span>
+        <div class="site-header-demo"><div class="site-header" data-layout="desktop" data-state="desktop"><div class="site-header-bar" aria-hidden="true"></div><div class="site-header-band"><div class="site-header-inner"><a class="site-header-brand" href="#">Valencia Toastmasters</a><nav class="site-header-nav" aria-label="Principal"><ul class="site-header-list"><li class="site-header-entry"><button type="button" class="site-header-item site-header-trigger" aria-expanded="true" aria-controls="sh-d-submenu">El club<svg class="site-header-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="site-header-submenu" id="sh-d-submenu"><li><a class="site-header-link" href="#">Historia</a></li><li><a class="site-header-link" href="#">Misión</a></li><li><a class="site-header-link" href="#">Autoridades</a></li></ul></li><li class="site-header-entry"><a class="site-header-item" href="#">Programa educativo</a></li><li class="site-header-entry"><a class="site-header-item" href="#">Recursos</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-d-q">Buscar en el sitio</label><input class="input site-header-input" id="sh-d-q" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form><button class="site-header-toggle" type="button" aria-expanded="false" aria-controls="sh-d-panel" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><div class="site-header-panel" id="sh-d-panel">hidden ><nav aria-label="Principal (móvil)"><ul class="site-header-list"><li><a class="site-header-item" href="#">El club</a></li><li><a class="site-header-item" href="#">Programa educativo</a></li><li><a class="site-header-item" href="#">Recursos</a></li><li><a class="site-header-item" href="#">Historia</a></li><li><a class="site-header-item" href="#">Misión</a></li><li><a class="site-header-item" href="#">Autoridades</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-d-mq">Buscar en el sitio</label><input class="input site-header-input" id="sh-d-mq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form></div></div></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Móvil cerrado</span>
+        <div class="site-header-frame"><div class="site-header" data-layout="mobile" data-state="closed"><div class="site-header-bar" aria-hidden="true"></div><div class="site-header-band"><div class="site-header-inner"><a class="site-header-brand" href="#">Valencia Toastmasters</a><nav class="site-header-nav" aria-label="Principal"><ul class="site-header-list"><li class="site-header-entry"><button type="button" class="site-header-item site-header-trigger" aria-expanded="true" aria-controls="sh-d-submenu">El club<svg class="site-header-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="site-header-submenu" id="sh-d-submenu"><li><a class="site-header-link" href="#">Historia</a></li><li><a class="site-header-link" href="#">Misión</a></li><li><a class="site-header-link" href="#">Autoridades</a></li></ul></li><li class="site-header-entry"><a class="site-header-item" href="#">Programa educativo</a></li><li class="site-header-entry"><a class="site-header-item" href="#">Recursos</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-d-xq">Buscar en el sitio</label><input class="input site-header-input" id="sh-d-xq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form><button class="site-header-toggle" type="button" aria-expanded="false" aria-controls="sh-d-panel" aria-label="Abrir menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div><div class="site-header-panel" id="sh-d-panel">hidden ><nav aria-label="Principal (móvil)"><ul class="site-header-list"><li><a class="site-header-item" href="#">El club</a></li><li><a class="site-header-item" href="#">Programa educativo</a></li><li><a class="site-header-item" href="#">Recursos</a></li><li><a class="site-header-item" href="#">Historia</a></li><li><a class="site-header-item" href="#">Misión</a></li><li><a class="site-header-item" href="#">Autoridades</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-d-mq">Buscar en el sitio</label><input class="input site-header-input" id="sh-d-mq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form></div></div></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Móvil abierto</span>
+        <div class="site-header-frame"><div class="site-header" data-layout="mobile" data-state="open"><div class="site-header-bar" aria-hidden="true"></div><div class="site-header-band"><div class="site-header-inner"><a class="site-header-brand" href="#">Valencia Toastmasters</a><nav class="site-header-nav" aria-label="Principal"><ul class="site-header-list"><li class="site-header-entry"><button type="button" class="site-header-item site-header-trigger" aria-expanded="true" aria-controls="sh-d-submenu">El club<svg class="site-header-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><ul class="site-header-submenu" id="sh-d-submenu"><li><a class="site-header-link" href="#">Historia</a></li><li><a class="site-header-link" href="#">Misión</a></li><li><a class="site-header-link" href="#">Autoridades</a></li></ul></li><li class="site-header-entry"><a class="site-header-item" href="#">Programa educativo</a></li><li class="site-header-entry"><a class="site-header-item" href="#">Recursos</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-d-oq">Buscar en el sitio</label><input class="input site-header-input" id="sh-d-oq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form><button class="site-header-toggle" type="button" aria-expanded="true" aria-controls="sh-d-panel" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="site-header-panel" id="sh-d-panel">><nav aria-label="Principal (móvil)"><ul class="site-header-list"><li><a class="site-header-item" href="#">El club</a></li><li><a class="site-header-item" href="#">Programa educativo</a></li><li><a class="site-header-item" href="#">Recursos</a></li><li><a class="site-header-item" href="#">Historia</a></li><li><a class="site-header-item" href="#">Misión</a></li><li><a class="site-header-item" href="#">Autoridades</a></li></ul></nav><form class="site-header-search" role="search"><label class="sr-only" for="sh-d-mq">Buscar en el sitio</label><input class="input site-header-input" id="sh-d-mq" type="search" placeholder="Buscar"><button class="site-header-submit" type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button></form></div></div></div></div>
+      </div>
+    </div>
+
+    <p class="hint">Ningún submenú se abre con hover: el panel aparece con click, <code>Enter</code>, <code>Space</code>, <code>ArrowDown</code> o <code>ArrowUp</code>, y <code>Esc</code> lo cierra devolviendo el foco al botón. El disclosure móvil devuelve el foco al botón que lo abrió y mantiene el <code>Tab</code> adentro mientras está abierto.</p>
+    <p class="hint">El header queda fijo al scrollear con <code>--z-sticky</code> y no tapa el foco: declara <code>--site-header-height</code> en <code>9rem</code> y la página suma <code>scroll-padding-top</code> con ese valor, así el elemento enfocado siempre queda visible. Sobre el degradado de marca el anillo azul <code>--ring</code> queda por debajo de 3:1; los controles del header usan el anillo <code>--brand-surface-0</code> con offset <code>--brand-maroon-700</code>.</p>
+    <p class="hint">No se usa <code>Sheet</code> (v0.3) ni <code>NavigationMenu</code> (v0.4): el disclosure móvil es propio y la navegación es una lista de enlaces. Tampoco hay selector de idioma ni login ni carrito en v0.1.</p>
+
+    <ul class="component-tokens">
+      <li><code>--brand-maroon-600</code></li>
+      <li><code>--brand-maroon-400</code></li>
+      <li><code>--brand-maroon-700</code></li>
+      <li><code>--container-nav</code></li>
+      <li><code>--z-sticky</code></li>
+      <li><code>--brand-surface-0</code></li>
+      <li><code>--popover</code></li>
+      <li><code>--popover-foreground</code></li>
+      <li><code>--border</code></li>
+      <li><code>--accent</code></li>
+      <li><code>--accent-foreground</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">18 · Editorial</span>
+    <span class="eyebrow">19 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1521,7 +1614,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">19 · Tema oscuro</span>
+    <span class="eyebrow">20 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>
@@ -1564,6 +1657,68 @@ Elena Duarte</textarea></div>
       btn.setAttribute('aria-expanded', open ? 'false' : 'true');
       var body = document.getElementById(btn.getAttribute('aria-controls'));
       if (body) body.hidden = open;
+    });
+  });
+  // Site header: submenus and the mobile disclosure open on click and keys,
+  // never on hover; Escape closes and returns focus to the opener.
+  document.querySelectorAll('.site-header').forEach(function (header) {
+    var toggle = header.querySelector('.site-header-toggle');
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-expanded') === 'true';
+        var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+        toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+        toggle.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú');
+        header.setAttribute('data-state', open ? 'closed' : 'open');
+        if (panel) {
+          panel.hidden = open;
+          if (!open) {
+            var first = panel.querySelector('a[href], button, input');
+            if (first) first.focus();
+          }
+        }
+        if (open) toggle.focus();
+      });
+    }
+    header.querySelectorAll('.site-header-trigger').forEach(function (trigger) {
+      var menu = document.getElementById(trigger.getAttribute('aria-controls'));
+      function setMenu(open, focus) {
+        trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (menu) {
+          menu.hidden = !open;
+          if (open && focus && menu.querySelector('a')) menu.querySelector('a').focus();
+        }
+        if (!open && focus) trigger.focus();
+      }
+      trigger.addEventListener('click', function () {
+        setMenu(trigger.getAttribute('aria-expanded') !== 'true', false);
+      });
+      trigger.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+          event.preventDefault();
+          setMenu(true, true);
+        }
+      });
+      if (menu) {
+        menu.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            setMenu(false, true);
+          }
+        });
+      }
+    });
+    header.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !toggle) return;
+      if (toggle.getAttribute('aria-expanded') !== 'true') return;
+      event.preventDefault();
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Abrir menú');
+      header.setAttribute('data-state', 'closed');
+      var panel = document.getElementById(toggle.getAttribute('aria-controls'));
+      if (panel) panel.hidden = true;
+      toggle.focus();
     });
   });
 </script>
