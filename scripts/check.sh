@@ -39,6 +39,7 @@ step "badge contract" python3 scripts/check_badge.py
 step "separator contract" python3 scripts/check_separator.py
 step "breadcrumb contract" python3 scripts/check_breadcrumb.py
 step "site header contract" python3 scripts/check_site_header.py
+step "hero banner contract" python3 scripts/check_hero_banner.py
 
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
@@ -51,6 +52,7 @@ if [ -x node_modules/.bin/tsc ]; then
   step "separator type" sh scripts/separator_type_test.sh
   step "breadcrumb type" sh scripts/breadcrumb_type_test.sh
   step "site header type" sh scripts/site_header_type_test.sh
+  step "hero banner type" sh scripts/hero_banner_type_test.sh
 else
   printf '\n== types == skipped: no local tsc, run npm ci first\n'
   printf '\n== label type == skipped: no local tsc, run npm ci first\n'
@@ -62,6 +64,7 @@ else
   printf '\n== separator type == skipped: no local tsc, run npm ci first\n'
   printf '\n== breadcrumb type == skipped: no local tsc, run npm ci first\n'
   printf '\n== site header type == skipped: no local tsc, run npm ci first\n'
+  printf '\n== hero banner type == skipped: no local tsc, run npm ci first\n'
 fi
 
 if [ -x node_modules/.bin/shadcn ]; then

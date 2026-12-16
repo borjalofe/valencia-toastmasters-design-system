@@ -332,6 +332,18 @@
   .site-header[data-state="open"] .site-header-panel{display:block; padding:0 1rem 1rem}
   .site-header[data-state="open"] .site-header-panel .site-header-list{gap:.25rem}
   .site-header[data-state="open"] .site-header-panel .site-header-search{margin-top:.75rem}
+  .hero-banner{position:relative; isolation:isolate; overflow:hidden; border-radius:var(--radius-sm)}
+  .hero-banner-frame{max-inline-size:22rem; border:1px dashed var(--border); border-radius:var(--radius-sm)}
+  .hero-banner--image{background:var(--brand-maroon-700); color:var(--brand-surface-0)}
+  .hero-banner--plain{background:var(--primary); color:var(--primary-foreground)}
+  .hero-placeholder{position:absolute; inset:0; z-index:-1; background:linear-gradient(135deg, var(--brand-maroon-400), var(--brand-navy-600) 55%, var(--brand-maroon-700))}
+  .hero-scrim{position:absolute; inset:0; z-index:-1; background:var(--brand-scrim)}
+  .hero-inner{margin:0 auto; max-inline-size:var(--container-nav); display:flex; flex-direction:column; align-items:flex-start; gap:1rem; padding:var(--space-hero-pad)}
+  .hero-title{margin:0; font-size:var(--text-7xl); line-height:var(--leading-tight); font-weight:700; color:inherit}
+  .hero-description{margin:0; font-size:var(--text-lg); color:inherit}
+  .hero-cta{display:inline-flex; min-block-size:2.75rem; align-items:center; justify-content:center; padding-inline:1.5rem; border:1px solid var(--tertiary-border); border-radius:var(--radius-pill); background:var(--tertiary); color:var(--tertiary-foreground); font-size:var(--text-lg); font-weight:500; line-height:1; white-space:nowrap; text-decoration:none; cursor:pointer}
+  .hero-cta:hover{background:var(--secondary)}
+  .hero-cta:focus-visible{outline:3px solid var(--ring); outline-offset:2px}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -1604,8 +1616,66 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+  <section class="component-section" id="hero-banner">
+    <span class="eyebrow">19 · Bloques</span>
+    <h2>HeroBanner</h2>
+    <p class="component-section-desc">Un solo slide, con imagen de fondo y scrim <code>--brand-scrim</code> (<code>rgb(0 0 0 / 0.5)</code>), titular <code>--text-7xl</code> con <code>--leading-tight</code>, párrafo de apoyo en <code>--text-lg</code> y CTA <code>tertiary</code> en píldora con <code>--radius-pill</code>, todo con padding <code>--space-hero-pad</code>. Sin imagen, el hero es una superficie <code>--primary</code> con <code>--primary-foreground</code>.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Con imagen (placeholder)</span>
+        <div class="hero-banner hero-banner--image"><div class="hero-placeholder" aria-hidden="true"></div><div class="hero-scrim" aria-hidden="true"></div><div class="hero-inner"><h1 class="hero-title">Aprende a hablar en público</h1><p class="hero-description">Un club donde cada semana practicas, recibís feedback y ganás confianza.</p><a class="hero-cta" href="#">Inscribirme</a></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Sin imagen</span>
+        <div class="hero-banner hero-banner--plain"><div class="hero-inner"><h1 class="hero-title">Aprende a hablar en público</h1><p class="hero-description">Un club donde cada semana practicas, recibís feedback y ganás confianza.</p><a class="hero-cta" href="#">Inscribirme</a></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Ancho móvil</span>
+        <div class="hero-banner-frame"><div class="hero-banner hero-banner--image"><div class="hero-placeholder" aria-hidden="true"></div><div class="hero-scrim" aria-hidden="true"></div><div class="hero-inner"><h1 class="hero-title">Aprende a hablar en público</h1><p class="hero-description">Un club donde cada semana practicas, recibís feedback y ganás confianza.</p><a class="hero-cta" href="#">Inscribirme</a></div></div></div>
+      </div>
+    </div>
+
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Con imagen (placeholder)</span>
+        <div class="hero-banner hero-banner--image"><div class="hero-placeholder" aria-hidden="true"></div><div class="hero-scrim" aria-hidden="true"></div><div class="hero-inner"><h1 class="hero-title">Aprende a hablar en público</h1><p class="hero-description">Un club donde cada semana practicas, recibís feedback y ganás confianza.</p><a class="hero-cta" href="#">Inscribirme</a></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Sin imagen</span>
+        <div class="hero-banner hero-banner--plain"><div class="hero-inner"><h1 class="hero-title">Aprende a hablar en público</h1><p class="hero-description">Un club donde cada semana practicas, recibís feedback y ganás confianza.</p><a class="hero-cta" href="#">Inscribirme</a></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Ancho móvil</span>
+        <div class="hero-banner-frame"><div class="hero-banner hero-banner--image"><div class="hero-placeholder" aria-hidden="true"></div><div class="hero-scrim" aria-hidden="true"></div><div class="hero-inner"><h1 class="hero-title">Aprende a hablar en público</h1><p class="hero-description">Un club donde cada semana practicas, recibís feedback y ganás confianza.</p><a class="hero-cta" href="#">Inscribirme</a></div></div></div>
+      </div>
+    </div>
+
+    <p class="hint">El placeholder es un degradado de tokens, <code>--brand-maroon-400</code>, <code>--brand-navy-600</code> y <code>--brand-maroon-700</code>; su parada más clara es el peor caso del scrim. Medido sobre esa parada, el texto blanco compuesto con <code>--brand-scrim</code> queda en 13.80:1, por encima de 4.5:1, el peor caso; sin imagen, el titular va sobre <code>--primary</code> a 10.08:1 en claro y 11.52:1 en oscuro. Una foto real tiene que ser tan oscura como esa parada o más.</p>
+    <p class="hint">Un solo slide: no hay autoplay, slides, puntos ni controles. <code>carousel</code> llega en v0.6 y el hero animado se decide en el backlog del sitio. El bloque no trae binarios de imagen ni recursos externos: la fuente la pasa quien lo usa.</p>
+
+    <ul class="component-tokens">
+      <li><code>--brand-scrim</code></li>
+      <li><code>--text-7xl</code></li>
+      <li><code>--leading-tight</code></li>
+      <li><code>--text-lg</code></li>
+      <li><code>--radius-pill</code></li>
+      <li><code>--space-hero-pad</code></li>
+      <li><code>--container-nav</code></li>
+      <li><code>--primary</code></li>
+      <li><code>--primary-foreground</code></li>
+      <li><code>--brand-surface-0</code></li>
+      <li><code>--brand-maroon-400</code></li>
+      <li><code>--brand-maroon-700</code></li>
+      <li><code>--brand-navy-600</code></li>
+      <li><code>--tertiary</code></li>
+      <li><code>--tertiary-foreground</code></li>
+      <li><code>--tertiary-border</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">19 · Editorial</span>
+    <span class="eyebrow">20 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1614,7 +1684,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">20 · Tema oscuro</span>
+    <span class="eyebrow">21 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>

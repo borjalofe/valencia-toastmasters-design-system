@@ -304,3 +304,21 @@ jobs:
         # and a replaceable brand compile, an item without href and a header
         # without items do not.
         run: sh scripts/site_header_type_test.sh
+
+      - name: Check the hero banner contract
+        # One slide with no carousel or autoplay, the brand scrim over the
+        # image and the plain --primary variant, the headline scale, the pill
+        # CTA at 44 px that never wraps, the three artboard samples in both
+        # themes, the measured scrim contrast and the block doc.
+        run: python3 scripts/check_hero_banner.py
+
+      - name: Test the hero banner contract check
+        # Proves the check fails on a carousel mention, a lost scrim, a
+        # lowered pill or a wrap, an external resource, a light placeholder
+        # stop under the scrim, an eyebrow break and a stale doc ratio.
+        run: sh scripts/check_hero_banner_test.sh
+
+      - name: Test that a hero without cta or title does not compile
+        # Compiles the shipped block four times on a copy: with an image and
+        # on the plain surface compile, a missing cta or title do not.
+        run: sh scripts/hero_banner_type_test.sh
