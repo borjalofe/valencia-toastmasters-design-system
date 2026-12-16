@@ -231,13 +231,13 @@ def main() -> int:
     check(eyebrows == [f"{n:02d}" for n in range(1, len(eyebrows) + 1)],
           "the eyebrows rise 01..N without gaps",
           "the eyebrows must rise 01..N without gaps")
-    check(len(eyebrows) == 22, "the artboard has 22 eyebrows",
-          f"the artboard must have 22 eyebrows (found {len(eyebrows)})")
+    check(len(eyebrows) == 23, "the artboard has 23 eyebrows",
+          f"the artboard must have 23 eyebrows (found {len(eyebrows)})")
     check(re.search(r'class="eyebrow">19 · Bloques</span>', html) is not None
-          and re.search(r'class="eyebrow">21 · Editorial</span>', html) is not None
-          and re.search(r'class="eyebrow">22 · Tema oscuro</span>', html) is not None,
+          and re.search(r'class="eyebrow">22 · Editorial</span>', html) is not None
+          and re.search(r'class="eyebrow">23 · Tema oscuro</span>', html) is not None,
           "the hero, editorial and dark-theme eyebrows keep their order",
-          "the later eyebrows must read 19 Bloques, 21 Editorial, 22 Tema oscuro")
+          "the later eyebrows must read 19 Bloques, 22 Editorial, 23 Tema oscuro")
 
     # 8. Artboard CSS
     print("8. Artboard CSS")
