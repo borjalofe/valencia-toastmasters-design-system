@@ -28,11 +28,11 @@ S10. **Validación** verbatim: «`python3 scripts/verify_tokens.py` → exit 0. 
 
 | ID | Task | Spec | Route | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | Branch, trace, task file and `lucide-react` | S1 | inline | pendiente |
-| T2 | registry/ui/breadcrumb.tsx | S1, S2, S4, S5, S6 | inline | pendiente |
-| T3 | Artboard `#breadcrumb`, CSS and eyebrow order | S3, S4, S6 | inline | pendiente |
-| T4 | check_breadcrumb.py, fixtures, type test, chain | S4, S5, S6, S7, S10 | inline | pendiente |
-| T5 | design/system.md row and docs/breadcrumb.md | S5, S9 | inline | pendiente |
+| T1 | Branch, trace, task file and `lucide-react` | S1 | inline | a91b1d3 |
+| T2 | registry/ui/breadcrumb.tsx | S1, S2, S4, S5, S6 | inline | a91b1d3 |
+| T3 | Artboard `#breadcrumb`, CSS and eyebrow order | S3, S4, S6 | inline | a91b1d3 |
+| T4 | check_breadcrumb.py, fixtures, type test, chain | S4, S5, S6, S7, S10 | inline | e66f5d6 |
+| T5 | design/system.md row and docs/breadcrumb.md | S5, S9 | inline | a91b1d3 |
 | T6 | Verification, slice and PR | S7, S8, S10 | inline | pendiente |
 
 ## Log
@@ -40,3 +40,9 @@ S10. **Validación** verbatim: «`python3 scripts/verify_tokens.py` → exit 0. 
 L1 (usuario, verbatim): «mergeada, continúa con #17»
 
 L2 (evidencia, dependencia): `lucide-react` was not in `package.json`; the issue asks for the separator icon from it, so `npm install --save lucide-react` added it. This also closes the mismatch noted while closing #13, where `docs/alert.md` named `lucide-react` while `alert.tsx` takes an injected `ReactNode`; the alert contract itself is unchanged and the docs note is handled separately.
+
+L3 (evidencia, verificación): `npm run check` exit 0: tokens 77, artboard 73 (19 eyebrows 01..19), breadcrumb 67, breadcrumb fixtures 35 cases 0 failures, breadcrumb type 3 cases 0 failures, check_chain_test.sh OK, verify_tokens_test.sh 8/0.
+
+L4 (límite de slice): the harness reported 925 authored changed lines in 2 commits on `issue/17-breadcrumb` since `origin/main` (lock files excluded), past the ~400-line slice. The slice stays as two commits and the PR carries the whole issue; the boundary is recorded here for delivery.
+
+L5 (capturas pendientes): S8 asks for screenshots of the three trail cases, the `aria-current` attribute in the markup and the ratios of the three link states. They need a browser over `design/system.html`; still pending from the human, like #8-#16.
