@@ -311,6 +311,13 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 | --- | --- | --- | --- | --- |
 | `default` | `--background` on `--border` | `--foreground` (description `--muted-foreground`) | `15.52:1` | `13.63:1` |
 | `navy` | `--info` | `--info-foreground` | `10.80:1` | `6.77:1` |
+- Badge: a compact label attached to content, not a control. It carries no height of its own, no click handler and no dismiss action; its root is a span. The compact size takes `--text-caption` and the shape takes `--radius-sm`, the radius the sheet reserves for chips and badges. `default` is the brand maroon chip, `highlight` is the attention chip, `outline` draws `--border` with `--foreground` on the surface behind it, and `label` is the uppercase label style. White on `--highlight-strong` is forbidden: it never reaches `4.5:1`.
+
+| Variant | Surface | Ink | Light | Dark |
+| --- | --- | --- | --- | --- |
+| `default` | `--brand-maroon-500` | `--brand-surface-0` | `10.08:1` | `10.08:1` |
+| `highlight` | `--highlight` | `--highlight-foreground` | `11.52:1` | `11.52:1` |
+| `outline` | sin relleno on `--border` | `--foreground` | `15.52:1` | `13.63:1` |
 - Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.
-- Uppercase is a label style with `--tracking-caps`, never body text. The reference site uppercases page titles, table heads, hero headlines and eyebrows.
+- Uppercase is a label style with `--tracking-caps`, never body text, and only on short labels: a badge with `label` is one, a sentence is not. The reference site uppercases page titles, table heads, hero headlines and eyebrows.
 - Editorial serif is reserved for long-form article bodies. UI never uses it.
