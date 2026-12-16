@@ -33,7 +33,7 @@ S10. «`python3 scripts/verify_tokens.py` → exit 0 con la pareja del pulgar. `
 | T3 | S2, S4 | inline | 98450ba |
 | T4 | S4-S6, S10 | inline | 98450ba |
 | T5 | S3, S9 | inline | 82f7be1 |
-| T6 | S7, S8, S10 | inline | pendiente |
+| T6 | S7, S8, S10 | inline | 5002029 |
 
 ## Log
 
@@ -44,3 +44,7 @@ L2. Decisión de diseño del pulgar: ningún token semántico es oscuro en los d
 L3. Slice: 1005 authored changed lines in 3 commits (35893c1, 98450ba, 82f7be1). El contrato, la sección del artboard, las parejas de tokens, el fixture y la documentación son una sola unidad de comportamiento, así que se entregan como un PR único; se registra el límite del slice de ~400 líneas.
 
 L4. Evidencia de S10: `python3 scripts/verify_tokens.py` → 69 checks, exit 0, con las cuatro parejas del pulgar (claro encendido 10.08:1, claro apagado 11.76:1, oscuro encendido 11.52:1, oscuro apagado 11.76:1). `npm run check` → exit 0; `check_switch.py` 109/109, `check_switch_test.sh` 35/35, `switch_type_test.sh` 3/3, `check_artboard.py` 48/48, `verify_tokens_test.sh` 8/8, `check_chain_test.sh` OK.
+
+L5. Verificación independiente (`gentle-ai-verify`, task `mxp4efh2-a-gvfr`): S1-S7, S9 y S10 PASS; S8 UNPROVEN sólo en las capturas de los cuatro estados (requieren navegador) y PASS en ratios y salida de `npm run check`. `git status --porcelain` vacío antes y después.
+
+L6. Revisión nativa: `gentle_review_run` con lentes readability y reliability, tier high (permisos de ejecución y scripts de shell). El revisor `nan/glm5.3-flash` agotó el presupuesto de salida en `review-reliability` (49.772 tokens de razonamiento sobre 65.536, `stopReason: length`), cuarto fallo del mismo modelo tras #92, #10 y #11. El linaje `review-8d394b41ca0c3037` queda sin quemar. El humano eligió «Dejar el PR sin revisión nativa» (`leave-unreviewed`); no se invoca la revisión de nuevo para este candidato.
