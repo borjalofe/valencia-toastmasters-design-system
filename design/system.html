@@ -158,7 +158,9 @@
     --primary:var(--brand-yellow-400); --primary-foreground:var(--brand-ink-900); --primary-hover:#e8d05a;
     --secondary:#0d3f56; --secondary-foreground:#f2f4f3;
     --tertiary:var(--brand-navy-900); --tertiary-foreground:var(--brand-yellow-400); --tertiary-border:var(--brand-yellow-400);
-    --info:var(--brand-navy-600); --info-foreground:#ffffff;
+    --success-surface:#1f3f27; --success-surface-foreground:#dff0d8;
+    --warning:#4a4222; --warning-foreground:#fffaba;
+    --info:var(--brand-navy-600); --info-foreground:#ffffff; --info-surface:#0d3f56; --info-surface-foreground:#d9edf7;
     --highlight:var(--brand-yellow-400); --highlight-foreground:var(--brand-ink-900); --highlight-strong:var(--brand-gold-400);
     --destructive:#e0706f; --destructive-foreground:var(--brand-ink-900);
     --muted:#0d3f56; --muted-foreground:#a9b2b1;
@@ -353,6 +355,14 @@
   .stat{min-inline-size:0; border-block-start:1px solid var(--primary); padding-block-start:var(--space-card-stack)}
   .stat-value{display:block; font-family:var(--font-display); font-size:var(--text-7xl); line-height:1; color:var(--foreground)}
   .stat-label{display:block; margin-block-start:var(--space-control-y); font-size:var(--text-sm); letter-spacing:var(--tracking-wide); color:var(--foreground); overflow-wrap:anywhere}
+  .callout{display:flex; flex-direction:column; gap:.5rem; inline-size:100%; padding:1rem; border:1px solid; border-radius:var(--radius-md); font-size:var(--text-sm)}
+  .callout-info{border-color:var(--info-surface); border-inline-start:4px solid var(--info); background:var(--info-surface); color:var(--info-surface-foreground)}
+  .callout-success{border-color:var(--success-surface); border-inline-start:4px solid var(--success-surface-foreground); background:var(--success-surface); color:var(--success-surface-foreground)}
+  .callout-warning{border-color:var(--warning); border-inline-start:4px solid var(--warning-foreground); background:var(--warning); color:var(--warning-foreground)}
+  .callout-highlight{border-color:var(--highlight); border-inline-start:4px solid var(--highlight-strong); background:var(--highlight); color:var(--highlight-foreground)}
+  .callout-title{margin:0; font-weight:600; line-height:1.35}
+  .callout-body{margin:0; line-height:1.6}
+  .callout-cta{align-self:flex-start; margin-block-start:.25rem}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -1758,8 +1768,105 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+  <section class="component-section" id="callout">
+    <span class="eyebrow">21 · Bloques</span>
+    <h2>Callout</h2>
+    <p class="component-section-desc">Contenido de página con filete izquierdo de 4 px y superficie clara: cuatro variantes alineadas con <code>Alert</code> (<code>info</code>, <code>success</code>, <code>warning</code> y <code>highlight</code>), con CTA opcional. No es un mensaje efímero: no lleva <code>role="alert"</code> ni se descarta. El filete de 4 px no reemplaza al borde de 1 px de la superficie.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Informativa · sin CTA</span>
+        <div class="callout callout-info"><p class="callout-title">Inscripciones abiertas</p><p class="callout-body">El formulario cierra el viernes 30 a las 18:00.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Informativa · con CTA</span>
+        <div class="callout callout-info"><p class="callout-title">Inscripciones abiertas</p><p class="callout-body">El formulario cierra el viernes 30 a las 18:00.</p><a class="btn btn-tertiary callout-cta" href="#">Inscribirme</a></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Exitosa · sin CTA</span>
+        <div class="callout callout-success"><p class="callout-title">Tu inscripción quedó confirmada</p><p class="callout-body">Te enviamos el comprobante a tu correo.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Exitosa · con CTA</span>
+        <div class="callout callout-success"><p class="callout-title">Tu inscripción quedó confirmada</p><p class="callout-body">Te enviamos el comprobante a tu correo.</p><a class="btn btn-tertiary callout-cta" href="#">Ver comprobante</a></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Advertencia · sin CTA</span>
+        <div class="callout callout-warning"><p class="callout-title">La sesión cambió de sala</p><p class="callout-body">Nos vemos en el Aula 2 del segundo piso.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Advertencia · con CTA</span>
+        <div class="callout callout-warning"><p class="callout-title">La sesión cambió de sala</p><p class="callout-body">Nos vemos en el Aula 2 del segundo piso.</p><a class="btn btn-tertiary callout-cta" href="#">Ver programa</a></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Destacada · sin CTA</span>
+        <div class="callout callout-highlight"><p class="callout-title">Destacado del mes</p><p class="callout-body">El taller de evaluación abre el calendario de marzo.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Destacada · con CTA</span>
+        <div class="callout callout-highlight"><p class="callout-title">Destacado del mes</p><p class="callout-body">El taller de evaluación abre el calendario de marzo.</p><a class="btn btn-tertiary callout-cta" href="#">Inscribirme</a></div>
+      </div>
+    </div>
+
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Informativa · sin CTA</span>
+        <div class="callout callout-info"><p class="callout-title">Inscripciones abiertas</p><p class="callout-body">El formulario cierra el viernes 30 a las 18:00.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Informativa · con CTA</span>
+        <div class="callout callout-info"><p class="callout-title">Inscripciones abiertas</p><p class="callout-body">El formulario cierra el viernes 30 a las 18:00.</p><a class="btn btn-tertiary callout-cta" href="#">Inscribirme</a></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Exitosa · sin CTA</span>
+        <div class="callout callout-success"><p class="callout-title">Tu inscripción quedó confirmada</p><p class="callout-body">Te enviamos el comprobante a tu correo.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Exitosa · con CTA</span>
+        <div class="callout callout-success"><p class="callout-title">Tu inscripción quedó confirmada</p><p class="callout-body">Te enviamos el comprobante a tu correo.</p><a class="btn btn-tertiary callout-cta" href="#">Ver comprobante</a></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Advertencia · sin CTA</span>
+        <div class="callout callout-warning"><p class="callout-title">La sesión cambió de sala</p><p class="callout-body">Nos vemos en el Aula 2 del segundo piso.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Advertencia · con CTA</span>
+        <div class="callout callout-warning"><p class="callout-title">La sesión cambió de sala</p><p class="callout-body">Nos vemos en el Aula 2 del segundo piso.</p><a class="btn btn-tertiary callout-cta" href="#">Ver programa</a></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Destacada · sin CTA</span>
+        <div class="callout callout-highlight"><p class="callout-title">Destacado del mes</p><p class="callout-body">El taller de evaluación abre el calendario de marzo.</p></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Destacada · con CTA</span>
+        <div class="callout callout-highlight"><p class="callout-title">Destacado del mes</p><p class="callout-body">El taller de evaluación abre el calendario de marzo.</p><a class="btn btn-tertiary callout-cta" href="#">Inscribirme</a></div>
+      </div>
+    </div>
+
+    <p class="hint">Cada variante repite la pareja de tokens de su <code>Alert</code> equivalente: <code>--info-surface-foreground</code> sobre <code>--info-surface</code> (4.53:1 en claro, 9.35:1 en oscuro), <code>--success-surface-foreground</code> sobre <code>--success-surface</code> (6.55:1 y 9.78:1), <code>--warning-foreground</code> sobre <code>--warning</code> (5.13:1 y 9.38:1) y <code>--highlight-foreground</code> sobre <code>--highlight</code> (11.52:1 en ambos temas). El filete de 4 px va en <code>--info</code>, <code>--success-surface-foreground</code>, <code>--warning-foreground</code> y <code>--highlight-strong</code>, y el borde de 1 px de la superficie sigue en los otros lados: el filete no reemplaza al borde.</p>
+    <p class="hint">Un callout es contenido de página, no es un mensaje efímero: no lleva <code>role="alert"</code>, no se descarta y no se anuncia como región viva. Para avisos de estado o de error está <code>Alert</code>; el callout no tiene botón de cierre ni temporizador.</p>
+
+    <ul class="component-tokens">
+      <li><code>--info</code></li>
+      <li><code>--info-surface</code></li>
+      <li><code>--info-surface-foreground</code></li>
+      <li><code>--success-surface</code></li>
+      <li><code>--success-surface-foreground</code></li>
+      <li><code>--warning</code></li>
+      <li><code>--warning-foreground</code></li>
+      <li><code>--highlight</code></li>
+      <li><code>--highlight-foreground</code></li>
+      <li><code>--highlight-strong</code></li>
+      <li><code>--radius-md</code></li>
+      <li><code>--text-sm</code></li>
+      <li><code>--tertiary</code></li>
+      <li><code>--tertiary-foreground</code></li>
+      <li><code>--tertiary-border</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">21 · Editorial</span>
+    <span class="eyebrow">22 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1768,7 +1875,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">22 · Tema oscuro</span>
+    <span class="eyebrow">23 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>
