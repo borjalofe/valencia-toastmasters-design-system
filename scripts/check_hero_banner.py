@@ -438,7 +438,8 @@ def main() -> int:
     check(numbers == list(range(1, len(numbers) + 1)), "eyebrows rise 01..N without gaps", f"eyebrows out of order: {numbers}")
     labels = dict((int(n), label) for n, label in eyebrows)
     check(labels.get(18) == "Bloques" and labels.get(19) == "Bloques", "site header and hero share the Bloques eyebrow", "eyebrows 18 and 19 must both be Bloques")
-    check(labels.get(20) == "Editorial" and labels.get(21) == "Tema oscuro", "editorial and dark theme close the artboard", "eyebrows 20 and 21 must be Editorial and Tema oscuro")
+    last = max(numbers) if numbers else 0
+    check(labels.get(last - 1) == "Editorial" and labels.get(last) == "Tema oscuro", "editorial and dark theme close the artboard", "the last two eyebrows must be Editorial and Tema oscuro")
 
     print("9. scrim contrast measured from the tokens")
     table = token_table()

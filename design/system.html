@@ -344,6 +344,15 @@
   .hero-cta{display:inline-flex; min-block-size:2.75rem; align-items:center; justify-content:center; padding-inline:1.5rem; border:1px solid var(--tertiary-border); border-radius:var(--radius-pill); background:var(--tertiary); color:var(--tertiary-foreground); font-size:var(--text-lg); font-weight:500; line-height:1; white-space:nowrap; text-decoration:none; cursor:pointer}
   .hero-cta:hover{background:var(--secondary)}
   .hero-cta:focus-visible{outline:3px solid var(--ring); outline-offset:2px}
+  .stat-block{display:grid; gap:var(--space-grid-gutter); grid-template-columns:1fr}
+  .stat-block--one{grid-template-columns:1fr}
+  .stat-block--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-block--three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat-block--right .stat{text-align:right}
+  .stat-block--left .stat{text-align:left}
+  .stat{min-inline-size:0; border-block-start:1px solid var(--primary); padding-block-start:var(--space-card-stack)}
+  .stat-value{display:block; font-family:var(--font-display); font-size:var(--text-7xl); line-height:1; color:var(--foreground)}
+  .stat-label{display:block; margin-block-start:var(--space-control-y); font-size:var(--text-sm); letter-spacing:var(--tracking-wide); color:var(--foreground); overflow-wrap:anywhere}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -404,7 +413,7 @@
   .btn-yellow:hover{background:#e8d05a}
   footer{padding:2rem 0; font-size:var(--text-caption); color:var(--muted-foreground)}
 
-  @media (max-width:900px){.cols-4,.cols-3,.cols-6{grid-template-columns:repeat(2,1fr)} .cols-2{grid-template-columns:1fr}}
+  @media (max-width:900px){.cols-4,.cols-3,.cols-6{grid-template-columns:repeat(2,1fr)} .cols-2{grid-template-columns:1fr} .stat-block--two,.stat-block--three{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important}
   }
@@ -1674,8 +1683,83 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+  <section class="component-section" id="stat-block">
+    <span class="eyebrow">20 · Bloques</span>
+    <h2>StatBlock</h2>
+    <p class="component-section-desc">Cifra destacada en <code>--text-7xl</code> con <code>--font-display</code>, etiqueta en <code>--text-sm</code> con <code>--tracking-wide</code> y filete superior en <code>--primary</code>. Las dos variantes del sitio de referencia: <code>stat-block-l</code> alinea la celda a la izquierda y <code>stat-block-r</code> a la derecha. La grilla es una columna, dos desde <code>md</code> y tres desde <code>lg</code>.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Una columna · izquierda (stat-block-l)</span>
+        <div class="stat-block stat-block--one stat-block--left"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Una columna · derecha (stat-block-r)</span>
+        <div class="stat-block stat-block--one stat-block--right"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Dos columnas · izquierda (stat-block-l)</span>
+        <div class="stat-block stat-block--two stat-block--left"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Dos columnas · derecha (stat-block-r)</span>
+        <div class="stat-block stat-block--two stat-block--right"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Tres columnas · izquierda (stat-block-l) · cifra larga +12.000</span>
+        <div class="stat-block stat-block--three stat-block--left"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div><div class="stat"><span class="stat-value">18</span><span class="stat-label">Clubes en la provincia</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Tres columnas · derecha (stat-block-r) · cifra larga +12.000</span>
+        <div class="stat-block stat-block--three stat-block--right"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div><div class="stat"><span class="stat-value">18</span><span class="stat-label">Clubes en la provincia</span></div></div>
+      </div>
+    </div>
+
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Una columna · izquierda (stat-block-l)</span>
+        <div class="stat-block stat-block--one stat-block--left"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Una columna · derecha (stat-block-r)</span>
+        <div class="stat-block stat-block--one stat-block--right"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Dos columnas · izquierda (stat-block-l)</span>
+        <div class="stat-block stat-block--two stat-block--left"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Dos columnas · derecha (stat-block-r)</span>
+        <div class="stat-block stat-block--two stat-block--right"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Tres columnas · izquierda (stat-block-l) · cifra larga +12.000</span>
+        <div class="stat-block stat-block--three stat-block--left"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div><div class="stat"><span class="stat-value">18</span><span class="stat-label">Clubes en la provincia</span></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Tres columnas · derecha (stat-block-r) · cifra larga +12.000</span>
+        <div class="stat-block stat-block--three stat-block--right"><div class="stat"><span class="stat-value">+12.000</span><span class="stat-label">Personas formadas desde 2014</span></div><div class="stat"><span class="stat-value">48</span><span class="stat-label">Encuentros al año</span></div><div class="stat"><span class="stat-value">18</span><span class="stat-label">Clubes en la provincia</span></div></div>
+      </div>
+    </div>
+
+    <p class="hint">Con la cifra más larga de ejemplo (<code>+12.000</code>) la celda no desborda en <code>md</code>: la celda lleva <code>min-w-0</code>, la etiqueta <code>break-words</code> y la cifra entra en <code>--text-7xl</code> sin recorte. No hay tamaños en píxeles sueltos: todo sale de los tokens declarados.</p>
+    <p class="hint">No hay animación de conteo ni formateo automático de números: el valor entra como texto. Tampoco se incluye el fondo navy completo de la sección: <code>Card data-variant="navy"</code> cubre ese caso.</p>
+
+    <ul class="component-tokens">
+      <li><code>--text-7xl</code></li>
+      <li><code>--font-display</code></li>
+      <li><code>--text-sm</code></li>
+      <li><code>--tracking-wide</code></li>
+      <li><code>--primary</code></li>
+      <li><code>--space-grid-gutter</code></li>
+      <li><code>--space-card-stack</code></li>
+      <li><code>--space-control-y</code></li>
+      <li><code>--foreground</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">20 · Editorial</span>
+    <span class="eyebrow">21 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1684,7 +1768,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">21 · Tema oscuro</span>
+    <span class="eyebrow">22 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>

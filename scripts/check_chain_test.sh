@@ -33,6 +33,7 @@ printf '%s\n' "$out" | grep -q '^== separator contract =='
 printf '%s\n' "$out" | grep -q '^== breadcrumb contract =='
 printf '%s\n' "$out" | grep -q '^== site header contract =='
 printf '%s\n' "$out" | grep -q '^== hero banner contract =='
+printf '%s\n' "$out" | grep -q '^== stat block contract =='
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
@@ -98,6 +99,9 @@ grep -q 'sh scripts/site_header_type_test.sh' .github/workflows/verify-tokens.ym
 grep -q 'python3 scripts/check_hero_banner.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_hero_banner_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/hero_banner_type_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'python3 scripts/check_stat_block.py' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/check_stat_block_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/stat_block_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml
