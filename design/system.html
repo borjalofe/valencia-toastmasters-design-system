@@ -251,6 +251,16 @@
   .switch-thumb{inline-size:1rem; block-size:1rem; border-radius:50%; background:var(--brand-ink-900)}
   .switch-control[aria-checked="true"] .switch-thumb{transform:translateX(1rem); background:var(--primary-foreground)}
   .switch-control:disabled .switch-thumb{background:var(--muted-foreground)}
+
+  .alert{display:flex; align-items:flex-start; gap:.75rem; inline-size:100%; padding:1rem; border:1px solid; border-radius:var(--radius-md); font-size:.875rem}
+  .alert-info{border-color:var(--info-surface); background:var(--info-surface); color:var(--info-surface-foreground)}
+  .alert-success{border-color:var(--success-surface); background:var(--success-surface); color:var(--success-surface-foreground)}
+  .alert-warning{border-color:var(--warning); background:var(--warning); color:var(--warning-foreground)}
+  .alert-destructive{border-color:var(--destructive); background:var(--background); color:var(--destructive)}
+  .alert-icon{flex:none; margin-block-start:.125rem}
+  .alert-body{min-inline-size:0}
+  .alert-title{font-weight:600; line-height:1.35}
+  .alert-description{margin-block-start:.25rem; line-height:1.6}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -1077,8 +1087,65 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
+  <section class="component-section" id="alert">
+    <span class="eyebrow">12 · Retroalimentación</span>
+    <h2>Alert</h2>
+    <p class="component-section-desc">Un mensaje persistente dentro de la página, no un toast: queda donde el lector puede volver a leerlo y en v0.1 no se descarta ni se apaga solo. Son cuatro variantes, una por severidad: <code>info</code>, <code>success</code> y <code>warning</code> son superficies teñidas con su propio par de texto, y <code>destructive</code> es la única con borde, dibujada con <code>--destructive</code> como borde y como texto sobre <code>--background</code>. La severidad decide la región viva: <code>destructive</code> se anuncia con <code>role="alert"</code> al montar y las otras tres con <code>role="status"</code>, que espera una pausa. El icono es opcional y nunca carga el significado solo: cuando hay icono, el componente exige un <code>iconLabel</code> que nombra el envoltorio como imagen.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Info</span>
+        <div class="alert alert-info" role="status"><span class="alert-icon" role="img" aria-label="Información"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span><div class="alert-body"><p class="alert-title">Inscripciones abiertas</p><p class="alert-description">El formulario cierra el viernes 30 a las 18:00.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Success</span>
+        <div class="alert alert-success" role="status"><span class="alert-icon" role="img" aria-label="Confirmado"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 7"/></svg></span><div class="alert-body"><p class="alert-title">Tu inscripción quedó confirmada</p><p class="alert-description">Te enviamos el comprobante a tu correo.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Warning</span>
+        <div class="alert alert-warning" role="status"><span class="alert-icon" role="img" aria-label="Atención"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span><div class="alert-body"><p class="alert-title">La sesión cambió de sala</p><p class="alert-description">Nos vemos en el Aula 2 del segundo piso.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Destructive</span>
+        <div class="alert alert-destructive" role="alert"><span class="alert-icon" role="img" aria-label="Error"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg></span><div class="alert-body"><p class="alert-title">No pudimos guardar el formulario</p><p class="alert-description">Revisá los campos marcados y volvé a intentar.</p></div></div>
+      </div>
+    </div>
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Info</span>
+        <div class="alert alert-info" role="status"><span class="alert-icon" role="img" aria-label="Información"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></span><div class="alert-body"><p class="alert-title">Inscripciones abiertas</p><p class="alert-description">El formulario cierra el viernes 30 a las 18:00.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Success</span>
+        <div class="alert alert-success" role="status"><span class="alert-icon" role="img" aria-label="Confirmado"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 7"/></svg></span><div class="alert-body"><p class="alert-title">Tu inscripción quedó confirmada</p><p class="alert-description">Te enviamos el comprobante a tu correo.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Warning</span>
+        <div class="alert alert-warning" role="status"><span class="alert-icon" role="img" aria-label="Atención"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg></span><div class="alert-body"><p class="alert-title">La sesión cambió de sala</p><p class="alert-description">Nos vemos en el Aula 2 del segundo piso.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Destructive</span>
+        <div class="alert alert-destructive" role="alert"><span class="alert-icon" role="img" aria-label="Error"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><path d="M9 9l6 6"/></svg></span><div class="alert-body"><p class="alert-title">No pudimos guardar el formulario</p><p class="alert-description">Revisá los campos marcados y volvé a intentar.</p></div></div>
+      </div>
+    </div>
+
+    <p class="hint">El texto de <code>success</code> es <code>--success-surface-foreground</code>, derivado a <code>#2d5c30</code> sobre <code>#dff0d8</code> para llegar a 6.55:1; el verde Bootstrap crudo no alcanza el umbral y no se usa.</p>
+    <p class="hint">Sólo <code>destructive</code> lleva borde y se anuncia con <code>role="alert"</code>: las otras tres usan <code>role="status"</code>.</p>
+
+    <ul class="component-tokens">
+      <li><code>--info-surface</code></li>
+      <li><code>--info-surface-foreground</code></li>
+      <li><code>--success-surface</code></li>
+      <li><code>--success-surface-foreground</code></li>
+      <li><code>--warning</code></li>
+      <li><code>--warning-foreground</code></li>
+      <li><code>--destructive</code></li>
+      <li><code>--background</code></li>
+    </ul>
+  </section>
+
   <section>
-    <span class="eyebrow">12 · Componentes</span>
+    <span class="eyebrow">13 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -1173,7 +1240,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">13 · Editorial</span>
+    <span class="eyebrow">14 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1182,7 +1249,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">14 · Tema oscuro</span>
+    <span class="eyebrow">15 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>
