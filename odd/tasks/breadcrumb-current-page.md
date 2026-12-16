@@ -46,3 +46,5 @@ L3 (evidencia, verificación): `npm run check` exit 0: tokens 77, artboard 73 (1
 L4 (límite de slice): the harness reported 925 authored changed lines in 2 commits on `issue/17-breadcrumb` since `origin/main` (lock files excluded), past the ~400-line slice. The slice stays as two commits and the PR carries the whole issue; the boundary is recorded here for delivery.
 
 L5 (capturas pendientes): S8 asks for screenshots of the three trail cases, the `aria-current` attribute in the markup and the ratios of the three link states. They need a browser over `design/system.html`; still pending from the human, like #8-#16.
+
+L6 (decisión humana): `assess` on `2421d3cfe5460b06716dda5124615b5cf67d930c..d1d2cc8` returned `reviewDue: true` (`risk: medium`, `nativeRisk: high`, signals `executable_mode` and `process_boundary` on `scripts/breadcrumb_type_test.sh`, `shell_source` on `.github/workflows/verify-tokens.yml`, 14 files, 947 changed lines). The human chose `leave-unreviewed`; no lineage was opened and no review was started. The PR stays as published for a manual merge.
