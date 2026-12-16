@@ -283,3 +283,24 @@ jobs:
         # and the collapsed ellipsis pass, an href on the page item, which
         # renders a span, does not.
         run: sh scripts/breadcrumb_type_test.sh
+
+      - name: Check the site header contract
+        # The brand bar and gradient, the container and sticky layer, focus
+        # that the sticky header never obscures, navigation that opens on
+        # click and keys and never on hover, the block's own mobile disclosure
+        # with focus returned, the search from md, the three artboard states
+        # in both themes, the sheet rule and the block doc.
+        run: python3 scripts/check_site_header.py
+
+      - name: Test the site header contract check
+        # Proves the check fails on a lost gradient or bar, a lost sticky
+        # layer, a ring that vanishes on the brand gradient, a hover trigger,
+        # a disclosure that leaks focus, a later-version import and a broken
+        # artboard, sheet or doc.
+        run: sh scripts/check_site_header_test.sh
+
+      - name: Test that a navigation item without href is a compile error
+        # Compiles the shipped block four times on a copy: a nested submenu
+        # and a replaceable brand compile, an item without href and a header
+        # without items do not.
+        run: sh scripts/site_header_type_test.sh
