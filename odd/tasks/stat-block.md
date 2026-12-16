@@ -31,3 +31,5 @@ Issue #20 · rama `issue/20-stat-block` · spec canónica en el cuerpo del issue
 
 L1 (pedido): «mergeada, continúa con #20».
 L2 (nota): la variante `-l` alinea la celda a la izquierda y `-r` a la derecha (valor y etiqueta a la misma dirección de grilla); la grilla es `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` con `gap-[var(--space-grid-gutter)]`, el filete es `border-t` en `--primary` y la celda usa `min-w-0` con la etiqueta en `break-words` para que `+12.000` o una etiqueta larga no desborden en `md`. El artboard muestra las densidades con modificadores `.stat-block--one/--two/--three` y apila a una columna en el media query existente.
+
+L5 (decisión humana): ante `reviewDue: true` del `assess` sobre `2ff3ca5553d5a29cbc2d5b3d2f598b293ac6cc21`, el humano eligió dejar el PR #112 sin revisión nativa. No se abrió linaje ni se invocó `gentle_review_run`. Queda pendiente la evidencia humana de S11 (capturas de las tres densidades, el caso de cifra larga y la lista de tokens usados).
