@@ -289,6 +289,21 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 | Off thumb | `--brand-ink-900` on `--brand-surface-500` | `11.76:1` | `11.76:1` |
 | Focus | `--ring` ring, offset 2px | `6.14:1` | `11.17:1` |
 | Disabled thumb | `--muted-foreground` on `--muted` | `5.08:1` | `5.20:1` |
+- Alert: a persistent message inside the page, never a toast. It cannot be dismissed or timed out in v0.1, so nothing that matters is shown only briefly, and `sonner` is not used for it. There are four variants and no more, one per severity, each with its own token pair: `info` is `--info-surface-foreground` on `--info-surface`, `success` is `--success-surface-foreground` on `--success-surface`, `warning` keeps `#fffaba` with `#5e6b74` (`--warning-foreground` on `--warning`, 5.13:1) and `destructive` is the only outline: `--destructive` as border and as text on the page surface `--background`. `success` is derived, not raw: the Bootstrap green is too light to carry text, so the surface stays `#dff0d8` and the ink is `--success-surface-foreground`, `#2d5c30`, which reaches 6.55:1. Severity picks the live region: `destructive` mounts as `role="alert"` and the other three as `role="status"`, derived from the variant so a caller cannot announce a destructive message politely. The icon is optional from `lucide-react`, and when it is passed the type requires `iconLabel`, rendered as the accessible name of a `role="img"` wrapper, so the glyph never carries the severity alone.
+
+| Variant | Surface token | Ink token | Role |
+| --- | --- | --- | --- |
+| `info` | `--info-surface` | `--info-surface-foreground` | `status` |
+| `success` | `--success-surface` | `--success-surface-foreground` (derived from `#5cb85c` to `#2d5c30` for contrast) | `status` |
+| `warning` | `--warning` (`#fffaba`) | `--warning-foreground` (`#5e6b74`) | `status` |
+| `destructive` | `--background`, with `--destructive` as border | `--destructive` | `alert` |
+
+| Pair | Measured light | Measured dark |
+| --- | --- | --- |
+| Alert info text | `4.53:1` | `9.35:1` |
+| Alert success text | `6.55:1` | `9.78:1` |
+| Alert warning text | `5.13:1` | `9.38:1` |
+| Alert destructive text | `5.85:1` | `4.75:1` |
 - Radio groups: un grupo de radios, un nombre. Un grupo sin nombre es un montón de círculos: el tipo exige `aria-label` o `aria-labelledby` y el ejemplo del artboard que no lo tenga no se publica. Radix `RadioGroup` es la raíz con `role="radiogroup"` y es dueño del recorrido: las flechas mueven la selección y el foco juntos, y `Tab` entra y sale del grupo en una sola parada, porque sólo la opción marcada (o la primera si no hay ninguna) lleva `tabindex="0"`. Ningún `onKeyDown` propio compite con esa lógica. Cada ítem es el área táctil de 44 px y el círculo de 18 px va adentro, en `--input` sobre `--background`, con `--primary` en el borde y en el punto cuando está elegido y el par `--muted` / `--muted-foreground` cuando está deshabilitado, nunca por opacidad. Un grupo de radios no se convierte en un grupo de checkboxes ni en tarjetas seleccionables en v0.1.
 - Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
 - Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.

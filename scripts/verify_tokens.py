@@ -146,6 +146,9 @@ TEXT_PAIRS = [
     ("warning-foreground on warning", "warning-foreground", "warning", 4.5),
     ("info-foreground on info", "info-foreground", "info", 4.5),
     ("info-surface-foreground on info-surface", "info-surface-foreground", "info-surface", 4.5),
+    # The destructive alert draws its text on the page surface, not on a tinted
+    # one: the same token is the border and the ink.
+    ("alert destructive text on background", "destructive", "background", 4.5),
     ("highlight-foreground on highlight", "highlight-foreground", "highlight", 4.5),
     ("highlight-foreground on highlight-strong", "highlight-foreground", "highlight-strong", 4.5),
     ("link on background", "link", "background", 4.5),
@@ -201,6 +204,12 @@ DARK_PAIRS = [
     # disabled field, which inverts the pair: muted-foreground on muted.
     ("dark input on muted", "input", "muted", 3.0),
     ("dark muted-foreground on muted", "muted-foreground", "muted", 4.5),
+    # The four alert variants keep their text pairs above 4.5:1 in the dark
+    # theme too, where each surface is its own colour and not the light tint.
+    ("dark alert info text on info-surface", "info-surface-foreground", "info-surface", 4.5),
+    ("dark alert success text on success-surface", "success-surface-foreground", "success-surface", 4.5),
+    ("dark alert warning text on warning", "warning-foreground", "warning", 4.5),
+    ("dark alert destructive text on background", "destructive", "background", 4.5),
     ("dark switch thumb on checked track", "primary-foreground", "primary", 3.0),
     ("dark switch thumb on off track", "brand-ink-900", "brand-surface-500", 3.0),
 ]
