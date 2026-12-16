@@ -43,3 +43,4 @@ L3 (evidencia, checks): `npm run check` exit 0 (`all available checks passed`), 
 L4 (evidencia, dependencia): `@radix-ui/react-separator` was not in `package.json`; `npm install --save @radix-ui/react-separator` added it. `registry/ui/separator.tsx` is the only consumer; the lock file is the only other change.
 
 L5 (capturas pendientes): S7 asks for screenshots of the three cases and the ARIA attributes of the semantic sample. They need a browser over `design/system.html`; still pending from the human, like #8-#15.
+L6 (decisión humana): `assess` on `3b76b89..c9c8993` returned `reviewDue: true` (`risk: medium`, `nativeRisk: high`, signals `process_boundary` on `scripts/check.sh`, `shell_source` on `.github/workflows/verify-tokens.yml`, `executable_mode` on `scripts/check_separator_test.sh`). The human chose `leave-unreviewed`; no lineage was opened and no review was started. The PR stays as published for a manual merge.
