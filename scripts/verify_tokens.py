@@ -151,6 +151,7 @@ TEXT_PAIRS = [
     ("alert destructive text on background", "destructive", "background", 4.5),
     ("highlight-foreground on highlight", "highlight-foreground", "highlight", 4.5),
     ("highlight-foreground on highlight-strong", "highlight-foreground", "highlight-strong", 4.5),
+    ("badge maroon foreground on maroon", "brand-surface-0", "brand-maroon-500", 4.5),
     ("link on background", "link", "background", 4.5),
     ("link-hover on background", "link-hover", "background", 4.5),
     ("link-visited on background", "link-visited", "background", 4.5),
@@ -211,6 +212,8 @@ DARK_PAIRS = [
     ("dark alert warning text on warning", "warning-foreground", "warning", 4.5),
     ("dark alert destructive text on background", "destructive", "background", 4.5),
     ("dark switch thumb on checked track", "primary-foreground", "primary", 3.0),
+    ("dark highlight-foreground on highlight", "highlight-foreground", "highlight", 4.5),
+    ("dark badge maroon foreground on maroon", "brand-surface-0", "brand-maroon-500", 4.5),
     ("dark switch thumb on off track", "brand-ink-900", "brand-surface-500", 3.0),
 ]
 
