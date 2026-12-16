@@ -195,3 +195,20 @@ jobs:
         # Compiles the shipped component three times on a copy: with either
         # name prop it passes, with neither tsc reports the missing name.
         run: sh scripts/switch_type_test.sh
+
+      - name: Check the alert contract
+        # Four variants, one token pair each, no dismiss or timer, a role
+        # derived from the severity, a named icon, the artboard samples in both
+        # themes and the four pairs measured per theme.
+        run: python3 scripts/check_alert.py
+
+      - name: Test the alert contract check
+        # Proves the check fails on a fifth variant, a lost token, the raw
+        # Bootstrap green, opacity, a dismiss handler, a hardcoded role, a
+        # nameless icon, a broken sample, wrong CSS and unmeasured contrast.
+        run: sh scripts/check_alert_test.sh
+
+      - name: Test that a nameless alert icon is a compile error
+        # Compiles the shipped component three times on a copy: a destructive
+        # alert and a named icon pass, an icon without iconLabel does not.
+        run: sh scripts/alert_type_test.sh
