@@ -20,13 +20,15 @@ Issue: borjalofe/valencia-toastmasters-design-system#14 · Spec: the issue body 
 
 | ID | Task | Specs | Route | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | Branch, trace and task file | S1 | inline | pendiente |
-| T2 | registry/ui/card.tsx | S1, S2, S3 | inline | pendiente |
-| T3 | Artboard #card section and CSS | S1, S3 | inline | pendiente |
-| T4 | check_card.py, fixtures, type test, chain | S3, S6 | inline | pendiente |
-| T5 | design/system.md rule, docs/card.md, fidelity plan | S5 | inline | pendiente |
-| T6 | Verification, slice and PR | S3, S4, S6 | inline | pendiente |
+| T1 | Branch, trace and task file | S1 | inline | `238d3c0` |
+| T2 | registry/ui/card.tsx | S1, S2, S3 | inline | `238d3c0` |
+| T3 | Artboard #card section and CSS | S1, S3 | inline | `238d3c0` |
+| T4 | check_card.py, fixtures, type test, chain | S3, S6 | inline | `c14a1aa` |
+| T5 | design/system.md rule, docs/card.md, fidelity plan | S5 | inline | `60f4950` |
+| T6 | Verification, slice and PR | S3, S4, S6 | inline | `c14a1aa` |
 
 ## Log
 
 L1. Usuario: «mergeada, continúa con #14».
+L2. Slice: 976 authored changed lines in 3 commits on `issue/14-card` since `daa6538` (`238d3c0` componente, artboard y hoja; `60f4950` docs; `c14a1aa` chequeos). Pasado el slice de ~400 líneas porque la sección del artboard trae matriz clara y oscura para cinco muestras cada una; queda registrado acá en vez de partir un componente en dos ramas.
+L3. Evidencia observada: `python3 scripts/verify_tokens.py` exit 0 (74 checks), `python3 scripts/check_artboard.py` exit 0 (58 checks, 16 eyebrows), `python3 scripts/check_card.py` exit 0 (65 checks), `sh scripts/check_card_test.sh` 35 casos 0 fallos, `sh scripts/card_type_test.sh` 3 casos 0 fallos, `sh scripts/check_chain_test.sh` OK, `sh scripts/check_artboard_test.sh` OK, `sh scripts/verify_tokens_test.sh` 8 casos 0 fallos, `npm run check` exit 0. Las capturas de reposo y hover con los valores computados de `box-shadow` y `transform` quedan pendientes: piden navegador y esta sesión no tiene.
