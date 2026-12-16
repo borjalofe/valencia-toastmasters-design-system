@@ -32,3 +32,5 @@ L1 (pedido): «mergeada, continúa con #21».
 L2 (evidencia): worker en rama `issue/21-callout`; `npm run check` exit 0 (tokens 77, artboard 93, callout 176, fixtures 30/0, tipo 7/0, cadena OK). RED observado antes de la implementación en `check_callout.py` (exit 1) y `callout_type_test.sh` (exit 1).
 
 L3 (límite de slice): 986 líneas autoradas en 3 commits (`37d8ca9`, `6126670`, `bbe122e`), por encima del slice de ~400. Registrado para elegir la forma de entrega al publicar.
+
+L4 (decisión humana): ante `reviewDue: true` del `assess` sobre `43ed312e62fadac43b1dcbc1883644327f6d0451`, el humano eligió dejar el PR #113 sin revisión nativa. No se abrió linaje ni se invocó `gentle_review_run`. Queda pendiente la evidencia humana de S7 (matriz de variantes por tema, ratios por pareja y salida de `npm run check` como capturas).
