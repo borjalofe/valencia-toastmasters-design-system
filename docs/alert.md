@@ -35,7 +35,7 @@ Un `role="alert"` interrumpe al lector en el momento en que el mensaje aparece; 
 
 ## El icono nunca carga el significado solo
 
-El icono es opcional y viene de `lucide-react`. Cuando se pasa `icon`, el tipo también exige `iconLabel`: el envoltorio es `role="img"` con `aria-label={iconLabel}` y el glifo adentro queda oculto. Un icono sin nombre no compila.
+El icono es opcional y es un `ReactNode` que inyecta quien lo usa, por ejemplo un icono de `lucide-react`. Cuando se pasa `icon`, el tipo también exige `iconLabel`: el envoltorio es `role="img"` con `aria-label={iconLabel}` y el glifo adentro queda oculto. Un icono sin nombre no compila.
 
 ```tsx
 <Alert
