@@ -173,7 +173,7 @@ Gate G3 closed: the club holds no licence for Gotham A/B or Chaparral Pro, so In
 
 | Token | Value | Usage | Evidence |
 | --- | --- | --- | --- |
-| `--shadow-card` | `0 3px 6px rgb(0 0 0 / 0.16), 0 3px 6px rgb(0 0 0 / 0.23)` | Resting card elevation | E1 `homepage.css .card-white-pad-0` |
+| `--shadow-card` | `0 3px 6px rgb(0 0 0 / 0.16), 0 3px 6px rgb(0 0 0 / 0.23)` | Card hover elevation | E1 `homepage.css .card-white-pad-0` |
 | `--shadow-list` | `2px 2px 5px rgb(0 0 0 / 0.1)` | Resting list row | E1 `Site.css .itemList.barStyle a` |
 | `--shadow-list-hover` | `2px 4px 7px rgb(0 0 0 / 0.3)` | List row hover | E1 `Site.css .itemList.barStyle a:hover` |
 | `--shadow-table` | `0 2px 4px rgb(0 0 0 / 0.2)` | Stacked table on mobile | E1 `Site.css .contentBox .table` |
@@ -305,7 +305,12 @@ Tailwind v4 defaults are kept so shadcn components behave as documented. The map
 | Alert warning text | `5.13:1` | `9.38:1` |
 | Alert destructive text | `5.85:1` | `4.75:1` |
 - Radio groups: un grupo de radios, un nombre. Un grupo sin nombre es un montón de círculos: el tipo exige `aria-label` o `aria-labelledby` y el ejemplo del artboard que no lo tenga no se publica. Radix `RadioGroup` es la raíz con `role="radiogroup"` y es dueño del recorrido: las flechas mueven la selección y el foco juntos, y `Tab` entra y sale del grupo en una sola parada, porque sólo la opción marcada (o la primera si no hay ninguna) lleva `tabindex="0"`. Ningún `onKeyDown` propio compite con esa lógica. Cada ítem es el área táctil de 44 px y el círculo de 18 px va adentro, en `--input` sobre `--background`, con `--primary` en el borde y en el punto cuando está elegido y el par `--muted` / `--muted-foreground` cuando está deshabilitado, nunca por opacidad. Un grupo de radios no se convierte en un grupo de checkboxes ni en tarjetas seleccionables en v0.1.
-- Cards: rest state is a `--border` outline; `--shadow-card` is the hover state. The reference site ships the heavy elevation at rest and a `scale(1.03)` hover, which double-moves the surface.
+- Card: a bordered surface that lifts on hover. At rest the card carries no shadow at all: the edge is `--border` and the surface is `--background`, so a grid of cards reads as boxes instead of a stack of shadows. `--shadow-card` arrives on hover together with a 2 px rise, `translateY(-2px)`, over `--duration-base` and `--ease-in-out`; the transform moves what is painted and leaves layout alone, so no neighbour is pushed and no line of text is re-wrapped. The reference site's hard shadow at rest and `scale(1.03)` on hover are both left out: the deviation is declared in the fidelity plan, `docs/design-system-brief.md` section 7. `data-variant="navy"` paints the navy panel of the reference site: `--info` as the surface and `--info-foreground` as the text, the same pair as the `info` button, and its description keeps that pair instead of dropping to `--muted-foreground`, which would fall to `1.95:1` on navy.
+
+| Variant | Surface | Ink | Light | Dark |
+| --- | --- | --- | --- | --- |
+| `default` | `--background` on `--border` | `--foreground` (description `--muted-foreground`) | `15.52:1` | `13.63:1` |
+| `navy` | `--info` | `--info-foreground` | `10.80:1` | `6.77:1` |
 - Focus: one ring, solid, 3px, offset 2px, `--ring`. This is the reference site's own live rule; the `4px dashed black` line above it in the same block is overridden by the next declaration.
 - Uppercase is a label style with `--tracking-caps`, never body text. The reference site uppercases page titles, table heads, hero headlines and eyebrows.
 - Editorial serif is reserved for long-form article bodies. UI never uses it.

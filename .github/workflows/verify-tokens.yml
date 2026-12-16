@@ -212,3 +212,19 @@ jobs:
         # Compiles the shipped component three times on a copy: a destructive
         # alert and a named icon pass, an icon without iconLabel does not.
         run: sh scripts/alert_type_test.sh
+
+      - name: Check the card contract
+        # Rest without shadow, hover with --shadow-card and a 2 px rise,
+        # the navy panel, the artboard cases in both themes and the pairs.
+        run: python3 scripts/check_card.py
+
+      - name: Test the card contract check
+        # Proves the check fails on a third variant, a rest shadow, a scaled
+        # hover, a lost navy token, a broken sample, wrong CSS and unmeasured
+        # contrast.
+        run: sh scripts/check_card_test.sh
+
+      - name: Test that an unknown card variant is a compile error
+        # Compiles the shipped component three times on a copy: a plain card
+        # and a navy panel pass, a variant nobody ships does not.
+        run: sh scripts/card_type_test.sh

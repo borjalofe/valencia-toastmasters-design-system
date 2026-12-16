@@ -261,6 +261,17 @@
   .alert-body{min-inline-size:0}
   .alert-title{font-weight:600; line-height:1.35}
   .alert-description{margin-block-start:.25rem; line-height:1.6}
+  .card{display:flex; flex-direction:column; gap:1rem; inline-size:100%; padding:1.5rem; border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--background); color:var(--foreground); transition:box-shadow var(--duration-base) var(--ease-in-out), transform var(--duration-base) var(--ease-in-out)}
+  .card:hover, .card.is-hover{transform:translateY(-2px); box-shadow:var(--shadow-card)}
+  .card[data-variant="navy"]{border-color:var(--info); background:var(--info); color:var(--info-foreground)}
+  .card-header{display:flex; flex-direction:column; gap:.375rem}
+  .card-title{font-size:1.125rem; font-weight:600; line-height:1.35}
+  .card-description{font-size:.875rem; color:var(--muted-foreground)}
+  .card[data-variant="navy"] .card-description{color:var(--info-foreground)}
+  .card-content{flex:1; font-size:.875rem; line-height:1.6}
+  .card-media{border-radius:var(--radius-md); overflow:hidden; background:var(--muted)}
+  .card-media svg{display:block; inline-size:100%; block-size:auto}
+  .card-footer{display:flex; align-items:center; gap:.75rem}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -1144,8 +1155,72 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
-  <section>
+  <section class="component-section" id="card">
     <span class="eyebrow">13 · Componentes</span>
+    <h2>Card</h2>
+    <p class="component-section-desc">Una superficie con borde que se eleva en hover. En reposo no tiene sombra: el borde es <code>--border</code> y la superficie es la página, así una grilla de tarjetas se lee como cajas y no como una pila de sombras. La elevación llega en hover con <code>--shadow-card</code> y una subida de 2 px, y llega sin tocar la caja: <code>translateY(-2px)</code> mueve lo pintado, no lo maquetado, así ningún vecino se corre y ninguna línea se recompone. La variante <code>data-variant="navy"</code> pinta el panel navy del sitio de referencia con <code>--info</code> y <code>--info-foreground</code>, el mismo par del botón <code>info</code>.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Simple</span>
+        <div class="card" data-variant="default"><div class="card-header"><h3 class="card-title">Reunión de práctica</h3><p class="card-description">Todos los martes a las 19:00 en el Aula 2.</p></div><div class="card-content"><p>Abrimos con una ronda de discursos de dos minutos y cerramos con evaluación.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Con imagen</span>
+        <div class="card" data-variant="default"><div class="card-content"><div class="card-media"><svg viewBox="0 0 320 160" role="img" aria-label="Foto de la última sesión"><rect width="320" height="160" fill="var(--brand-surface-200)"/><circle cx="248" cy="44" r="18" fill="var(--brand-gold-400)"/><path d="M0 160l96-72 64 44 48-32 112 60z" fill="var(--brand-navy-700)"/></svg></div><h3 class="card-title">La sesión en fotos</h3><p>Así se vio el taller de evaluación del sábado.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Con acciones</span>
+        <div class="card" data-variant="default"><div class="card-header"><h3 class="card-title">Inscripción al taller</h3><p class="card-description">Cierra el viernes 30 a las 18:00.</p></div><div class="card-content"><p>Cupo para veinte participantes, sin costo.</p></div><div class="card-footer"><a class="btn btn-default" href="#">Inscribirme</a><a class="btn btn-ghost" href="#">Ver detalle</a></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Navy</span>
+        <div class="card" data-variant="navy"><div class="card-header"><h3 class="card-title">Panel de la sede</h3><p class="card-description">Información de contacto del club.</p></div><div class="card-content"><p>Escribinos a la mesa directiva para visitar una reunión.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Hover</span>
+        <div class="card is-hover" data-variant="default"><div class="card-header"><h3 class="card-title">En hover</h3><p class="card-description">Sombra <code>--shadow-card</code> y subida de 2 px.</p></div><div class="card-content"><p>El tamaño del texto y la caja no cambian.</p></div></div>
+      </div>
+    </div>
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Simple</span>
+        <div class="card" data-variant="default"><div class="card-header"><h3 class="card-title">Reunión de práctica</h3><p class="card-description">Todos los martes a las 19:00 en el Aula 2.</p></div><div class="card-content"><p>Abrimos con una ronda de discursos de dos minutos y cerramos con evaluación.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Con imagen</span>
+        <div class="card" data-variant="default"><div class="card-content"><div class="card-media"><svg viewBox="0 0 320 160" role="img" aria-label="Foto de la última sesión"><rect width="320" height="160" fill="var(--brand-surface-200)"/><circle cx="248" cy="44" r="18" fill="var(--brand-gold-400)"/><path d="M0 160l96-72 64 44 48-32 112 60z" fill="var(--brand-navy-700)"/></svg></div><h3 class="card-title">La sesión en fotos</h3><p>Así se vio el taller de evaluación del sábado.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Con acciones</span>
+        <div class="card" data-variant="default"><div class="card-header"><h3 class="card-title">Inscripción al taller</h3><p class="card-description">Cierra el viernes 30 a las 18:00.</p></div><div class="card-content"><p>Cupo para veinte participantes, sin costo.</p></div><div class="card-footer"><a class="btn btn-default" href="#">Inscribirme</a><a class="btn btn-ghost" href="#">Ver detalle</a></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Navy</span>
+        <div class="card" data-variant="navy"><div class="card-header"><h3 class="card-title">Panel de la sede</h3><p class="card-description">Información de contacto del club.</p></div><div class="card-content"><p>Escribinos a la mesa directiva para visitar una reunión.</p></div></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Hover</span>
+        <div class="card is-hover" data-variant="default"><div class="card-header"><h3 class="card-title">En hover</h3><p class="card-description">Sombra <code>--shadow-card</code> y subida de 2 px.</p></div><div class="card-content"><p>El tamaño del texto y la caja no cambian.</p></div></div>
+      </div>
+    </div>
+
+    <p class="hint">La desviación está declarada en el plan de fidelidad: la sombra fuerte en reposo y el <code>scale(1.03)</code> del sitio original quedan afuera, porque la primera ensucia la grilla y el segundo cambia los cortes de línea a mitad del hover.</p>
+    <p class="hint">Navy usa <code>--info-foreground</code> sobre <code>--info</code>: 10.80:1 en claro y 6.77:1 en oscuro, el mismo par auditado del botón <code>info</code>.</p>
+
+    <ul class="component-tokens">
+      <li><code>--border</code></li>
+      <li><code>--shadow-card</code></li>
+      <li><code>--radius-lg</code></li>
+      <li><code>--background</code></li>
+      <li><code>--info</code></li>
+      <li><code>--info-foreground</code></li>
+      <li><code>--muted-foreground</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">14 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -1240,7 +1315,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">14 · Editorial</span>
+    <span class="eyebrow">15 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1249,7 +1324,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">15 · Tema oscuro</span>
+    <span class="eyebrow">16 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>

@@ -34,6 +34,7 @@ step "checkbox contract" python3 scripts/check_checkbox.py
 step "radio group contract" python3 scripts/check_radio_group.py
 step "switch contract" python3 scripts/check_switch.py
 step "alert contract" python3 scripts/check_alert.py
+step "card contract" python3 scripts/check_card.py
 
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
@@ -41,12 +42,14 @@ if [ -x node_modules/.bin/tsc ]; then
   step "radio group type" sh scripts/radio_group_type_test.sh
   step "switch type" sh scripts/switch_type_test.sh
   step "alert type" sh scripts/alert_type_test.sh
+  step "card type" sh scripts/card_type_test.sh
 else
   printf '\n== types == skipped: no local tsc, run npm ci first\n'
   printf '\n== label type == skipped: no local tsc, run npm ci first\n'
   printf '\n== radio group type == skipped: no local tsc, run npm ci first\n'
   printf '\n== switch type == skipped: no local tsc, run npm ci first\n'
   printf '\n== alert type == skipped: no local tsc, run npm ci first\n'
+  printf '\n== card type == skipped: no local tsc, run npm ci first\n'
 fi
 
 if [ -x node_modules/.bin/shadcn ]; then
