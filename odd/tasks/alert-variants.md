@@ -19,13 +19,19 @@ Rama `issue/13-alert`. La especificación es el cuerpo del issue #13; abajo se c
 
 | Task | Specs | Route | Commit |
 | --- | --- | --- | --- |
-| T1 dependency, trace and branch | S1 | inline | pendiente |
-| T2 registry/ui/alert.tsx | S1, S3, S6, S7 | inline | pendiente |
-| T3 artboard #alert section and CSS | S2, S4 | inline | pendiente |
-| T4 pairs, check_alert.py, fixtures, chain | S5, S8, S10 | inline | pendiente |
-| T5 design/system.md table and docs/alert.md | S9 | inline | pendiente |
-| T6 verification, slice and PR | S8, S10 | inline | pendiente |
+| T1 dependency, trace and branch | S1 | inline | `32bad86` (base), rama `issue/13-alert` |
+| T2 registry/ui/alert.tsx | S1, S3, S6, S7 | inline | `7fb1c9c` |
+| T3 artboard #alert section and CSS | S2, S4 | inline | `7fb1c9c` |
+| T4 pairs, check_alert.py, fixtures, chain | S5, S8, S10 | inline | `a4c6f0c` |
+| T5 design/system.md table and docs/alert.md | S9 | inline | `7fb1c9c` |
+| T6 verification, slice and PR | S8, S10 | inline | commit de evidencia |
 
 ## Log
 
 L1. Usuario: «mergeada, continúa con #13» — cuerpo del issue #13 (V01-13) como especificación.
+
+L2. Decisión de implementación: el icono se tipa como `React.ReactNode` y el componente no importa `lucide-react`, para no sumar una dependencia de ejecución que ningún test ejercita; `lucide-react` queda documentado como la fuente de los iconos y el artboard dibuja SVG en línea porque es HTML estático. El tipo exige `iconLabel` cuando hay `icon` y el envoltorio es `role="img"` con `aria-label`, así el glifo nunca carga el significado solo.
+
+L3. Slice: 948 líneas cambiadas en 2 commits sobre `issue/13-alert`, por encima del slice de ~400. Se entrega como un PR único que cierra #13, igual que #11 y #12: los dos commits separan el componente y su documentación (`7fb1c9c`) del contrato y su cadena de checks (`a4c6f0c`).
+
+L4. Evidencia: `npm run check` exit 0 (tokens 74, artboard 53, button 37, input 37, textarea 48, label 40, select 87, checkbox 72, radio group 94, switch 109, alert 71, tipos 2+3+3+3, registry build skipped); `sh scripts/check_alert_test.sh` 32 casos, 0 fallos; `sh scripts/check_alert_type_test.sh` 3 casos, 0 fallos; `sh scripts/check_chain_test.sh` OK; `sh scripts/check_artboard_test.sh` OK; `sh scripts/check_switch_test.sh` 35 casos, 0 fallos. Ratios medidos: info 4.53/9.35, success 6.55/9.78, warning 5.13/9.38, destructive 5.85/4.75. `git status --porcelain` vacío antes de commitear y después.
