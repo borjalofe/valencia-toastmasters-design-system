@@ -40,3 +40,5 @@ S10. **Evidencia** verbatim: «Capturas de los tres estados por tema, la secuenc
 L1 (usuario): «mergeada, continúa con #18»
 
 L2 (nota): `check_artboard.py` ya descubre `registry/blocks/<slug>/`, así que la sección `#site-header` cubre el bloque sin tocar el checker del artboard. `npx shadcn@latest build` queda fuera de este issue: el registro se crea en V01-24 y `scripts/check.sh` ya imprime el skip de `registry build`.
+
+L5 (decisión humana): ante `reviewDue: true` del `assess` sobre `544f19028ca84013a9f98406a1dfef5b525ea647..dd978c4`, el humano eligió dejar el PR #110 sin revisión nativa. No se abrió linaje ni se invocó `gentle_review_run`. Queda pendiente la evidencia humana de S10 (capturas de los tres estados por tema y secuencia de teclado).
