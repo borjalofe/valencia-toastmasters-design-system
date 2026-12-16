@@ -277,6 +277,10 @@
   .badge-highlight{background:var(--highlight); color:var(--highlight-foreground)}
   .badge-outline{border:1px solid var(--border); color:var(--foreground)}
   .badge-label{text-transform:uppercase; letter-spacing:var(--tracking-caps)}
+  .separator{border:0; background:var(--border)}
+  .separator-horizontal{inline-size:100%; block-size:1px}
+  .separator-vertical{inline-size:1px; block-size:auto; align-self:stretch}
+  .separator-row{display:flex; align-items:stretch; gap:.75rem; block-size:2.5rem}
   .field-well{display:block; padding:1rem; border-radius:var(--radius-md); background:var(--muted)}
   .hint{font-size:var(--text-caption); color:var(--muted-foreground); margin:.375rem 0 0}
   .hint.error{color:var(--destructive); font-weight:600}
@@ -1274,8 +1278,72 @@ Elena Duarte</textarea></div>
     </ul>
   </section>
 
-  <section>
+  <section class="component-section" id="separator">
     <span class="eyebrow">15 · Componentes</span>
+    <h2>Separator</h2>
+    <p class="component-section-desc">Una regla de 1 px en <code>--border</code>, horizontal o vertical, sobre la primitiva de Radix. Es decorativa por defecto: Radix escribe <code>role="none"</code> y no llega al árbol de accesibilidad. Con <code>decorative={false}</code> escribe <code>role="separator"</code> y su <code>aria-orientation</code>, así una regla que divide secciones reales se anuncia con el lado en el que corre.</p>
+
+    <div class="matrix" data-theme="light">
+      <div class="variant">
+        <span class="variant-name">Horizontal</span>
+        <div class="separator separator-horizontal" role="none"></div>
+        <div class="separator separator-horizontal" role="separator" aria-orientation="horizontal"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Vertical</span>
+        <div class="separator-row">
+          <span>Bloque de texto</span>
+          <div class="separator separator-vertical" role="none"></div>
+          <span>Otro bloque</span>
+          <div class="separator separator-vertical" role="separator" aria-orientation="vertical"></div>
+          <span>Y uno más</span>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">En una card</span>
+        <div class="card" data-variant="default">
+          <p>Primera sección</p>
+          <div class="separator separator-horizontal" role="separator" aria-orientation="horizontal"></div>
+          <p>Segunda sección</p>
+        </div>
+      </div>
+    </div>
+    <div class="matrix" data-theme="dark">
+      <div class="variant">
+        <span class="variant-name">Horizontal</span>
+        <div class="separator separator-horizontal" role="none"></div>
+        <div class="separator separator-horizontal" role="separator" aria-orientation="horizontal"></div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">Vertical</span>
+        <div class="separator-row">
+          <span>Bloque de texto</span>
+          <div class="separator separator-vertical" role="none"></div>
+          <span>Otro bloque</span>
+          <div class="separator separator-vertical" role="separator" aria-orientation="vertical"></div>
+          <span>Y uno más</span>
+        </div>
+      </div>
+      <div class="variant">
+        <span class="variant-name">En una card</span>
+        <div class="card" data-variant="default">
+          <p>Primera sección</p>
+          <div class="separator separator-horizontal" role="separator" aria-orientation="horizontal"></div>
+          <p>Segunda sección</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint">El color es <code>--border</code>, que es decorativo y se queda a propósito por debajo del 3:1 de contraste no textual. El verificador documenta esa excepción y falla si <code>--border</code> llega a 3:1, porque entonces la regla de que el borde de un control usa <code>--input</code> quedaría vencida. Un separador no es el borde de un control y nunca toma <code>--input</code>.</p>
+    <p class="hint">El grosor es 1 px en las dos orientaciones (<code>h-px</code> / <code>w-px</code>): un separador más ancho lee como borde y come espacio. La vertical toma su alto del contenedor flexible con <code>self-stretch</code>.</p>
+
+    <ul class="component-tokens">
+      <li><code>--border</code></li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="eyebrow">16 · Componentes</span>
     <p class="link-states">Estados del enlace: <a href="#">sin visitar</a> · <a href="#" class="is-visited">visitado</a> · <a href="#" class="is-hover">hover y foco</a></p>
 
     <h2>Formularios</h2>
@@ -1370,7 +1438,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">16 · Editorial</span>
+    <span class="eyebrow">17 · Editorial</span>
     <h2>Artículo largo</h2>
     <div class="editorial">
       <p>Chaparral Pro es la serif de los artículos de Toastmasters International. Es una fuente licenciada por Adobe Fonts, así que este sistema la reemplaza por Source Serif 4 y mantiene el ritmo original: 18 sobre 36.</p>
@@ -1379,7 +1447,7 @@ Elena Duarte</textarea></div>
   </section>
 
   <section>
-    <span class="eyebrow">17 · Tema oscuro</span>
+    <span class="eyebrow">18 · Tema oscuro</span>
     <h2>Soportada, y todavía una decisión de diseño</h2>
     <div class="darkstrip">
       <h4>Valencia Toastmasters de noche</h4>

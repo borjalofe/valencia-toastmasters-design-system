@@ -29,6 +29,7 @@ printf '%s\n' "$out" | grep -q '^== radio group contract =='
 printf '%s\n' "$out" | grep -q '^== alert contract =='
 printf '%s\n' "$out" | grep -q '^== card contract =='
 printf '%s\n' "$out" | grep -q '^== badge contract =='
+printf '%s\n' "$out" | grep -q '^== separator contract =='
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
@@ -82,6 +83,9 @@ grep -q 'sh scripts/card_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_badge.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_badge_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/badge_type_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'python3 scripts/check_separator.py' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/check_separator_test.sh' .github/workflows/verify-tokens.yml
+grep -q 'sh scripts/separator_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml
