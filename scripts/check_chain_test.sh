@@ -36,6 +36,8 @@ printf '%s\n' "$out" | grep -q '^== site header contract =='
 printf '%s\n' "$out" | grep -q '^== hero banner contract =='
 printf '%s\n' "$out" | grep -q '^== stat block contract =='
 printf '%s\n' "$out" | grep -q '^== callout contract =='
+printf '%s\n' "$out" | grep -q '^== types vitest =='
+printf '%s\n' "$out" | awk '/^== types ==$/ { types = NR } /^== types vitest ==$/ { test = NR } END { exit !(types && test && test > types) }'
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
@@ -116,5 +118,8 @@ grep -q 'sh scripts/callout_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml
+grep -q '^      - name: Run Vitest type tests$' .github/workflows/verify-tokens.yml
+grep -q '^        run: npm test$' .github/workflows/verify-tokens.yml
+awk '/run: npx tsc --noEmit/ { tsc = NR } /run: npm test/ { test = NR } END { exit !(tsc && test && test > tsc) }' .github/workflows/verify-tokens.yml
 
 echo "OK check chain"

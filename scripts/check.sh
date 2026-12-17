@@ -45,6 +45,7 @@ step "callout contract" python3 scripts/check_callout.py
 
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
+  step "types vitest" npm test
   step "label type" sh scripts/label_type_test.sh
   step "radio group type" sh scripts/radio_group_type_test.sh
   step "switch type" sh scripts/switch_type_test.sh
@@ -59,6 +60,7 @@ if [ -x node_modules/.bin/tsc ]; then
   step "callout type" sh scripts/callout_type_test.sh
 else
   printf '\n== types == skipped: no local tsc, run npm ci first\n'
+  printf '\n== types vitest == skipped: no local dependencies, run npm ci first\n'
   printf '\n== label type == skipped: no local tsc, run npm ci first\n'
   printf '\n== radio group type == skipped: no local tsc, run npm ci first\n'
   printf '\n== switch type == skipped: no local tsc, run npm ci first\n'
