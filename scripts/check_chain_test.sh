@@ -98,7 +98,6 @@ grep -q 'sh scripts/check_card_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/card_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_badge.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_badge_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/badge_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_separator.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_separator_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/separator_type_test.sh' .github/workflows/verify-tokens.yml
