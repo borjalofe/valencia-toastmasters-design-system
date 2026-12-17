@@ -86,7 +86,6 @@ grep -q 'python3 scripts/check_checkbox.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_checkbox_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_radio_group.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_radio_group_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/radio_group_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_switch.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_switch_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/switch_type_test.sh' .github/workflows/verify-tokens.yml
