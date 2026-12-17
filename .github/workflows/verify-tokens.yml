@@ -166,6 +166,11 @@ jobs:
         # whole compilation story, and it runs on every push.
         run: npx tsc --noEmit
 
+      - name: Run Vitest type tests
+        # Type-only Vitest check; passWithNoTests keeps the baseline green
+        # until the component type tests move here in later issues.
+        run: npm test
+
       - name: Test that omitting htmlFor is a compile error
         # Compiles a usage of the shipped component twice on a copy: with the
         # association it passes, without it tsc reports TS2741.
