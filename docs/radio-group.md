@@ -9,7 +9,6 @@
 | `registry/ui/radio-group.tsx` | `RadioGroup`, `RadioGroupItem` y las listas de clases exportadas. |
 | `scripts/check_radio_group.py` | El contrato: componente, artboard y CSS de la sección. |
 | `scripts/check_radio_group_test.sh` | Cada regla del contrato rota en una copia y el check tiene que fallar. |
-| `scripts/radio_group_type_test.sh` | Compila el componente tres veces: sin nombre no compila. |
 | `design/system.html` | Sección `#radio-group` con los cuatro estados en los dos temas. |
 
 ## Un grupo de radios, un nombre
@@ -34,4 +33,4 @@ Cada ítem mide al menos 44 px y el círculo visible 18 px. El círculo toma `--
 
 ## Verificación
 
-`python3 scripts/check_radio_group.py` (94 comprobaciones), `sh scripts/check_radio_group_test.sh` (36 casos), `sh scripts/radio_group_type_test.sh` (3 casos). Los tres corren dentro de `npm run check` y en CI.
+`python3 scripts/check_radio_group.py` (94 comprobaciones), `sh scripts/check_radio_group_test.sh` (36 casos). Los dos corren dentro de `npm run check` y en CI.

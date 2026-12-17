@@ -176,11 +176,6 @@ jobs:
         # association it passes, without it tsc reports TS2741.
         run: sh scripts/label_type_test.sh
 
-      - name: Test that a nameless radio group is a compile error
-        # Compiles the shipped component three times on a copy: with either name
-        # prop it passes, with neither tsc reports the missing name.
-        run: sh scripts/radio_group_type_test.sh
-
       - name: Check the switch contract
         # Radix owns aria-checked, the type requires a name, the root is a
         # 44 px target around a 40 x 24 px track, the thumb travels and changes

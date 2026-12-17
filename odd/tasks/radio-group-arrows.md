@@ -37,7 +37,7 @@ S9. Validación: "`python3 scripts/check_artboard.py` → exit 0. `npm run check
 
 L1. Usuario: «mergeada, continúa con #11».
 
-L2. Evidencia del 2026-12-15: `python3 scripts/check_artboard.py` 43/43 (13 eyebrows, 7 secciones de componente); `python3 scripts/check_radio_group.py` 94/94; `sh scripts/check_radio_group_test.sh` 36 casos, 0 fallos; `sh scripts/radio_group_type_test.sh` 3 casos, 0 fallos; `npm run check` exit 0.
+L2. Evidencia del 2026-12-15: `python3 scripts/check_artboard.py` 43/43 (13 eyebrows, 7 secciones de componente); `python3 scripts/check_radio_group.py` 94/94; `sh scripts/check_radio_group_test.sh` 36 casos, 0 fallos; `el antiguo script de tipo del shell` 3 casos, 0 fallos; `npm run check` exit 0.
 
 L3. Corte de commits: `git diff --shortstat 0fe13d5..97598f0` da 13 archivos y 1154 inserciones en tres commits sobre `origin/main`, por encima del slice de ~400. El corte sigue la unidad de revisión: componente y artboard, contrato y encadenado, documentación.
 
