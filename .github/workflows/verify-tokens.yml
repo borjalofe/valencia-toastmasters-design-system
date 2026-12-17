@@ -341,3 +341,21 @@ jobs:
         # right aligned compile, missing items, missing label or an unknown
         # align do not.
         run: sh scripts/stat_block_type_test.sh
+
+      - name: Check the callout contract
+        # Four variants aligned with Alert, the 4 px left rule that does not
+        # replace the surface border, the optional tertiary CTA, the absence
+        # of role and dismissal, the artboard matrix in both themes, the
+        # sheet rule and the block doc.
+        run: python3 scripts/check_callout.py
+
+      - name: Test the callout contract check
+        # Proves the check fails on a missing role ban, a lost token, a broken
+        # rule, a loose pixel size, a missing sample in either theme and a
+        # stale sheet or doc.
+        run: sh scripts/check_callout_test.sh
+
+      - name: Test that a callout without variant, title or body does not compile
+        # Compiles the shipped block seven times on a copy: with and without
+        # CTA compile, a missing variant, title, body or CTA href do not.
+        run: sh scripts/callout_type_test.sh
