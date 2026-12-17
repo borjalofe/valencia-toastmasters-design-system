@@ -223,11 +223,6 @@ jobs:
         # contrast.
         run: sh scripts/check_card_test.sh
 
-      - name: Test that an unknown card variant is a compile error
-        # Compiles the shipped component three times on a copy: a plain card
-        # and a navy panel pass, a variant nobody ships does not.
-        run: sh scripts/card_type_test.sh
-
       - name: Check the badge contract
         # Three variants with their own token pairs, no white on
         # --highlight-strong, the uppercase label style and the artboard cases

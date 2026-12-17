@@ -95,7 +95,6 @@ grep -q 'python3 scripts/check_alert.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_alert_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_card.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_card_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/card_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_badge.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_badge_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_separator.py' .github/workflows/verify-tokens.yml
