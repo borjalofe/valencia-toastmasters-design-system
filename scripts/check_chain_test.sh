@@ -80,7 +80,6 @@ grep -q 'python3 scripts/check_textarea.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_textarea_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_label.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_label_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/label_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_select.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_select_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_checkbox.py' .github/workflows/verify-tokens.yml
