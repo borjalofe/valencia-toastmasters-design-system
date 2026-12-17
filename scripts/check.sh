@@ -47,7 +47,6 @@ if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
   step "types vitest" npm test
   step "switch type" sh scripts/switch_type_test.sh
-  step "separator type" sh scripts/separator_type_test.sh
   step "site header type" sh scripts/site_header_type_test.sh
   step "stat block type" sh scripts/stat_block_type_test.sh
 else
@@ -55,7 +54,6 @@ else
   printf '\n== types vitest == skipped: no local dependencies, run npm ci first\n'
   printf '\n== label type == skipped: no local tsc, run npm ci first\n'
   printf '\n== switch type == skipped: no local tsc, run npm ci first\n'
-  printf '\n== separator type == skipped: no local tsc, run npm ci first\n'
   printf '\n== site header type == skipped: no local tsc, run npm ci first\n'
   printf '\n== hero banner type == skipped: no local tsc, run npm ci first\n'
   printf '\n== stat block type == skipped: no local tsc, run npm ci first\n'

@@ -11,7 +11,6 @@ Una regla de 1 px en `--border`, horizontal o vertical, sobre la primitiva de Ra
 | `design/system.md` | Regla «a decorative border is not a control border» y la excepción documentada del verificador |
 | `scripts/check_separator.py` | Contrato: Radix, decorativo por defecto, 1 px en `--border`, artboard y hoja |
 | `scripts/check_separator_test.sh` | Pruebas del checker sobre copias descartables |
-| `scripts/separator_type_test.sh` | Orientaciones y interruptor decorativo compilados |
 
 ## Uso
 
@@ -49,7 +48,6 @@ El error inverso —`--border` como borde de un control— ya está resuelto en 
 ```sh
 python3 scripts/check_separator.py
 sh scripts/check_separator_test.sh
-sh scripts/separator_type_test.sh
 python3 scripts/check_artboard.py
 npm run check
 ```

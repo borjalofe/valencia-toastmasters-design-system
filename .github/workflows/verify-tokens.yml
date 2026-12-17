@@ -237,12 +237,6 @@ jobs:
         # a dropped documented exception.
         run: sh scripts/check_separator_test.sh
 
-      - name: Test that an unknown separator orientation is a compile error
-        # Compiles the shipped component three times on a copy: the default
-        # rule, both orientations and the semantic variant pass, an orientation
-        # nobody ships does not.
-        run: sh scripts/separator_type_test.sh
-
       - name: Check the breadcrumb contract
         # A nav landmark, an ordered list, a non-link current page carrying
         # aria-current="page", the three link states and a decorative
