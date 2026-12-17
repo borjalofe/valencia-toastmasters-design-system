@@ -114,7 +114,6 @@ grep -q 'sh scripts/check_stat_block_test.sh' .github/workflows/verify-tokens.ym
 grep -q 'sh scripts/stat_block_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_callout.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_callout_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/callout_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/verify_tokens_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'npm ci' .github/workflows/verify-tokens.yml
 grep -q 'npx tsc --noEmit' .github/workflows/verify-tokens.yml

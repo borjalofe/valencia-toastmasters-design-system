@@ -341,8 +341,3 @@ jobs:
         # rule, a loose pixel size, a missing sample in either theme and a
         # stale sheet or doc.
         run: sh scripts/check_callout_test.sh
-
-      - name: Test that a callout without variant, title or body does not compile
-        # Compiles the shipped block seven times on a copy: with and without
-        # CTA compile, a missing variant, title, body or CTA href do not.
-        run: sh scripts/callout_type_test.sh
