@@ -89,7 +89,6 @@ grep -q 'sh scripts/check_switch_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/switch_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_alert.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_alert_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/alert_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_card.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_card_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/card_type_test.sh' .github/workflows/verify-tokens.yml

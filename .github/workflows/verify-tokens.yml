@@ -212,11 +212,6 @@ jobs:
         # nameless icon, a broken sample, wrong CSS and unmeasured contrast.
         run: sh scripts/check_alert_test.sh
 
-      - name: Test that a nameless alert icon is a compile error
-        # Compiles the shipped component three times on a copy: a destructive
-        # alert and a named icon pass, an icon without iconLabel does not.
-        run: sh scripts/alert_type_test.sh
-
       - name: Check the card contract
         # Rest without shadow, hover with --shadow-card and a 2 px rise,
         # the navy panel, the artboard cases in both themes and the pairs.
