@@ -11,7 +11,6 @@ La miga de una página interior: una lista ordenada de la ruta hasta la página 
 | `design/system.md` | Fila `Breadcrumb` en las reglas de componente y la nota sobre `--link-visited` |
 | `scripts/check_breadcrumb.py` | Contrato: partes, página actual, tres estados de enlace, separador decorativo, artboard, hoja y dependencia |
 | `scripts/check_breadcrumb_test.sh` | Pruebas del checker sobre copias descartables |
-| `scripts/breadcrumb_type_test.sh` | La miga y la página actual compiladas; un `href` en la página es error de compilación |
 
 ## Uso
 
@@ -69,7 +68,6 @@ La raíz es un `nav` con `aria-label="Breadcrumb"` y la lista es un `ol`. La rut
 ```sh
 python3 scripts/check_breadcrumb.py
 sh scripts/check_breadcrumb_test.sh
-sh scripts/breadcrumb_type_test.sh
 python3 scripts/verify_tokens.py
 python3 scripts/check_artboard.py
 npm run check

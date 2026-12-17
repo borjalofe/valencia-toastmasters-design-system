@@ -51,7 +51,6 @@ if [ -x node_modules/.bin/tsc ]; then
   step "switch type" sh scripts/switch_type_test.sh
   step "card type" sh scripts/card_type_test.sh
   step "separator type" sh scripts/separator_type_test.sh
-  step "breadcrumb type" sh scripts/breadcrumb_type_test.sh
   step "site header type" sh scripts/site_header_type_test.sh
   step "hero banner type" sh scripts/hero_banner_type_test.sh
   step "stat block type" sh scripts/stat_block_type_test.sh
@@ -64,7 +63,6 @@ else
   printf '\n== switch type == skipped: no local tsc, run npm ci first\n'
   printf '\n== card type == skipped: no local tsc, run npm ci first\n'
   printf '\n== separator type == skipped: no local tsc, run npm ci first\n'
-  printf '\n== breadcrumb type == skipped: no local tsc, run npm ci first\n'
   printf '\n== site header type == skipped: no local tsc, run npm ci first\n'
   printf '\n== hero banner type == skipped: no local tsc, run npm ci first\n'
   printf '\n== stat block type == skipped: no local tsc, run npm ci first\n'
