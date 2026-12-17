@@ -10,7 +10,6 @@
 | `design/system.html` | Sección `#card` con tarjeta simple, con imagen, con acciones, navy y la muestra del estado hover, en claro y en oscuro |
 | `scripts/check_card.py` | 65 comprobaciones sobre las declaraciones, el marcado, el CSS y las parejas de contraste |
 | `scripts/check_card_test.sh` | 35 casos de mutación que prueban que el chequeo falla |
-| `scripts/card_type_test.sh` | Compila el componente tres veces: una variante que no existe no compila |
 
 ## Reposo y hover
 
@@ -54,7 +53,6 @@ Las parejas de la descripción (`muted-foreground on background`) y de navy (`in
 ```sh
 python3 scripts/check_card.py      # 65 comprobaciones
 sh scripts/check_card_test.sh      # 35 casos, 0 fallos
-sh scripts/card_type_test.sh       # 3 casos, 0 fallos
 python3 scripts/verify_tokens.py   # 74 comprobaciones
 ```
 
