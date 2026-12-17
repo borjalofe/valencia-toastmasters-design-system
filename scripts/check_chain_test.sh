@@ -39,6 +39,10 @@ printf '%s\n' "$out" | grep -q '^== callout contract =='
 printf '%s\n' "$out" | awk '/^== types ==/ { types = NR } /^== types vitest ==/ { test = NR } END { exit !(types && test && test > types) }'
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
+if [ -x node_modules/.bin/tsc ]; then
+  npm test -- --reporter=verbose 2>/dev/null | grep -q 'registry/ui/alert.test-d.ts'
+fi
+
 echo "2. red run stops the chain on the token step"
 python3 - <<'PY'
 lines = open("design/system.md").read().splitlines(keepends=True)
