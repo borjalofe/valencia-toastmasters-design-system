@@ -18,11 +18,11 @@ Scope constraints from the issue: `vitest` is typecheck-only (no jsdom or Testin
 
 | Task | Specs | Route | Commit |
 | --- | --- | --- | --- |
-| T1 branch, trace and feature document | S1-S5 | inline | pending |
-| T2 pin the new check step and workflow ordering in check_chain_test.sh (RED) | S3-S4 | inline | pending |
-| T3 install vitest, add vitest.config.ts and the test script | S1-S2 | inline | pending |
-| T4 integrate types vitest in check.sh and the workflow (GREEN) | S3-S4 | inline | pending |
-| T5 temporary smoke file proof and full verification | S2, S5 | inline | pending |
+| T1 branch, trace and feature document | S1-S5 | inline | 093aa9e |
+| T2 pin the new check step and workflow ordering in check_chain_test.sh (RED) | S3-S4 | inline | 093aa9e |
+| T3 install vitest, add vitest.config.ts and the test script | S1-S2 | inline | 093aa9e |
+| T4 integrate types vitest in check.sh and the workflow (GREEN) | S3-S4 | inline | 093aa9e |
+| T5 temporary smoke file proof and full verification | S2, S5 | inline | 093aa9e |
 | T6 commits, PR closing #116, CI and native review | S1-S5 | inline | pending |
 
 ## Log
