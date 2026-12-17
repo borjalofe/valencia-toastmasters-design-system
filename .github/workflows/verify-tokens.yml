@@ -1,10 +1,9 @@
 name: Verify design system
 
-# Every push and every pull request. No secrets, no matrix, no third-party
-# service: the job needs a checkout, a Python interpreter and Node for the
-# typecheck, nothing else.
+# Pull requests only. No secrets, no matrix, no third-party service: the job
+# needs a checkout, a Python interpreter and Node for the typecheck, nothing
+# else.
 on:
-  push:
   pull_request:
 
 permissions:
@@ -16,7 +15,7 @@ concurrency:
 
 jobs:
   tokens:
-    name: Design system checks
+    name: Check Tokens
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

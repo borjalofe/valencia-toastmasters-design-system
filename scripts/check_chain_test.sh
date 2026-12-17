@@ -5,7 +5,8 @@
 # Red: a token desynced between design/system.md and preset/tokens.css makes it
 # exit 1 with the exact failing check, and the chain stops there instead of
 # running the later steps or printing the final all-clear line.
-# Workflow statics: no secrets, no OS matrix, least privilege.
+# Workflow statics: no secrets, no OS matrix, least privilege, a single
+# pull_request trigger and the Check Tokens job name.
 #
 # The token table is restored byte-identical on exit, including on failure.
 set -eu
@@ -56,9 +57,15 @@ cp "$work/system.md" design/system.md
 cmp -s "$work/system.md" design/system.md
 
 echo "3. workflow statics"
-! grep -q 'secrets\.' .github/workflows/verify-tokens.yml
-! grep -q 'matrix:' .github/workflows/verify-tokens.yml
+for forbidden in 'secrets\.' 'matrix:' 'Design system checks' '^  push:'; do
+  if grep -q "$forbidden" .github/workflows/verify-tokens.yml; then
+    echo "FAIL  the workflow must not contain: $forbidden"
+    exit 1
+  fi
+done
 grep -q 'contents: read' .github/workflows/verify-tokens.yml
+grep -q '^    name: Check Tokens$' .github/workflows/verify-tokens.yml
+grep -q '^  pull_request:$' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_button.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_button_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_input.py' .github/workflows/verify-tokens.yml
