@@ -116,7 +116,7 @@ expect 1 "the mobile panel does not handle Tab"
 reset_copy; edit "$C" 's/event\.shiftKey/false/g'
 expect 1 "the mobile panel does not wrap with Shift+Tab"
 
-reset_copy; edit "$C" 's/        if (event.key === "Escape" \&\& mobileOpen) {/        if (event.key === "Esc" \&\& mobileOpen) {/'
+reset_copy; edit "$C" 's/      if (event.key === "Escape" \&\& mobileOpen) {/      if (event.key === "Esc" \&\& mobileOpen) {/'
 expect 1 "Escape does not close the mobile disclosure"
 
 reset_copy; edit "$C" 's/    if (returnFocus) openerRef.current?.focus()/    if (returnFocus) void openerRef/' 
@@ -128,7 +128,7 @@ expect 1 "the block uses Sheet, which arrives in a later version"
 reset_copy; edit "$C" 's/<Input$/<input/'
 expect 1 "the search does not use the Input component"
 
-reset_copy; edit "$C" 's/      role="search"/      role="none"/'
+reset_copy; edit "$C" 's/<search /<div /'
 expect 1 "the search is not a search landmark visible from md"
 
 reset_copy; edit "$C" 's/<Label htmlFor={id} className="sr-only">/<label className="sr-only">/'

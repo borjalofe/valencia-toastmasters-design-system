@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -33,8 +33,7 @@ export const statCellClasses =
   "min-w-0 border-t border-[var(--primary)] pt-[var(--space-card-stack)]"
 
 export function StatBlock({ items, align = "left", className, ...props }: StatBlockProps) {
-  return (
-    <div
+  return <div
       data-slot="stat-block"
       data-align={align}
       className={cn(
@@ -43,9 +42,9 @@ export function StatBlock({ items, align = "left", className, ...props }: StatBl
       )}
       {...props}
     >
-      {items.map((item, index) => (
+      {items.map((item) =>
         <div
-          key={`${item.value}-${index}`}
+          key={`${item.value}-${item.label}`}
           data-slot="stat"
           className={cn(statCellClasses, alignClasses[align])}
         >
@@ -56,7 +55,6 @@ export function StatBlock({ items, align = "left", className, ...props }: StatBl
             {item.label}
           </span>
         </div>
-      ))}
+      )}
     </div>
-  )
 }

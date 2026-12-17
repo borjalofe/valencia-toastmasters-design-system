@@ -67,10 +67,9 @@ function SiteSearch({
   label?: string
   className?: string
 }) {
-  return (
+  return <search className={cn("items-center gap-2", className)}>
     <form
-      role="search"
-      className={cn("items-center gap-2", className)}
+      className="flex w-full items-center gap-2"
       onSubmit={(event) => event.preventDefault()}
     >
       <Label htmlFor={id} className="sr-only">
@@ -93,7 +92,7 @@ function SiteSearch({
         <Search aria-hidden="true" className="size-4" />
       </Button>
     </form>
-  )
+  </search>
 }
 
 function NavSubmenu({ item }: { item: SiteNavItem }) {
@@ -173,7 +172,7 @@ function NavSubmenu({ item }: { item: SiteNavItem }) {
         onKeyDown={onPanelKeyDown}
         className="absolute left-0 top-full z-[var(--z-sticky)] mt-1 min-w-48 rounded-md border border-[var(--border)] bg-[var(--popover)] p-1 text-[var(--popover-foreground)] shadow-[var(--shadow-tooltip)]"
       >
-        {links.map((link) => (
+        {links.map((link) =>
           <li key={link.href}>
             <a
               href={link.href}
@@ -185,7 +184,7 @@ function NavSubmenu({ item }: { item: SiteNavItem }) {
               {link.label}
             </a>
           </li>
-        ))}
+        )}
       </ul>
     </li>
   )
@@ -201,6 +200,7 @@ function SiteHeader({
   const [mobileOpen, setMobileOpen] = React.useState(false)
   const openerRef = React.useRef<HTMLButtonElement>(null)
   const panelRef = React.useRef<HTMLDivElement>(null)
+  const headerRef = React.useRef<HTMLElement>(null)
   const baseId = React.useId()
   const mobileId = `${baseId}-mobile`
 
@@ -210,12 +210,12 @@ function SiteHeader({
     first?.focus()
   }, [mobileOpen])
 
-  const closeMobile = (returnFocus: boolean) => {
+  const closeMobile = React.useCallback((returnFocus: boolean) => {
     setMobileOpen(false)
     if (returnFocus) openerRef.current?.focus()
-  }
+  }, [])
 
-  const onPanelKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+  const onPanelKeyDown = React.useCallback((event: KeyboardEvent) => {
     if (event.key !== "Tab") return
     const found = focusables(panelRef.current)
     if (found.length === 0) return
@@ -228,21 +228,39 @@ function SiteHeader({
       event.preventDefault()
       first?.focus()
     }
-  }
+  }, [])
 
-  return (
-    <header
+  const onHeaderKeyDown = React.useCallback(
+    (event: KeyboardEvent) => {
+      if (event.key === "Escape" && mobileOpen) {
+        event.preventDefault()
+        closeMobile(true)
+      }
+    },
+    [mobileOpen, closeMobile],
+  )
+
+  React.useEffect(() => {
+    const header = headerRef.current
+    if (!header || !mobileOpen) return
+    header.addEventListener("keydown", onHeaderKeyDown)
+    return () => header.removeEventListener("keydown", onHeaderKeyDown)
+  }, [mobileOpen, onHeaderKeyDown])
+
+  React.useEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    panel.addEventListener("keydown", onPanelKeyDown)
+    return () => panel.removeEventListener("keydown", onPanelKeyDown)
+  }, [onPanelKeyDown])
+
+  return <header
+      ref={headerRef}
       data-slot="site-header"
       className={cn(
         "[--site-header-height:9rem] sticky top-0 z-[var(--z-sticky)] w-full",
         className,
       )}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && mobileOpen) {
-          event.preventDefault()
-          closeMobile(true)
-        }
-      }}
       {...props}
     >
       <div
@@ -265,15 +283,13 @@ function SiteHeader({
           <nav aria-label="Principal" className="hidden md:block">
             <ul className="flex items-center gap-1">
               {items.map((item) =>
-                item.children && item.children.length > 0 ? (
-                  <NavSubmenu key={item.href} item={item} />
-                ) : (
-                  <li key={item.href}>
-                    <a href={item.href} className={headerItemClasses}>
-                      {item.label}
-                    </a>
-                  </li>
-                ),
+                item.children && item.children.length > 0
+                  ? <NavSubmenu key={item.href} item={item} />
+                  : <li key={item.href}>
+                      <a href={item.href} className={headerItemClasses}>
+                        {item.label}
+                      </a>
+                    </li>,
               )}
             </ul>
           </nav>
@@ -310,7 +326,6 @@ function SiteHeader({
           ref={panelRef}
           id={mobileId}
           hidden={!mobileOpen}
-          onKeyDown={onPanelKeyDown}
           className="mx-auto w-full max-w-[var(--container-nav)] px-4 pb-4 md:hidden"
         >
           <nav aria-label="Principal (móvil)">
@@ -321,7 +336,7 @@ function SiteHeader({
                     {item.label}
                   </a>
                 </li>,
-                ...(item.children ?? []).map((child) => (
+                ...(item.children ?? []).map((child) =>
                   <li key={`${item.href}-${child.href}`}>
                     <a
                       href={child.href}
@@ -330,7 +345,7 @@ function SiteHeader({
                       {child.label}
                     </a>
                   </li>
-                )),
+                ),
               ])}
             </ul>
           </nav>
@@ -342,7 +357,6 @@ function SiteHeader({
         </div>
       </div>
     </header>
-  )
 }
 
 export { SiteHeader, SiteSearch, NavSubmenu, headerItemClasses, ringClasses }

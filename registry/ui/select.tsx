@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
 
 import { cn } from "@/lib/utils"
@@ -117,6 +117,7 @@ function SelectItem({
       <span className="absolute left-2 flex size-3.5 items-center justify-center" aria-hidden="true">
         <SelectPrimitive.ItemIndicator>
           <svg
+            aria-hidden="true"
             viewBox="0 0 16 16"
             className="size-3.5"
             fill="none"

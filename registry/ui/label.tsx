@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -35,8 +35,7 @@ function Label({
   children,
   ...props
 }: LabelProps) {
-  return (
-    <label
+  return <label
       htmlFor={htmlFor}
       data-slot="label"
       className={cn(...labelClasses, row && labelRowClasses, className)}
@@ -52,7 +51,6 @@ function Label({
         </>
       ) : null}
     </label>
-  )
 }
 
 export { Label, labelClasses, labelRowClasses }
