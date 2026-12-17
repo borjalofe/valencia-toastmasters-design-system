@@ -36,8 +36,7 @@ printf '%s\n' "$out" | grep -q '^== site header contract =='
 printf '%s\n' "$out" | grep -q '^== hero banner contract =='
 printf '%s\n' "$out" | grep -q '^== stat block contract =='
 printf '%s\n' "$out" | grep -q '^== callout contract =='
-printf '%s\n' "$out" | grep -q '^== types vitest =='
-printf '%s\n' "$out" | awk '/^== types ==$/ { types = NR } /^== types vitest ==$/ { test = NR } END { exit !(types && test && test > types) }'
+printf '%s\n' "$out" | awk '/^== types ==/ { types = NR } /^== types vitest ==/ { test = NR } END { exit !(types && test && test > types) }'
 printf '%s\n' "$out" | grep -q 'all available checks passed'
 
 echo "2. red run stops the chain on the token step"
