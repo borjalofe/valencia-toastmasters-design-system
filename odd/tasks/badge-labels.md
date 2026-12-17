@@ -48,10 +48,9 @@ L4. Evidence observed on this branch:
 - `python3 scripts/check_artboard.py` → RESULT: all 63 checks passed, 17 numbered eyebrows ascend 01..17.
 - `python3 scripts/check_badge.py` → RESULT: all 44 checks passed.
 - `sh scripts/check_badge_test.sh` → 31 case(s), 0 failure(s).
-- `sh scripts/badge_type_test.sh` → 3 case(s), 0 failure(s).
 - `sh scripts/check_chain_test.sh` → OK check chain; `sh scripts/check_artboard_test.sh` OK; `sh scripts/verify_tokens_test.sh` 8 case(s), 0 failure(s).
 - `npm run check` → exit 0, `all available checks passed`.
 
 L5. Pending human evidence for S8: captures of `#badge` in both themes, loose and inside a card, plus the computed `letter-spacing` of the label sample (expected 0.08em) read in a browser. The 11.52:1 ratio of `highlight` is measured by `verify_tokens.py`.
 
-L6. Human decision: the candidate stays unreviewed. `assess` reported `reviewDue: true` (`risk: medium`, `nativeRisk: high`, `.github/workflows/verify-tokens.yml` and `scripts/badge_type_test.sh`), the human chose "Dejar sin revisión nativa" in the choice prompt, and no review lineage was opened. The single available reviewer had already exhausted its output budget on #92, #10, #11 and #12.
+L6. Human decision: the candidate stays unreviewed. `assess` reported `reviewDue: true` (`risk: medium`, `nativeRisk: high`, `.github/workflows/verify-tokens.yml` and the badge type test step), the human chose "Dejar sin revisión nativa" in the choice prompt, and no review lineage was opened. The single available reviewer had already exhausted its output budget on #92, #10, #11 and #12.

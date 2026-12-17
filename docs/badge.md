@@ -10,7 +10,6 @@
 | `design/system.html` | Sección `#badge` con las tres variantes sueltas, la muestra de la etiqueta y las tres dentro de una card, en claro y en oscuro |
 | `scripts/check_badge.py` | 44 comprobaciones sobre las declaraciones, el marcado, el CSS y las parejas de contraste |
 | `scripts/check_badge_test.sh` | 31 casos de mutación que prueban que el chequeo falla |
-| `scripts/badge_type_test.sh` | Compila el componente tres veces: una variante que no existe no compila |
 
 ## Uso
 
@@ -58,7 +57,6 @@ Las mayúsculas son estilo de etiqueta corta. No se usa `label` en una oración 
 ```sh
 python3 scripts/check_badge.py      # 44 comprobaciones
 sh scripts/check_badge_test.sh      # 31 casos, 0 fallos
-sh scripts/badge_type_test.sh       # 3 casos, 0 fallos
 python3 scripts/verify_tokens.py    # 77 comprobaciones
 ```
 

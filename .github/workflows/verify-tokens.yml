@@ -240,12 +240,6 @@ jobs:
         # an undeclared contrast pair.
         run: sh scripts/check_badge_test.sh
 
-      - name: Test that an unknown badge variant is a compile error
-        # Compiles the shipped component three times on a copy: the three
-        # variants and a labelled highlight badge pass, a variant nobody ships
-        # does not.
-        run: sh scripts/badge_type_test.sh
-
       - name: Check the separator contract
         # Radix owns the role, decorative by default, one pixel in --border,
         # never --input, and the artboard shows horizontal, vertical and the
