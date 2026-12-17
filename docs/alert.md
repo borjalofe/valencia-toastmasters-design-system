@@ -10,7 +10,6 @@
 | `design/system.html` | Sección `#alert` con las cuatro variantes en claro y en oscuro |
 | `scripts/check_alert.py` | 71 comprobaciones sobre las declaraciones, el marcado, el CSS y las parejas de contraste |
 | `scripts/check_alert_test.sh` | 32 casos de mutación que prueban que el chequeo falla |
-| `scripts/alert_type_test.sh` | Compila el componente tres veces: un icono sin nombre no compila |
 
 ## Cuatro variantes y ninguna más
 
@@ -60,7 +59,6 @@ El icono es opcional y es un `ReactNode` que inyecta quien lo usa, por ejemplo u
 ```sh
 python3 scripts/check_alert.py      # 71 comprobaciones
 sh scripts/check_alert_test.sh      # 32 casos, 0 fallos
-sh scripts/alert_type_test.sh       # 3 casos, 0 fallos
 python3 scripts/verify_tokens.py    # 74 comprobaciones
 ```
 
