@@ -211,7 +211,7 @@ def main() -> int:
     check('from "@/registry/ui/input"' in code and "<Input" in code, "the search uses the Input component", "the search does not use the Input component")
     check('from "@/registry/ui/button"' in code and "<Button" in code, "the search uses the Button component", "the search does not use the Button component")
     check(
-        'role="search"' in code and "hidden md:flex" in code,
+        "<search" in code and "</search>" in code and "hidden md:flex" in code,
         "the search is a search landmark visible from md",
         "the search is not a search landmark visible from md",
     )

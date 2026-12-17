@@ -1,0 +1,43 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "plugins": [
+    "biome-security/presets/recommended",
+    "biome-quality/noEqualsInForTermination",
+    "biome-quality/preferPromiseShorthand",
+    "biome-quality/noUselessPromiseResolveReject",
+    "biome-quality/noDuplicateModuleImports",
+    "biome-quality/noAbsoluteImportPath",
+    "biome-quality/noWebpackLoaderSyntax",
+    "biome-quality/noEmptyNamedBlocks",
+    "biome-quality/noUndefinedAssignment",
+    "biome-quality/noCodeAfterDone",
+    "biome-quality/paramNames",
+    "biome-quality/noDuplicateLogicalOperands",
+    "biome-quality/noImpossibleLengthComparison",
+    "biome-quality/noObjectAsDefaultParameter",
+    "biome-quality/preferThenCatch",
+    "biome-quality/noArrayFillWithReferenceType",
+    "biome-quality/noUrlInSearchParams",
+    "biome-quality/noNonExistentOperator",
+    "biome-quality/noLiteralCall",
+    "biome-quality/noSameArgumentAssert",
+    "biome-quality/noNewStatics",
+    "biome-quality/validParams",
+    "biome-quality/noNonNullAssertedNullishCoalescing",
+    "biome-quality/requireChildProcessTimeout",
+    "biome-quality/preferNumberCoercion",
+    "biome-quality/noArrayReverse"
+  ],
+  "files": {
+    "includes": [
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.mjs",
+      "**/*.cjs",
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.json",
+      "**/*.jsonc"
+    ]
+  }
+}

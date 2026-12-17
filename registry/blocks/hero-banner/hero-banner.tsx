@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/registry/ui/button"
@@ -55,8 +55,7 @@ function HeroBanner({
     ? "text-[var(--brand-surface-0)]"
     : "text-[var(--primary-foreground)]"
 
-  return (
-    <section
+  return <section
       data-slot="hero-banner"
       data-variant={hasImage ? "image" : "plain"}
       className={cn(
@@ -67,8 +66,7 @@ function HeroBanner({
       )}
       {...props}
     >
-      {image ? (
-        <>
+      {image ? <>
           <img
             src={image.src}
             alt={image.alt ?? ""}
@@ -81,8 +79,7 @@ function HeroBanner({
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-[var(--brand-scrim)]"
           />
-        </>
-      ) : null}
+        </> : null}
       <div
         data-slot="hero-inner"
         className="mx-auto flex w-full max-w-[var(--container-nav)] flex-col items-start gap-4 p-[var(--space-hero-pad)]"
@@ -90,20 +87,17 @@ function HeroBanner({
         <h1 data-slot="hero-title" className={cn(heroTitleClasses, tone)}>
           {title}
         </h1>
-        {description ? (
-          <p
+        {description ? <p
             data-slot="hero-description"
             className={cn(heroDescriptionClasses, tone)}
           >
             {description}
-          </p>
-        ) : null}
+          </p> : null}
         <Button asChild variant="tertiary" className={heroCtaClasses}>
           <a href={cta.href}>{cta.label}</a>
         </Button>
       </div>
     </section>
-  )
 }
 
 export {

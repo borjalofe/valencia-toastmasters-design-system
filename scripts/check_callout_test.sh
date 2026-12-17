@@ -121,7 +121,7 @@ reset_copy
 python3 - "$work/repo/$COMP" <<'PY'
 from pathlib import Path
 p = Path(__import__("sys").argv[1]); s = p.read_text()
-old = 'import * as React from "react"'
+old = 'import type * as React from "react"'
 assert s.count(old) == 1
 p.write_text(s.replace(old, old + '\nimport { toast } from "sonner"'))
 PY

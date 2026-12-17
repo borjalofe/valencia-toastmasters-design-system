@@ -1,0 +1,31 @@
+#!/usr/bin/env sh
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT HUP INT TERM
+
+set --
+while IFS= read -r file; do
+  case "$file" in
+    *.js|*.jsx|*.mjs|*.cjs|*.ts|*.tsx|*.json|*.jsonc)
+      if git cat-file -e ":$file" 2>/dev/null; then
+        mkdir -p "$tmp/$(dirname "$file")"
+        git show ":$file" > "$tmp/$file"
+        set -- "$@" "$file"
+      fi
+      ;;
+  esac
+done <<EOF
+$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR)
+EOF
+
+if [ "$#" -eq 0 ]; then
+  exit 0
+fi
+
+cp "$root/biome.json" "$tmp/biome.json"
+ln -s "$root/node_modules" "$tmp/node_modules"
+cd "$tmp"
+"$root/node_modules/.bin/biome" lint --error-on-warnings --no-errors-on-unmatched "$@"

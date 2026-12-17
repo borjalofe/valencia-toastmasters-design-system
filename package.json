@@ -7,7 +7,8 @@
     "url": "git+https://github.com/borjalofe/valencia-toastmasters-design-system.git"
   },
   "scripts": {
-    "check": "sh scripts/check.sh"
+    "check": "sh scripts/check.sh",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.4.4",
@@ -23,7 +24,10 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@types/react": "^19.3.3",
+    "biome-quality": "1.2.0",
+    "biome-security": "1.2.1",
     "typescript": "^7.0.2"
   }
 }
