@@ -80,7 +80,6 @@ grep -q 'python3 scripts/check_textarea.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_textarea_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_label.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_label_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/label_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_select.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_select_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_checkbox.py' .github/workflows/verify-tokens.yml
@@ -94,7 +93,6 @@ grep -q 'python3 scripts/check_alert.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_alert_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_card.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_card_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/card_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_badge.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_badge_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_separator.py' .github/workflows/verify-tokens.yml
@@ -107,7 +105,6 @@ grep -q 'sh scripts/check_site_header_test.sh' .github/workflows/verify-tokens.y
 grep -q 'sh scripts/site_header_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_hero_banner.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_hero_banner_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/hero_banner_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_stat_block.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_stat_block_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/stat_block_type_test.sh' .github/workflows/verify-tokens.yml

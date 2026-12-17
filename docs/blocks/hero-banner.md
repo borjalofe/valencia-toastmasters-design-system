@@ -9,7 +9,6 @@ Un solo slide: imagen de fondo con scrim de marca, titular grande y una llamada 
 | `registry/blocks/hero-banner/hero-banner.tsx` | El bloque `HeroBanner` y sus clases exportadas |
 | `scripts/check_hero_banner.py` | Contrato del bloque, del artboard, de la hoja y de este doc |
 | `scripts/check_hero_banner_test.sh` | Pruebas de mutación del checker sobre copias |
-| `scripts/hero_banner_type_test.sh` | El tipo exige `title` y `cta` |
 
 ## Uso
 
