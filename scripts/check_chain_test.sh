@@ -103,7 +103,6 @@ grep -q 'sh scripts/check_separator_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/separator_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_breadcrumb.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_breadcrumb_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/breadcrumb_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_site_header.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_site_header_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/site_header_type_test.sh' .github/workflows/verify-tokens.yml

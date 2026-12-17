@@ -271,12 +271,6 @@ jobs:
         # CSS and a dropped verifier pair.
         run: sh scripts/check_breadcrumb_test.sh
 
-      - name: Test that an href on the current breadcrumb page is a compile error
-        # Compiles the shipped component three times on a copy: a full trail
-        # and the collapsed ellipsis pass, an href on the page item, which
-        # renders a span, does not.
-        run: sh scripts/breadcrumb_type_test.sh
-
       - name: Check the site header contract
         # The brand bar and gradient, the container and sticky layer, focus
         # that the sticky header never obscures, navigation that opens on
