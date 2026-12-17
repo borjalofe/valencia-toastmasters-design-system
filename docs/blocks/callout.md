@@ -9,7 +9,6 @@ Contenido de página con una superficie clara, título, cuerpo y un CTA opcional
 | `registry/blocks/callout/callout.tsx` | El bloque `Callout` y sus clases exportadas |
 | `scripts/check_callout.py` | Contrato del bloque, del artboard, de la hoja y de este doc |
 | `scripts/check_callout_test.sh` | Pruebas de mutación del checker sobre copias |
-| `scripts/callout_type_test.sh` | El tipo exige `variant`, `title` y `body`; `cta` es opcional |
 
 ## Uso
 
