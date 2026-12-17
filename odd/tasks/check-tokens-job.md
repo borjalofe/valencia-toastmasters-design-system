@@ -30,11 +30,15 @@ S11. Validación: "`sh scripts/check_chain_test.sh` → exit 0; `npm run check` 
 
 | ID | Spec | Route | Commit |
 | --- | --- | --- | --- |
-| T1 | S1-S11 | inline: documento de feature, traza del gate y rama `issue/114-check-tokens-job` | pendiente |
-| T2 | S3, S7 | inline: aserciones nuevas en `scripts/check_chain_test.sh` (RED) | pendiente |
-| T3 | S1, S2, S5 | inline: workflow con `Check Tokens` y sólo `pull_request` (GREEN) | pendiente |
+| T1 | S1-S11 | inline: documento de feature, traza del gate y rama `issue/114-check-tokens-job` | `78d46c3` |
+| T2 | S3, S7 | inline: aserciones nuevas en `scripts/check_chain_test.sh` (RED) | `78d46c3` |
+| T3 | S1, S2, S5 | inline: workflow con `Check Tokens` y sólo `pull_request` (GREEN) | `78d46c3` |
 | T4 | S5-S9, S11 | verificación independiente y PR que cierra el issue | pendiente |
 
 ## Log
 
 L1. Pedido humano, literal: "sigue con #114".
+
+L2. Verificación independiente (`gentle-ai-verify`): hallazgo en `scripts/check_chain_test.sh`; las negaciones `! grep -q` bajo `set -eu` no abortan el script, así que reintroducir `push:` seguía saliendo 0. Se reemplazaron las cuatro negaciones de la sección 3 por un bucle con `if grep -q ...; then echo FAIL; exit 1; fi`. Prueba de mutación observada: `push:` reintroducido → rc=1 con `FAIL  the workflow must not contain: ^  push:`; nombre viejo reintroducido → rc=1 con `FAIL  the workflow must not contain: Design system checks`; workflow restaurado byte-idéntico (`cmp -s`) y `sh scripts/check_chain_test.sh` verde después.
+
+L3. Evidencia local: `sh scripts/check_chain_test.sh` → `OK check chain` (exit 0); `npm run check` → `all available checks passed` (exit 0). S6 (`gh run list` del PR con `event: pull_request` y sin `event: push`) queda pendiente del CI del PR.
