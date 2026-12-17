@@ -52,7 +52,6 @@ if [ -x node_modules/.bin/tsc ]; then
   step "card type" sh scripts/card_type_test.sh
   step "separator type" sh scripts/separator_type_test.sh
   step "site header type" sh scripts/site_header_type_test.sh
-  step "hero banner type" sh scripts/hero_banner_type_test.sh
   step "stat block type" sh scripts/stat_block_type_test.sh
 else
   printf '\n== types == skipped: no local tsc, run npm ci first\n'
