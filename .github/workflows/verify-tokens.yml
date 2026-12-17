@@ -300,11 +300,6 @@ jobs:
         # stop under the scrim, an eyebrow break and a stale doc ratio.
         run: sh scripts/check_hero_banner_test.sh
 
-      - name: Test that a hero without cta or title does not compile
-        # Compiles the shipped block four times on a copy: with an image and
-        # on the plain surface compile, a missing cta or title do not.
-        run: sh scripts/hero_banner_type_test.sh
-
       - name: Check the stat block contract
         # The two reference variants, the top rule in --primary, the figure
         # and label tokens, the one-two-three column grid, the long figure

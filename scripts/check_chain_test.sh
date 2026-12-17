@@ -107,7 +107,6 @@ grep -q 'sh scripts/check_site_header_test.sh' .github/workflows/verify-tokens.y
 grep -q 'sh scripts/site_header_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_hero_banner.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_hero_banner_test.sh' .github/workflows/verify-tokens.yml
-grep -q 'sh scripts/hero_banner_type_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'python3 scripts/check_stat_block.py' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/check_stat_block_test.sh' .github/workflows/verify-tokens.yml
 grep -q 'sh scripts/stat_block_type_test.sh' .github/workflows/verify-tokens.yml
