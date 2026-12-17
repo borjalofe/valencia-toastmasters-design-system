@@ -10,7 +10,6 @@
 | `design/system.html` | Sección `#label` con las tres muestras en claro y oscuro |
 | `scripts/check_label.py` | 40 comprobaciones sobre las declaraciones y el marcado de la sección |
 | `scripts/check_label_test.sh` | 15 casos de mutación que prueban que el chequeo falla |
-| `scripts/label_type_test.sh` | 2 casos que compilan: con `htmlFor` pasa, sin él falla con `TS2741` |
 
 ## La asociación no es proximidad
 
@@ -59,7 +58,6 @@ Una etiqueta deshabilitada no se apaga: un control apagado sigue necesitando nom
 ```sh
 python3 scripts/check_label.py      # 40 comprobaciones
 sh scripts/check_label_test.sh      # 15 casos de mutación
-sh scripts/label_type_test.sh       # 2 casos de compilación
 npm run check                       # la cadena completa
 ```
 

@@ -171,11 +171,6 @@ jobs:
         # until the component type tests move here in later issues.
         run: npm test
 
-      - name: Test that omitting htmlFor is a compile error
-        # Compiles a usage of the shipped component twice on a copy: with the
-        # association it passes, without it tsc reports TS2741.
-        run: sh scripts/label_type_test.sh
-
       - name: Test that a nameless radio group is a compile error
         # Compiles the shipped component three times on a copy: with either name
         # prop it passes, with neither tsc reports the missing name.

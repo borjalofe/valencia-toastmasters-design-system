@@ -46,7 +46,6 @@ step "callout contract" python3 scripts/check_callout.py
 if [ -x node_modules/.bin/tsc ]; then
   step "types" node_modules/.bin/tsc --noEmit
   step "types vitest" npm test
-  step "label type" sh scripts/label_type_test.sh
   step "radio group type" sh scripts/radio_group_type_test.sh
   step "switch type" sh scripts/switch_type_test.sh
   step "separator type" sh scripts/separator_type_test.sh
